@@ -1,0 +1,279 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs} % Para tablas más bonitas
+\usepackage{tikz}     % Para diagramas simples si son necesarios
+\usepackage{caption}  % NECESARIO para usar \captionof
+
+% Tema e Cores
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Configuração de Código
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+
+% Metadados
+\title[ProGen]{Large Language Models Generate Functional Protein Sequences Across Diverse Families (ProGen)}
+\subtitle{Da Linguagem Natural ao Design de Proteínas Funcionais}
+\author{Sergio Sebastián Pezo Jiménez} % Coloca tu nombre
+\institute[UNICAMP]{Universidade Estadual de Campinas}
+\date{2025}
+
+% Logo apenas na capa (Descomentar e usar o arquivo correto se tiver)
+%\titlegraphic{\includegraphics[width=2cm]{logo_unicamp.png}}
+
+\begin{document}
+
+% --- SLIDE 1: CAPA ---
+\begin{frame}
+    \maketitle
+\end{frame}
+
+% --- SLIDE 2: AGENDA ---
+\begin{frame}{Roteiro da Apresentação}
+    \tableofcontents
+\end{frame}
+
+% ==========================================
+% SEÇÃO 1: INTRODUÇÃO E CONTEXTO
+% ==========================================
+\section{Introdução e O Problema do Design de Proteínas}
+
+\begin{frame}{O Paradigma: Proteínas como Linguagem}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{A Analogia:}
+        \begin{itemize}
+            \item \textbf{Texto:} Letras $\rightarrow$ Palavras $\rightarrow$ Frases $\rightarrow$ Significado.
+            \item \textbf{Biologia:} Aminoácidos $\rightarrow$ Motivos $\rightarrow$ Sequências $\rightarrow$ Função.
+        \end{itemize}
+        \vspace{1em}
+        \textit{"Se conseguimos gerar texto coerente com GPT, podemos gerar biologia funcional?"}
+
+        \column{0.5\textwidth}
+        \centering
+        % Placeholder para una imagen conceptual de letras a proteinas
+        \includegraphics[width=0.8\textwidth, height=0.4\textheight, keepaspectratio]{example-image-a}
+        \captionof{figure}{Sequência Primária vs. Estrutura 3D}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Limitações dos Métodos Tradicionais}
+    Para desenhar novas proteínas, historicamente usamos:
+    \vspace{1em}
+    \begin{enumerate}
+        \item \textbf{Evolução Dirigida:} Mutações aleatórias. É lento e explora pouco o espaço de sequências.
+        \item \textbf{Métodos baseados em MSA (Alinhamento Múltiplo):}
+            \begin{itemize}
+                \item Dependem de estatísticas co-evolutivas (Modelos de Potts).
+                \item \textbf{Problema:} Falham quando a nova sequência está muito distante da família original (baixa homologia).
+            \end{itemize}
+        \item \textbf{Design Racional (Física):} Computacionalmente custoso.
+    \end{enumerate}
+    \vspace{1em}
+    \textbf{A Proposta do Paper:} Usar \textit{Large Language Models} (LLMs) treinados em dados brutos, sem alinhamentos complexos prévios.
+\end{frame}
+
+% ==========================================
+% SEÇÃO 2: METODOLOGIA (PROGEN)
+% ==========================================
+\section{A Arquitetura ProGen}
+
+\begin{frame}{O Modelo: Conditional Transformer}
+    \textbf{Arquitetura:} Transformer Decoder-only (Similar ao GPT-2).
+    \begin{itemize}
+        \item \textbf{Parâmetros:} 1.2 Bilhões.
+        \item \textbf{Dados de Treino:} 280 milhões de sequências (UniParc).
+        \item \textbf{Mecanismo de Atenção:} $Attention(Q, K, V) = softmax(\frac{QK^T}{\sqrt{d_k}})V$
+    \end{itemize}
+
+    \vspace{0.5em}
+    \textbf{A Inovação: Tags de Controle (Control Tags)}
+    \begin{itemize}
+        \item O modelo não recebe apenas a sequência. Recebe \texttt{[Tags de Propriedade] + [Sequência]}.
+        \item Exemplo: \texttt{[Família: Lisozima] [Função: Antibacteriana] ... M K L ...}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Matemática da Geração: Next-Token Prediction}
+    O modelo aprende a probabilidade condicional do próximo aminoácido ($x_i$):
+
+    $$ P(x) = \prod_{i=1}^{L} P(x_i | x_{<i}, c) $$
+
+    Onde:
+    \begin{itemize}
+        \item $x$: Sequência completa de proteína.
+        \item $x_{<i}$: Os aminoácidos anteriores (contexto).
+        \item $c$: As \textbf{Tags de Controle} (Informação taxonômica, palavras-chave, etc.).
+    \end{itemize}
+
+    \vspace{1em}
+    \small{\textbf{Nota de Bioinformática:} Diferente da \textit{Montagem de Fragmentos} tradicional onde colamos pedaços, aqui geramos resíduo por resíduo baseado em todo o contexto aprendido.}
+\end{frame}
+
+\begin{frame}{Pipeline de Treinamento e Fine-Tuning}
+    \centering
+    % AQUI COLOCAS LA FIGURA 1 DEL PAPER (Esquema del modelo)
+    % Se llama Figure 1: ProGen training and generation scheme.
+    \includegraphics[width=0.9\textwidth, height=0.6\textheight, keepaspectratio]{example-image-b}
+    \captionof{figure}{Fig 1: Pré-treino em dados genômicos massivos $\rightarrow$ Fine-tuning em famílias específicas.}
+\end{frame}
+
+% ==========================================
+% SEÇÃO 3: O EXPERIMENTO (LISOZIMAS)
+% ==========================================
+\section{Experimento e Validação (Lisozimas)}
+
+\begin{frame}{O Desafio das Lisozimas}
+    Por que Lisozimas?
+    \begin{itemize}
+        \item Família bem estudada (HEWL, T4).
+        \item Fácil de testar em laboratório (ensaio de lise bacteriana).
+    \end{itemize}
+
+    \textbf{O Processo:}
+    \begin{enumerate}
+        \item Fine-tuning do ProGen em 5 famílias de lisozimas.
+        \item Geração de 1 milhão de sequências artificiais.
+        \item Filtragem e Seleção de 100 sequências para síntese.
+    \end{enumerate}
+
+    \textbf{Critério de Seleção:} Buscar sequências \textbf{distantes} das naturais (baixa identidade) mas com alta probabilidade ("log-likelihood") no modelo.
+\end{frame}
+
+\begin{frame}{Resultados de Expressão e Atividade}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Expressão:}
+        \begin{itemize}
+            \item As proteínas geradas pela IA expressaram bem em \textit{E. coli} (72\%).
+        \end{itemize}
+        \textbf{Função:}
+        \begin{itemize}
+            \item 73\% das proteínas artificiais foram funcionais.
+            \item Comparável às naturais (59\% no teste).
+        \end{itemize}
+
+        \column{0.5\textwidth}
+        % AQUI COLOCAS LA FIGURA 3 DEL PAPER (Heatmap de actividad)
+        % Figure 3: Functional characterization
+        \includegraphics[width=\textwidth, height=0.5\textheight, keepaspectratio]{example-image-c}
+        \captionof{figure}{Atividade Enzimática (Halo de inibição)}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Explorando a "Twilight Zone" (Baixa Identidade)}
+    \centering
+    % AQUI COLOCAS UNA PARTE DE LA FIGURA 2 o 3 DONDE SE MUESTRA IDENTIDAD
+    \includegraphics[width=0.7\textwidth, height=0.5\textheight, keepaspectratio]{example-image-a}
+
+    \begin{itemize}
+        \item O modelo gerou uma lisozima funcional com apenas \textbf{31.4\% de identidade} com qualquer proteína natural conhecida.
+        \item Em alinhamentos de sequências (BLAST), isso é considerado "zona crepuscular", onde a inferência de homologia é incerta.
+    \end{itemize}
+\end{frame}
+
+% ==========================================
+% SEÇÃO 4: COMPARAÇÃO E ANÁLISE
+% ==========================================
+\section{Análise Estrutural e Comparativa}
+
+\begin{frame}{Validação Estrutural (Cristalografia de Raio-X)}
+    Determinaram a estrutura 3D da proteína artificial \textbf{L056}.
+
+    \begin{columns}
+        \column{0.6\textwidth}
+        % AQUI COLOCAS LA FIGURA 4 (Estructura 3D)
+        \includegraphics[width=\textwidth, height=0.6\textheight, keepaspectratio]{example-image-b}
+
+        \column{0.4\textwidth}
+        \begin{itemize}
+            \item O "backbone" (esqueleto) coincidiu perfeitamente com a lisozima natural (RMSD de 0.72 Å).
+            \item Os resíduos catalíticos estavam na posição correta, mesmo com a sequência sendo muito diferente.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{ProGen vs. Métodos Baseados em MSA (bmDCA)}
+    Aqui conectamos com o curso: \textbf{Alinhamento Múltiplo de Sequências}.
+
+    \begin{itemize}
+        \item \textbf{bmDCA (Modelo de Potts):} Usa covariância em um MSA para gerar sequências.
+        \item \textbf{Resultado:} No experimento, as proteínas geradas pelo bmDCA \textbf{não foram funcionais} ou não expressaram bem.
+        \item \textbf{Por quê?} O MSA captura correlações locais, mas perde o contexto global e as dependências de longa distância que o Transformer (ProGen) captura via mecanismo de atenção.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Diversidade e Análise Filogenética}
+    Para visualizar o espaço das proteínas geradas, usaram t-SNE (redução de dimensionalidade) e análises similares a \textbf{Árvores Filogenéticas}.
+
+    \begin{itemize}
+        \item As proteínas geradas preenchem as lacunas entre as famílias naturais.
+        \item O modelo não apenas "memorizou", ele "interpolou" a variedade evolutiva.
+    \end{itemize}
+    \vspace{1em}
+    \centering
+    % AQUI COLOCAS FIGURA 2 (t-SNE plot)
+    \includegraphics[width=0.5\textwidth, height=0.4\textheight, keepaspectratio]{example-image-c}
+\end{frame}
+
+% ==========================================
+% SEÇÃO 5: CONCLUSÃO
+% ==========================================
+\section{Conclusão e Futuro}
+
+\begin{frame}{Principais Conclusões}
+    \begin{enumerate}
+        \item \textbf{IA Generativa Funciona em Biologia:} LLMs podem desenhar proteínas funcionais distantes da natureza.
+        \item \textbf{Independência de MSA:} Não precisamos de alinhamentos perfeitos, o que permite usar dados genômicos brutos e metagenômica.
+        \item \textbf{Generalização:} O modelo aprendeu os princípios físicos e químicos do enovelamento implicitamente, apenas observando sequências lineares.
+     \end{enumerate}
+\end{frame}
+
+\begin{frame}{Impacto na Bioinformática}
+    Isso muda como abordamos problemas clássicos:
+    \vspace{1em}
+    \begin{itemize}
+        \item De \textit{descobrir} proteínas (via sequenciamento e montagem) para \textit{gerar} proteínas sob demanda.
+        \item Aplicações em novos fármacos, enzimas industriais e biossensores.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Obrigado!}
+    \centering
+    \Huge{Dúvidas?}
+
+    \vspace{2em}
+    \normalsize
+    Paper: Madani et al., \textit{Nature Biotechnology}, 2023.
+\end{frame}
+
+\end{document}

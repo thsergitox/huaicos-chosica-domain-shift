@@ -1,0 +1,2895 @@
+================================================================================
+CAPA: Uso_suelo
+================================================================================
+Archivo: /home/sergi/Documents/projects/wintercamp/notebooks/Uso_suelo.shp
+Registros: 27
+Columnas: 3
+CRS: EPSG:32718
+Tipos de geometría: {'MultiPolygon': 19, 'Polygon': 8}
+Geometrías nulas: 0
+Geometrías vacías: 0
+Geometrías válidas: 27
+
+EXTENSIÓN ESPACIAL ORIGINAL
+X mínimo: 314901.6940815457
+Y mínimo: 8678908.101092905
+X máximo: 319147.1572368004
+Y máximo: 8681349.528765932
+
+EXTENSIÓN EN EPSG:4326
+Oeste (longitud): -76.69975508868954
+Sur (latitud): -11.94568974695726
+Este (longitud): -76.66079434658172
+Norte (latitud): -11.923532919688476
+
+COLUMNAS, TIPOS Y NULOS
+- Nombre: tipo=str, nulos=0 (0.00%), únicos=26
+- Manning: tipo=float64, nulos=0 (0.00%), únicos=16
+- geometry: tipo=geometry, nulos=0 (0.00%), únicos=no aplica
+
+ESTADÍSTICAS NUMÉRICAS
+         count      mean       std    min     25%   50%    75%  max
+Manning   27.0  0.035074  0.018393  0.014  0.0215  0.03  0.041  0.1
+
+VALORES POR COLUMNA
+
+COLUMNA: Nombre
+Valores únicos no nulos: 26
+  - Parque: 2 registros (7.41%)
+  - Cultivos_RO: 1 registros (3.70%)
+  - Canal_RO: 1 registros (3.70%)
+  - Vegetacion densa: 1 registros (3.70%)
+  - Proteccion de roca_RO: 1 registros (3.70%)
+  - Roca acomodada_RO: 1 registros (3.70%)
+  - R-23: 1 registros (3.70%)
+  - Vegetacion alta: 1 registros (3.70%)
+  - Concreto_RO: 1 registros (3.70%)
+  - QuebradasRO: 1 registros (3.70%)
+  - Via asfaltada_RO: 1 registros (3.70%)
+  - Dique_RO: 1 registros (3.70%)
+  - R-24: 1 registros (3.70%)
+  - Suelo desnudo_RO: 1 registros (3.70%)
+  - Terreno pedregoso: 1 registros (3.70%)
+  - Vegetacion tupida_RO: 1 registros (3.70%)
+  - Areas verdes: 1 registros (3.70%)
+  - Via pavimentada_RO: 1 registros (3.70%)
+  - Manzanas: 1 registros (3.70%)
+  - Vereda: 1 registros (3.70%)
+  - Muro_RO: 1 registros (3.70%)
+  - Suelo descubierto_RO: 1 registros (3.70%)
+  - Via no pavimentada_RO: 1 registros (3.70%)
+  - QuebradaRA: 1 registros (3.70%)
+  - Vegetacion ligera_RO: 1 registros (3.70%)
+  - Via ferrea: 1 registros (3.70%)
+
+COLUMNA: Manning
+Valores únicos no nulos: 16
+  - 0.02: 4 registros (14.81%)
+  - 0.04: 3 registros (11.11%)
+  - 0.03: 3 registros (11.11%)
+  - 0.014: 2 registros (7.41%)
+  - 0.025: 2 registros (7.41%)
+  - 0.038: 2 registros (7.41%)
+  - 0.023: 2 registros (7.41%)
+  - 0.045: 1 registros (3.70%)
+  - 0.042: 1 registros (3.70%)
+  - 0.05: 1 registros (3.70%)
+  - 0.06: 1 registros (3.70%)
+  - 0.016: 1 registros (3.70%)
+  - 0.035: 1 registros (3.70%)
+  - 0.052: 1 registros (3.70%)
+  - 0.1: 1 registros (3.70%)
+  - 0.057: 1 registros (3.70%)
+
+PRIMEROS 10 REGISTROS
+               Nombre  Manning
+          Cultivos_RO    0.045
+               Parque    0.040
+             Canal_RO    0.014
+     Vegetacion densa    0.025
+Proteccion de roca_RO    0.042
+    Roca acomodada_RO    0.038
+                 R-23    0.050
+      Vegetacion alta    0.030
+          Concreto_RO    0.023
+          QuebradasRO    0.060
+
+EJEMPLOS DE GEOMETRÍA
+Registro 0: MULTIPOLYGON (((316693.77491592953 8680705.423919648, 316694.17868208233 8680710.374314193, 316692.8858896652 8680714.433262987, 316690.79569710535 8680717.911237853, 316695.4074789999 8680722.344952783, 316707.88070010085 8680712.660391714, 316702.62108194246 8680710.49337455, 316697.6366646455 8680706.972427469, 316695.47888479906 8680705.09536992, 316692.0363185711 8680700.465416797, 316691.0290193223 8680701.47599846, 316693.77491592953 8680705.423919648)), ((316700.85268454603 8680721.42910
+Registro 1: MULTIPOLYGON (((316229.93776073976 8680593.542498738, 316284.1728117618 8680531.049435832, 316213.1809524134 8680492.027377104, 316163.65047615726 8680535.959605064, 316181.5056369875 8680563.635104347, 316194.00424956874 8680577.24966448, 316205.16372508765 8680585.061297344, 316219.0014747312 8680590.864224615, 316229.93776073976 8680593.542498738)), ((315995.9954492837 8680596.20749873, 315994.9595998239 8680597.272445824, 315995.9954492835 8680596.20749873, 315994.878 8680595.362, 315994.06 
+Registro 2: POLYGON ((316705.3151701428 8680730.005232058, 316699.92714589305 8680730.748407822, 316695.1212759869 8680731.39249348, 316694.25423760177 8680731.776467623, 316682.53997889097 8680744.24835276, 316614.29049208754 8680814.737590423, 316607.0679247153 8680823.99858271, 316599.09038514417 8680831.976122279, 316589.2757465551 8680840.909959968, 316570.8544248959 8680858.400149249, 316556.00663831254 8680872.190974751, 316534.4144334168 8680890.63746215, 316495.5585309005 8680922.484706081, 316491.
+
+================================================================================
+CAPA: Peligros_Geologicos
+================================================================================
+Archivo: /home/sergi/Documents/projects/wintercamp/notebooks/zipfolder/Peligros_Geologicos.shp
+Registros: 13,300
+Columnas: 40
+CRS: EPSG:4326
+Tipos de geometría: {'Point': 13300}
+Geometrías nulas: 0
+Geometrías vacías: 0
+Geometrías válidas: 13,300
+
+EXTENSIÓN ESPACIAL ORIGINAL
+X mínimo: -78.72461238
+Y mínimo: -12.823786810000001
+X máximo: -72.30422182000001
+Y máximo: -8.458098619999987
+
+EXTENSIÓN EN EPSG:4326
+Oeste (longitud): -78.72461238
+Sur (latitud): -12.823786810000001
+Este (longitud): -72.30422182000001
+Norte (latitud): -8.458098619999987
+
+COLUMNAS, TIPOS Y NULOS
+- MUESTRA: tipo=str, nulos=0 (0.00%), únicos=1
+- PROYECTO: tipo=str, nulos=0 (0.00%), únicos=19
+- PROYECTO_C: tipo=str, nulos=0 (0.00%), únicos=17
+- CODIGO_INV: tipo=str, nulos=0 (0.00%), únicos=12605
+- NORTE: tipo=float64, nulos=0 (0.00%), únicos=11624
+- ESTE: tipo=float64, nulos=0 (0.00%), únicos=11643
+- LONGITUD: tipo=float64, nulos=0 (0.00%), únicos=12592
+- LATITUD: tipo=float64, nulos=0 (0.00%), únicos=12592
+- FRANJA: tipo=str, nulos=6,989 (52.55%), únicos=9
+- CUADRANGUL: tipo=str, nulos=393 (2.95%), únicos=101
+- DPTO: tipo=str, nulos=3 (0.02%), únicos=14
+- PROV: tipo=str, nulos=3 (0.02%), únicos=72
+- DIST: tipo=str, nulos=3 (0.02%), únicos=571
+- CUENCA: tipo=str, nulos=5,143 (38.67%), únicos=34
+- FECHA_MUES: tipo=datetime64[ms], nulos=12,065 (90.71%), únicos=213
+- TIPO_PELIG: tipo=str, nulos=1 (0.01%), únicos=7
+- PELIGRO_ES: tipo=str, nulos=211 (1.59%), únicos=60
+- PENDIENTE: tipo=str, nulos=7,491 (56.32%), únicos=6
+- GRADO_ALTE: tipo=str, nulos=12,806 (96.29%), únicos=6
+- GRADO_PELI: tipo=str, nulos=770 (5.79%), únicos=4
+- GRADO_VULN: tipo=str, nulos=714 (5.37%), únicos=4
+- RIESGO_EST: tipo=object, nulos=13,300 (100.00%), únicos=0
+- MEDIDAS_PR: tipo=str, nulos=13,143 (98.82%), únicos=138
+- RECOMENDAC: tipo=str, nulos=4,645 (34.92%), únicos=5441
+- FECHA_REGI: tipo=datetime64[ms], nulos=12,936 (97.26%), únicos=29
+- DANHOS: tipo=str, nulos=10,399 (78.19%), únicos=2
+- AUTOR: tipo=str, nulos=3,833 (28.82%), únicos=348
+- TITULO_EST: tipo=str, nulos=3,725 (28.01%), únicos=546
+- FECHA: tipo=str, nulos=246 (1.85%), únicos=515
+- RUTA_FOTO: tipo=str, nulos=11,522 (86.63%), únicos=1772
+- ZONA: tipo=float64, nulos=0 (0.00%), únicos=3
+- COD_INT_MU: tipo=int64, nulos=0 (0.00%), únicos=1373
+- CD_DEPA: tipo=str, nulos=396 (2.98%), únicos=14
+- CD_PROV: tipo=str, nulos=396 (2.98%), únicos=73
+- CD_DIST: tipo=str, nulos=396 (2.98%), únicos=608
+- NM_DEPA: tipo=str, nulos=5 (0.04%), únicos=15
+- NM_PROV: tipo=str, nulos=5 (0.04%), únicos=73
+- NM_DIST: tipo=str, nulos=5 (0.04%), únicos=592
+- PARAJE: tipo=str, nulos=2,737 (20.58%), únicos=8381
+- geometry: tipo=geometry, nulos=0 (0.00%), únicos=no aplica
+
+ESTADÍSTICAS NUMÉRICAS
+              count          mean            std           min           25%           50%           75%           max
+NORTE       13300.0  8.782505e+06  128874.644570  8.581335e+06  8.676603e+06  8.763076e+06  8.874058e+06  9.064934e+06
+ESTE        13300.0  3.693669e+05  128052.346494  1.700000e+05  2.848518e+05  3.319650e+05  4.439532e+05  8.302150e+05
+LONGITUD    13300.0 -7.635106e+01       1.018381 -7.872461e+01 -7.701117e+01 -7.661437e+01 -7.563853e+01 -7.230422e+01
+LATITUD     13300.0 -1.100925e+01       1.166863 -1.282379e+01 -1.196568e+01 -1.118557e+01 -1.018175e+01 -8.458099e+00
+ZONA        13300.0  1.797263e+01       0.222779  0.000000e+00  1.800000e+01  1.800000e+01  1.800000e+01  1.800000e+01
+COD_INT_MU  13300.0  4.117690e+04  121566.198835  0.000000e+00  0.000000e+00  0.000000e+00  0.000000e+00  4.080750e+05
+
+VALORES POR COLUMNA
+
+COLUMNA: MUESTRA
+Valores únicos no nulos: 1
+  - Peligros: 13,300 registros (100.00%)
+
+COLUMNA: PROYECTO
+Valores únicos no nulos: 19
+  - Estudio Riesgos Geológicos -  Franjas 1,2,3,4: 5,753 registros (43.26%)
+  - Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali: 3,072 registros (23.10%)
+  - MAPA DE RIESGOS GEOLÓGICOS POR REGIONES: LIMA ? PASCO ? JUNÍN: 1,316 registros (9.89%)
+  - EVALUACIÓN DE PELIGROS GEOLÓGICOS A NIVEL NACIONAL - LIMA ESTE: 921 registros (6.92%)
+  - Geología, geomorfología, peligros geológicos y características ingeniero geológicas del área de Lima. : 831 registros (6.25%)
+  - Estudio geoambiental de la cuenca del río Huaura: 268 registros (2.02%)
+  - Reportes de emergencias por peligros geológicos-COEN: 229 registros (1.72%)
+  - Mapas de Riesgo Geológico: Regiones Huancavelica, Ayacucho e Ica: 215 registros (1.62%)
+  - ESTANDARIZACIÓN Y ASISTENCIA TÉCNICA A LOS GOBIERNOS LOCALES, REGIONALES Y NACIONAL: 124 registros (0.93%)
+  - GA-25-2010 Zona sur, etapa I: Riesgo Geológico en zonas críticas en Perú - Región Huancavelica: 121 registros (0.91%)
+  - Estudio Hidrogeológico de la Cuenca Río Lurín: 116 registros (0.87%)
+  - EVALUACIÓN DE PELIGROS GEOLÓGICOS A NIVEL NACIONAL: 112 registros (0.84%)
+  - EVALUACIÓN DE PELIGROS GEOLÓGICOS A NIVEL NACIONAL - PERIÓDO 2020-2021: 70 registros (0.53%)
+  - Estudios de Riesgo Geológicos en la Región La Libertad: 62 registros (0.47%)
+  - Riesgo Geológico en la Región San Martín: 44 registros (0.33%)
+  - Mapas de Riesgos  Geológicos por Regiones: Cusco, Puno y Madre de Dios.: 37 registros (0.28%)
+  - Apoyo Técnico en Riesgos Geológicos a Entidades Públicas y Privadas: 5 registros (0.04%)
+  - MAPA DE RIESGOS GEOLÓGICOS POR REGIONES: LIMA – PASCO – JUNÍN: 3 registros (0.02%)
+  - GA41- Riesgo Geológico en la región Apurímac: 1 registros (0.01%)
+
+COLUMNA: PROYECTO_C
+Valores únicos no nulos: 17
+  - F-1234: 5,753 registros (43.26%)
+  - GA-4: 3,072 registros (23.10%)
+  - GA-25A: 1,319 registros (9.92%)
+  - ACT11-2021: 1,033 registros (7.77%)
+  - GA-11: 831 registros (6.25%)
+  - GA-16: 268 registros (2.02%)
+  - COEN 2022-: 229 registros (1.72%)
+  - GA-25C: 215 registros (1.62%)
+  - ACT1: 124 registros (0.93%)
+  - GA-25-2010: 121 registros (0.91%)
+  - GA-28: 116 registros (0.87%)
+  - ACT11-2020: 70 registros (0.53%)
+  - GA-25: 62 registros (0.47%)
+  - GA-12: 44 registros (0.33%)
+  - GA-44: 37 registros (0.28%)
+  - GA-7: 5 registros (0.04%)
+  - GA-41: 1 registros (0.01%)
+
+COLUMNA: CODIGO_INV
+Valores únicos no nulos: 12,605
+  - PAM-176: 3 registros (0.02%)
+  - 125021011: 3 registros (0.02%)
+  - LUR-129: 3 registros (0.02%)
+  - 125021006: 2 registros (0.02%)
+  - 125021002: 2 registros (0.02%)
+  - 125021010: 2 registros (0.02%)
+  - 135011003: 2 registros (0.02%)
+  - 135011008: 2 registros (0.02%)
+  - 135011006: 2 registros (0.02%)
+  - 135041072: 2 registros (0.02%)
+  - 135021015: 2 registros (0.02%)
+  - 135021016: 2 registros (0.02%)
+  - 135311211: 2 registros (0.02%)
+  - 135041063: 2 registros (0.02%)
+  - 135041041: 2 registros (0.02%)
+  - 135021046: 2 registros (0.02%)
+  - 135021024: 2 registros (0.02%)
+  - 135021028: 2 registros (0.02%)
+  - 135021031: 2 registros (0.02%)
+  - 135021019: 2 registros (0.02%)
+  - 135021085: 2 registros (0.02%)
+  - 145031084: 2 registros (0.02%)
+  - 135021048: 2 registros (0.02%)
+  - 135021049: 2 registros (0.02%)
+  - 135021075: 2 registros (0.02%)
+  - 135021078: 2 registros (0.02%)
+  - 145011001: 2 registros (0.02%)
+  - 135021086: 2 registros (0.02%)
+  - 145011112: 2 registros (0.02%)
+  - 145011113: 2 registros (0.02%)
+
+COLUMNA: NORTE
+Valores únicos no nulos: 11,624
+  - 8739353.0: 8 registros (0.06%)
+  - 8858029.0: 6 registros (0.05%)
+  - 9061500.0: 5 registros (0.04%)
+  - 9002500.0: 5 registros (0.04%)
+  - 9041650.0: 5 registros (0.04%)
+  - 8999600.0: 5 registros (0.04%)
+  - 9000500.0: 5 registros (0.04%)
+  - 8688500.0: 5 registros (0.04%)
+  - 9040000.0: 5 registros (0.04%)
+  - 9050500.0: 5 registros (0.04%)
+  - 9003500.0: 5 registros (0.04%)
+  - 9006000.0: 5 registros (0.04%)
+  - 8997500.0: 5 registros (0.04%)
+  - 8686239.0: 5 registros (0.04%)
+  - 8943000.0: 4 registros (0.03%)
+  - 9016000.0: 4 registros (0.03%)
+  - 8858948.0: 4 registros (0.03%)
+  - 9051000.0: 4 registros (0.03%)
+  - 8876010.0: 4 registros (0.03%)
+  - 8875236.0: 4 registros (0.03%)
+  - 8868929.0: 4 registros (0.03%)
+  - 8908100.0: 4 registros (0.03%)
+  - 8886486.0: 4 registros (0.03%)
+  - 8905335.0: 4 registros (0.03%)
+  - 8858336.0: 4 registros (0.03%)
+  - 8856737.0: 4 registros (0.03%)
+  - 8859329.0: 4 registros (0.03%)
+  - 8863135.0: 4 registros (0.03%)
+  - 8587500.0: 4 registros (0.03%)
+  - 8586733.0: 4 registros (0.03%)
+
+COLUMNA: ESTE
+Valores únicos no nulos: 11,643
+  - 527138.0: 8 registros (0.06%)
+  - 371261.0: 7 registros (0.05%)
+  - 242000.0: 6 registros (0.05%)
+  - 368261.0: 6 registros (0.05%)
+  - 368861.0: 6 registros (0.05%)
+  - 269479.0: 5 registros (0.04%)
+  - 322250.0: 5 registros (0.04%)
+  - 322300.0: 5 registros (0.04%)
+  - 350200.0: 5 registros (0.04%)
+  - 821850.0: 4 registros (0.03%)
+  - 192500.0: 4 registros (0.03%)
+  - 193600.0: 4 registros (0.03%)
+  - 208000.0: 4 registros (0.03%)
+  - 221579.0: 4 registros (0.03%)
+  - 227500.0: 4 registros (0.03%)
+  - 227000.0: 4 registros (0.03%)
+  - 237300.0: 4 registros (0.03%)
+  - 272589.0: 4 registros (0.03%)
+  - 291800.0: 4 registros (0.03%)
+  - 289300.0: 4 registros (0.03%)
+  - 337262.0: 4 registros (0.03%)
+  - 362462.0: 4 registros (0.03%)
+  - 373062.0: 4 registros (0.03%)
+  - 217000.0: 4 registros (0.03%)
+  - 231500.0: 4 registros (0.03%)
+  - 240000.0: 4 registros (0.03%)
+  - 276900.0: 4 registros (0.03%)
+  - 310762.0: 4 registros (0.03%)
+  - 319750.0: 4 registros (0.03%)
+  - 317562.0: 4 registros (0.03%)
+
+COLUMNA: LONGITUD
+Valores únicos no nulos: 12,592
+  - -74.7512391979: 8 registros (0.06%)
+  - -77.0760216137: 4 registros (0.03%)
+  - -76.1591812889: 4 registros (0.03%)
+  - -76.1513788386: 4 registros (0.03%)
+  - -77.474186701: 4 registros (0.03%)
+  - -75.2611410271: 3 registros (0.02%)
+  - -78.0511103952: 3 registros (0.02%)
+  - -78.1111362506: 2 registros (0.02%)
+  - -78.0317944549: 2 registros (0.02%)
+  - -78.0526799912: 2 registros (0.02%)
+  - -77.9726639002: 2 registros (0.02%)
+  - -77.9526345325: 2 registros (0.02%)
+  - -77.8809352691: 2 registros (0.02%)
+  - -77.863744635: 2 registros (0.02%)
+  - -77.7495813606: 2 registros (0.02%)
+  - -77.6633732602: 2 registros (0.02%)
+  - -77.6510476659: 2 registros (0.02%)
+  - -77.637106934: 2 registros (0.02%)
+  - -77.6417068015: 2 registros (0.02%)
+  - -77.6003785516: 2 registros (0.02%)
+  - -77.5906120121: 2 registros (0.02%)
+  - -77.5648999821: 2 registros (0.02%)
+  - -77.5881536969: 2 registros (0.02%)
+  - -77.5710505307: 2 registros (0.02%)
+  - -77.5633881417: 2 registros (0.02%)
+  - -77.5955499925: 2 registros (0.02%)
+  - -77.5403733231: 2 registros (0.02%)
+  - -77.4782646597: 2 registros (0.02%)
+  - -77.5327626807: 2 registros (0.02%)
+  - -77.5327316206: 2 registros (0.02%)
+
+COLUMNA: LATITUD
+Valores únicos no nulos: 12,592
+  - -11.4038629863: 8 registros (0.06%)
+  - -10.2254515834: 4 registros (0.03%)
+  - -10.2823988498: 4 registros (0.03%)
+  - -10.2457132721: 4 registros (0.03%)
+  - -10.0869506745: 4 registros (0.03%)
+  - -10.6743265121: 3 registros (0.02%)
+  - -10.0202954554: 3 registros (0.02%)
+  - -10.0662446781: 2 registros (0.02%)
+  - -10.2582703571: 2 registros (0.02%)
+  - -10.0180510842: 2 registros (0.02%)
+  - -10.0079790925: 2 registros (0.02%)
+  - -8.6208867512: 2 registros (0.02%)
+  - -10.0067182675: 2 registros (0.02%)
+  - -9.5503257281: 2 registros (0.02%)
+  - -10.0110924271: 2 registros (0.02%)
+  - -10.4980432117: 2 registros (0.02%)
+  - -10.0616602367: 2 registros (0.02%)
+  - -10.0839899584: 2 registros (0.02%)
+  - -8.5626570377: 2 registros (0.02%)
+  - -10.3118720976: 2 registros (0.02%)
+  - -10.2768197715: 2 registros (0.02%)
+  - -10.2346821221: 2 registros (0.02%)
+  - -10.1273427903: 2 registros (0.02%)
+  - -10.1553527947: 2 registros (0.02%)
+  - -10.1746141846: 2 registros (0.02%)
+  - -10.0933552199: 2 registros (0.02%)
+  - -10.0920500627: 2 registros (0.02%)
+  - -10.2550802169: 2 registros (0.02%)
+  - -10.1714460782: 2 registros (0.02%)
+  - -10.168663187: 2 registros (0.02%)
+
+COLUMNA: FRANJA
+Valores únicos no nulos: 9
+  - <NULO>: 6,989 registros (52.55%)
+  - 4: 4,398 registros (33.07%)
+  - 3: 1,627 registros (12.23%)
+  - 56: 251 registros (1.89%)
+  - 07: 29 registros (0.22%)
+  - 01: 2 registros (0.02%)
+  - 1: 1 registros (0.01%)
+  - 5: 1 registros (0.01%)
+  - 70: 1 registros (0.01%)
+  - 46: 1 registros (0.01%)
+
+COLUMNA: CUADRANGUL
+Valores únicos no nulos: 101
+  - 24-j: 1,481 registros (11.14%)
+  - 25-j: 687 registros (5.17%)
+  - 21-k: 595 registros (4.47%)
+  - 22-j: 496 registros (3.73%)
+  - 21-i: 484 registros (3.64%)
+  - 23-j: 465 registros (3.50%)
+  - 24-k: 464 registros (3.49%)
+  - <NULO>: 393 registros (2.95%)
+  - 26-n: 374 registros (2.81%)
+  - 22-m: 367 registros (2.76%)
+  - 25-m: 286 registros (2.15%)
+  - 18-i: 279 registros (2.10%)
+  - 24-i: 279 registros (2.10%)
+  - 25-n: 277 registros (2.08%)
+  - 25-k: 272 registros (2.05%)
+  - 19-i: 262 registros (1.97%)
+  - 19-h: 257 registros (1.93%)
+  - 24-m: 248 registros (1.86%)
+  - 23-i: 235 registros (1.77%)
+  - 25-l: 233 registros (1.75%)
+  - 22-l: 230 registros (1.73%)
+  - 22-i: 229 registros (1.72%)
+  - 18-h: 223 registros (1.68%)
+  - 21-j: 215 registros (1.62%)
+  - 24-l: 207 registros (1.56%)
+  - 20-k: 202 registros (1.52%)
+  - 20-h: 197 registros (1.48%)
+  - 23-l: 186 registros (1.40%)
+  - 21-h: 172 registros (1.29%)
+  - 20-j: 170 registros (1.28%)
+
+COLUMNA: DPTO
+Valores únicos no nulos: 14
+  - LIMA: 5,163 registros (38.82%)
+  - ANCASH: 2,393 registros (17.99%)
+  - JUNIN: 1,825 registros (13.72%)
+  - HUANUCO: 1,210 registros (9.10%)
+  - PASCO: 1,061 registros (7.98%)
+  - HUANCAVELICA: 959 registros (7.21%)
+  - UCAYALI: 320 registros (2.41%)
+  - CUSCO: 120 registros (0.90%)
+  - AYACUCHO: 98 registros (0.74%)
+  - LA LIBERTAD: 69 registros (0.52%)
+  - SAN MARTIN: 46 registros (0.35%)
+  - CALLAO: 30 registros (0.23%)
+  - <NULO>: 3 registros (0.02%)
+  - MAR: 2 registros (0.02%)
+  - ---: 1 registros (0.01%)
+
+COLUMNA: PROV
+Valores únicos no nulos: 72
+  - LIMA: 1,799 registros (13.53%)
+  - HUAROCHIRI: 1,059 registros (7.96%)
+  - HUARAL: 453 registros (3.41%)
+  - OXAPAMPA: 446 registros (3.35%)
+  - YAUYOS: 439 registros (3.30%)
+  - HUAURA: 416 registros (3.13%)
+  - HUANCAVELICA: 415 registros (3.12%)
+  - AMBO: 413 registros (3.11%)
+  - PASCO: 402 registros (3.02%)
+  - BOLOGNESI: 360 registros (2.71%)
+  - OYON: 341 registros (2.56%)
+  - CHANCHAMAYO: 329 registros (2.47%)
+  - TAYACAJA: 294 registros (2.21%)
+  - CANTA: 289 registros (2.17%)
+  - HUANCAYO: 277 registros (2.08%)
+  - SATIPO: 258 registros (1.94%)
+  - HUARAZ: 253 registros (1.90%)
+  - CONCEPCION: 226 registros (1.70%)
+  - HUANUCO: 219 registros (1.65%)
+  - DANIEL ALCIDES CARRION: 213 registros (1.60%)
+  - OCROS: 200 registros (1.50%)
+  - YAULI: 200 registros (1.50%)
+  - JAUJA: 195 registros (1.47%)
+  - CHURCAMPA: 186 registros (1.40%)
+  - RECUAY: 183 registros (1.38%)
+  - TARMA: 183 registros (1.38%)
+  - CAJATAMBO: 182 registros (1.37%)
+  - LAURICOCHA: 178 registros (1.34%)
+  - PADRE ABAD: 178 registros (1.34%)
+  - HUARI: 140 registros (1.05%)
+
+COLUMNA: DIST
+Valores únicos no nulos: 571
+  - SAN JUAN DE LURIGANCHO: 506 registros (3.80%)
+  - LURIGANCHO: 441 registros (3.32%)
+  - ATE: 210 registros (1.58%)
+  - OYON: 178 registros (1.34%)
+  - SAN RAFAEL: 170 registros (1.28%)
+  - COMAS: 150 registros (1.13%)
+  - PADRE ABAD: 140 registros (1.05%)
+  - SAYAN: 132 registros (0.99%)
+  - VILLA RICA: 130 registros (0.98%)
+  - CIENEGUILLA: 123 registros (0.92%)
+  - COLCABAMBA: 114 registros (0.86%)
+  - PAUCARTAMBO: 110 registros (0.83%)
+  - SAN MATEO: 105 registros (0.79%)
+  - HUANCAVELICA: 104 registros (0.78%)
+  - IHUARI: 99 registros (0.74%)
+  - INDEPENDENCIA: 98 registros (0.74%)
+  - YANAHUANCA: 98 registros (0.74%)
+  - PERENE: 97 registros (0.73%)
+  - ANTIOQUIA: 95 registros (0.71%)
+  - SANTA ROSA DE QUIVES: 85 registros (0.64%)
+  - MATUCANA: 85 registros (0.64%)
+  - HUARAZ: 84 registros (0.63%)
+  - CHANCHAMAYO: 84 registros (0.63%)
+  - YANACANCHA: 79 registros (0.59%)
+  - ACORIA: 79 registros (0.59%)
+  - HUACAR: 77 registros (0.58%)
+  - PACHANGARA: 76 registros (0.57%)
+  - PAMPA HERMOSA: 74 registros (0.56%)
+  - SANTA EULALIA: 73 registros (0.55%)
+  - AMBO: 71 registros (0.53%)
+
+COLUMNA: CUENCA
+Valores únicos no nulos: 34
+  - <NULO>: 5,143 registros (38.67%)
+  - Mantaro: 1,130 registros (8.50%)
+  - Rimac: 1,033 registros (7.77%)
+  - Alto Huallaga: 902 registros (6.78%)
+  - Perene: 791 registros (5.95%)
+  - Huaura: 727 registros (5.47%)
+  - Santa: 721 registros (5.42%)
+  - Pativilca: 588 registros (4.42%)
+  - Chillon: 335 registros (2.52%)
+  - Lurin: 329 registros (2.47%)
+  - Cañete: 217 registros (1.63%)
+  - Fortaleza: 215 registros (1.62%)
+  - Aguaytia: 172 registros (1.29%)
+  - Mala: 164 registros (1.23%)
+  - Alto Marañon: 150 registros (1.13%)
+  - Pachitea: 140 registros (1.05%)
+  - Bajo Ucayali: 130 registros (0.98%)
+  - Bajo Huallaga: 76 registros (0.57%)
+  - Ene: 56 registros (0.42%)
+  - Omas: 52 registros (0.39%)
+  - Urubamba: 51 registros (0.38%)
+  - Supe: 45 registros (0.34%)
+  - Huarmey: 38 registros (0.29%)
+  - Tambo: 25 registros (0.19%)
+  - Chao: 24 registros (0.18%)
+  - Chilca: 24 registros (0.18%)
+  - Moche: 4 registros (0.03%)
+  - San Juan: 4 registros (0.03%)
+  - Grande: 3 registros (0.02%)
+  - Apurimac: 3 registros (0.02%)
+  - Purus: 3 registros (0.02%)
+  - Sama: 2 registros (0.02%)
+  - Pisco: 1 registros (0.01%)
+  - Yavero: 1 registros (0.01%)
+  - Viru: 1 registros (0.01%)
+
+COLUMNA: FECHA_MUES
+Valores únicos no nulos: 213
+  - <NULO>: 12,065 registros (90.71%)
+  - 2021-10-26 00:00:00: 87 registros (0.65%)
+  - 2021-10-22 00:00:00: 85 registros (0.64%)
+  - 2021-11-15 00:00:00: 79 registros (0.59%)
+  - 2021-10-27 00:00:00: 70 registros (0.53%)
+  - 2021-11-18 00:00:00: 60 registros (0.45%)
+  - 2021-11-08 00:00:00: 58 registros (0.44%)
+  - 2021-10-19 00:00:00: 55 registros (0.41%)
+  - 2021-11-10 00:00:00: 53 registros (0.40%)
+  - 2021-11-17 00:00:00: 52 registros (0.39%)
+  - 2021-10-15 00:00:00: 48 registros (0.36%)
+  - 2021-10-20 00:00:00: 44 registros (0.33%)
+  - 2021-10-16 00:00:00: 35 registros (0.26%)
+  - 2021-11-09 00:00:00: 33 registros (0.25%)
+  - 2021-11-12 00:00:00: 33 registros (0.25%)
+  - 2021-10-13 00:00:00: 30 registros (0.23%)
+  - 2021-10-25 00:00:00: 27 registros (0.20%)
+  - 2021-11-05 00:00:00: 24 registros (0.18%)
+  - 2021-10-18 00:00:00: 21 registros (0.16%)
+  - 2021-11-16 00:00:00: 21 registros (0.16%)
+  - 2023-03-14 00:00:00: 11 registros (0.08%)
+  - 2023-03-11 00:00:00: 8 registros (0.06%)
+  - 2021-11-03 00:00:00: 8 registros (0.06%)
+  - 2023-03-12 00:00:00: 7 registros (0.05%)
+  - 2022-03-29 00:00:00: 6 registros (0.05%)
+  - 2023-03-13 00:00:00: 6 registros (0.05%)
+  - 2023-03-21 00:00:00: 4 registros (0.03%)
+  - 2022-03-09 00:00:00: 4 registros (0.03%)
+  - 2022-02-14 00:00:00: 4 registros (0.03%)
+  - 2022-04-04 00:00:00: 4 registros (0.03%)
+
+COLUMNA: TIPO_PELIG
+Valores únicos no nulos: 7
+  - Caida: 4,302 registros (32.35%)
+  - Otro Peligro: 3,217 registros (24.19%)
+  - Flujo: 3,213 registros (24.16%)
+  - Deslizamiento: 1,930 registros (14.51%)
+  - Mov. Complejo: 346 registros (2.60%)
+  - Reptacion: 263 registros (1.98%)
+  - Vuelco: 28 registros (0.21%)
+  - <NULO>: 1 registros (0.01%)
+
+COLUMNA: PELIGRO_ES
+Valores únicos no nulos: 60
+  - Flujo de Detrito: 2,344 registros (17.62%)
+  - Derrumbe: 2,204 registros (16.57%)
+  - Erosión de Ladera: 1,653 registros (12.43%)
+  - Caída de Roca: 1,634 registros (12.29%)
+  - Deslizamiento Rotacional: 1,169 registros (8.79%)
+  - Erosión Fluvial: 876 registros (6.59%)
+  - Flujo de detrito: 638 registros (4.80%)
+  - Deslizamiento Traslacional: 537 registros (4.04%)
+  - Inundación Fluvial: 444 registros (3.34%)
+  - Caída de roca: 309 registros (2.32%)
+  - Reptación: 257 registros (1.93%)
+  - <NULO>: 211 registros (1.59%)
+  - Deslizamiento - Flujo: 133 registros (1.00%)
+  - Derrumbe - Flujo: 116 registros (0.87%)
+  - Deslizamiento rotacional: 114 registros (0.86%)
+  - Avalancha de Roca: 111 registros (0.83%)
+  - Arenamiento: 83 registros (0.62%)
+  - Flujo de Lodo: 61 registros (0.46%)
+  - Erosión fluvial: 55 registros (0.41%)
+  - Inundación fluvial: 40 registros (0.30%)
+  - Avalancha de Detrito: 35 registros (0.26%)
+  - Erosión de ladera: 32 registros (0.24%)
+  - Deslizamiento - Derrumbe: 29 registros (0.22%)
+  - Deslizamiento - flujo: 26 registros (0.20%)
+  - Alud: 23 registros (0.17%)
+  - Hundimiento: 22 registros (0.17%)
+  - Vuelco de Estrato: 17 registros (0.13%)
+  - Deslizamiento: 15 registros (0.11%)
+  - Derrumbe - Deslizamiento: 13 registros (0.10%)
+  - Vuelco de Bloque: 11 registros (0.08%)
+
+COLUMNA: PENDIENTE
+Valores únicos no nulos: 6
+  - <NULO>: 7,491 registros (56.32%)
+  - Fuerte (35 - 50º): 2,298 registros (17.28%)
+  - Media (20 - 35º): 1,640 registros (12.33%)
+  - Baja (5 - 20º): 604 registros (4.54%)
+  - Muy Fuerte (50 - 70º): 556 registros (4.18%)
+  - Muy Baja (< 5º): 506 registros (3.80%)
+  - Abrupta (> 70º): 205 registros (1.54%)
+
+COLUMNA: GRADO_ALTE
+Valores únicos no nulos: 6
+  - <NULO>: 12,806 registros (96.29%)
+  - A3: 381 registros (2.86%)
+  - A2: 93 registros (0.70%)
+  - A4: 14 registros (0.11%)
+  - A1: 3 registros (0.02%)
+  - A6: 2 registros (0.02%)
+  - A5: 1 registros (0.01%)
+
+COLUMNA: GRADO_PELI
+Valores únicos no nulos: 4
+  - Alto: 4,250 registros (31.95%)
+  - Medio: 3,969 registros (29.84%)
+  - Muy Alto: 2,663 registros (20.02%)
+  - Bajo: 1,648 registros (12.39%)
+  - <NULO>: 770 registros (5.79%)
+
+COLUMNA: GRADO_VULN
+Valores únicos no nulos: 4
+  - Medio: 4,844 registros (36.42%)
+  - Alto: 3,949 registros (29.69%)
+  - Bajo: 3,078 registros (23.14%)
+  - Muy Alto: 715 registros (5.38%)
+  - <NULO>: 714 registros (5.37%)
+
+COLUMNA: RIESGO_EST
+Valores únicos no nulos: 0
+  - <NULO>: 13,300 registros (100.00%)
+
+COLUMNA: MEDIDAS_PR
+Valores únicos no nulos: 138
+  - <NULO>: 13,143 registros (98.82%)
+  - Pircas: 4 registros (0.03%)
+  - Diques transversales: 3 registros (0.02%)
+  - Diques transversales en la quebrada: 3 registros (0.02%)
+  - Muro de contención ineficente: 2 registros (0.02%)
+  - Se ha colocado baden: 2 registros (0.02%)
+  - Pircas.: 2 registros (0.02%)
+  - Canalización de la quebrada: 2 registros (0.02%)
+  - muro de contensión en un tramo de la carretera: 2 registros (0.02%)
+  - Muro de gaviones: 2 registros (0.02%)
+  - muros de contencion al sur de Chucllaccasa: 2 registros (0.02%)
+  - Cambio de trazo de carretera: 2 registros (0.02%)
+  - Defensas ribereñas (Gaviones), construidos en el margen derecho del río Pampa Hermosa ( Ya colapsaron): 2 registros (0.02%)
+  - Muros de contención.: 2 registros (0.02%)
+  - presenta gabiones el sector de Pampa Hermosa: 2 registros (0.02%)
+  - Reforestación: 2 registros (0.02%)
+  - Andenería: 1 registros (0.01%)
+  - Pozas con insuficiencia.: 1 registros (0.01%)
+  - Muros colapsados: 1 registros (0.01%)
+  - Pircas mal hechas sin cementar.: 1 registros (0.01%)
+  - Se ha hecho un muro de contención pero no es suficiente.: 1 registros (0.01%)
+  - 01 Dique transversal y canalización de la quebrada: 1 registros (0.01%)
+  - Diques transversales en cada quebrada, el cual actualmente se encuentra colmatado: 1 registros (0.01%)
+  - muro de gavion de 50 m de longitud, 1m de alto: 1 registros (0.01%)
+  - Forestación de laderas: 1 registros (0.01%)
+  - Andenerias en la parte superior: 1 registros (0.01%)
+  - Se han hecho muros de contencion sin cimentacion.: 1 registros (0.01%)
+  - Reubicacion del trazo de la carretera de la antigua central.: 1 registros (0.01%)
+  - Cambio el curos de la carretra central y construccion del puente: 1 registros (0.01%)
+  - canal de piedra: 1 registros (0.01%)
+
+COLUMNA: RECOMENDAC
+Valores únicos no nulos: 5,441
+  - <NULO>: 4,645 registros (34.92%)
+  - Canalizar la Qda. Forestar laderas. Construir muros de contención No permitir más construcción de viviendas en el cauce de la Qda. : 212 registros (1.59%)
+  - Sin daños registrados.: 131 registros (0.98%)
+  - Afecta terrenos de cultivo: 98 registros (0.74%)
+  - Canalizar la Qda. Forestar laderas. Construir muros de contención No permitir más construcción de viviendas en el cauce de la Qda.  : 98 registros (0.74%)
+  - Forestar No regar por inundación No hacer cortes inadecuados (carreteras de acceso) Los canales tienen que ser con revestimiento : 69 registros (0.52%)
+  - Afecta pastos: 67 registros (0.50%)
+  - Afecta terrenos de cultivo.: 62 registros (0.47%)
+  - Afecta pastizales.: 61 registros (0.46%)
+  - Afecta 100 m de carretera: 54 registros (0.41%)
+  - Puede afectar terrenos de cultivo: 53 registros (0.40%)
+  - Afecta levemente: 51 registros (0.38%)
+  - Afecta 200 m de carretera: 51 registros (0.38%)
+  - Afecta 150 m de carretera: 46 registros (0.35%)
+  - Sin daños registrados: 37 registros (0.28%)
+  - Afecta terreno de pastoreo: 34 registros (0.26%)
+  - Afecta 300 m de carretera: 34 registros (0.26%)
+  - Afecta 250 m de carretera: 31 registros (0.23%)
+  - Puede afectar terrenos de cultivo.: 30 registros (0.23%)
+  - Afecta carretera.: 30 registros (0.23%)
+  - Afecta 50 m de carretera: 29 registros (0.22%)
+  - Afecta 70 m de carretera: 29 registros (0.22%)
+  - Afecta vegetación natural: 28 registros (0.21%)
+  - Afecta 80 m de carretera: 26 registros (0.20%)
+  - No registrados: 24 registros (0.18%)
+  - Afecta pastizales: 23 registros (0.17%)
+  - Puede afectar viviendas.: 23 registros (0.17%)
+  - Afecta 100 m de carretera.: 23 registros (0.17%)
+  - Afecta terreno de cultivo y vegetación natural: 23 registros (0.17%)
+  - Puede afectar carretera: 22 registros (0.17%)
+
+COLUMNA: FECHA_REGI
+Valores únicos no nulos: 29
+  - <NULO>: 12,936 registros (97.26%)
+  - 2023-06-27 00:00:00: 229 registros (1.72%)
+  - 2023-01-10 00:00:00: 93 registros (0.70%)
+  - 2018-12-04 00:00:00: 5 registros (0.04%)
+  - 2017-03-15 00:00:00: 4 registros (0.03%)
+  - 2019-07-08 00:00:00: 3 registros (0.02%)
+  - 2017-03-09 00:00:00: 2 registros (0.02%)
+  - 2019-07-18 00:00:00: 2 registros (0.02%)
+  - 2018-03-28 00:00:00: 2 registros (0.02%)
+  - 2007-03-14 00:00:00: 2 registros (0.02%)
+  - 2019-07-23 00:00:00: 2 registros (0.02%)
+  - 2019-07-19 00:00:00: 2 registros (0.02%)
+  - 2007-03-08 00:00:00: 1 registros (0.01%)
+  - 2019-07-17 00:00:00: 1 registros (0.01%)
+  - 2017-03-16 00:00:00: 1 registros (0.01%)
+  - 2012-02-07 00:00:00: 1 registros (0.01%)
+  - 2018-03-24 00:00:00: 1 registros (0.01%)
+  - 2017-03-08 00:00:00: 1 registros (0.01%)
+  - 2023-03-02 00:00:00: 1 registros (0.01%)
+  - 2018-04-13 00:00:00: 1 registros (0.01%)
+  - 2023-04-26 00:00:00: 1 registros (0.01%)
+  - 2009-09-29 00:00:00: 1 registros (0.01%)
+  - 2015-06-03 00:00:00: 1 registros (0.01%)
+  - 2011-08-17 00:00:00: 1 registros (0.01%)
+  - 2018-03-31 00:00:00: 1 registros (0.01%)
+  - 2023-02-09 00:00:00: 1 registros (0.01%)
+  - 2019-07-16 00:00:00: 1 registros (0.01%)
+  - 2018-04-05 00:00:00: 1 registros (0.01%)
+  - 2008-03-07 00:00:00: 1 registros (0.01%)
+  - 2018-10-24 00:00:00: 1 registros (0.01%)
+
+COLUMNA: DANHOS
+Valores únicos no nulos: 2
+  - <NULO>: 10,399 registros (78.19%)
+  - Probables: 2,131 registros (16.02%)
+  - Ocasionados: 770 registros (5.79%)
+
+COLUMNA: AUTOR
+Valores únicos no nulos: 348
+  - <NULO>: 3,833 registros (28.82%)
+  - INGEMMET (2003). Fidel L. & Zegarra J.: 1,399 registros (10.52%)
+  - INGEMMET (2003). Valenzuela, G., Vilchez, M.: 1,031 registros (7.75%)
+  - Valderrama P., Luque G.: 761 registros (5.72%)
+  - Campo: 702 registros (5.28%)
+  - INGEMMET (2003). Zavala, B./Guerrero, C.: 640 registros (4.81%)
+  - Zavala B., Vilchez M.: 546 registros (4.11%)
+  - INGEMMET (2003).  Núñez, S. & Rivera, M.: 458 registros (3.44%)
+  - INGEMMET (2003). Núñez, S. &  Villacorta, S.: 441 registros (3.32%)
+  - INGEMMET(2003. Núñez, S. & Villacorta, S.: 353 registros (2.65%)
+  - COEN: 322 registros (2.42%)
+  - INGEMMET. S.Núñez/L.Avilés-                     2002: 310 registros (2.33%)
+  - INGEMMET. S. Nuñez/L. Avilés-                     2002: 241 registros (1.81%)
+  - Fidel, L., Zegarra, Z.: 179 registros (1.35%)
+  - INGEMMET. Nuñez, S. /Avilés, L. /Villacorta, S.-2002: 172 registros (1.29%)
+  - INGEMMET. G.Valenzuela/M.Rivera-2002: 134 registros (1.01%)
+  - Zavala B, Valderrama P. (2006): 120 registros (0.90%)
+  - INGEMMET. Nuñez, S./ Villacorta, S./ Martinez, E. 2002: 119 registros (0.89%)
+  - INGEMMET. Núñez, S. & Villacorta, S.-                     2003: 117 registros (0.88%)
+  - INGEMMET (2003). Zavala, B., Guerrero, C.: 82 registros (0.62%)
+  - INGEMMET. Nuñez, S. / Avilés, L.-2002: 81 registros (0.61%)
+  - INGEMMET. Nuñez, S./ Martinez, E./ Villacorta, S. 2002: 71 registros (0.53%)
+  - Fidel, L., Zegarra, Z, (2005): 68 registros (0.51%)
+  - INGEMMET(2003). Núñez, S. & Villacorta, S.: 67 registros (0.50%)
+  - M. Vilchez, G. Luque: 64 registros (0.48%)
+  - INGEMMET. Nuñez, S. / Martinez, E. / Villacorta, S.- 2002: 63 registros (0.47%)
+  - Medina, L., Luque, G.: 56 registros (0.42%)
+  - INGEMMET:Ing.Bilberto Zavala.C /Bac.Manuel Vilchez M.: 54 registros (0.41%)
+  - INGEMMET. Nuñez, S./  Villacorta, S./ Martinez, E./ 2002: 49 registros (0.37%)
+  - INGEMMET. Núñez, S. & Rivera, M.-                     2003: 43 registros (0.32%)
+
+COLUMNA: TITULO_EST
+Valores únicos no nulos: 546
+  - <NULO>: 3,725 registros (28.01%)
+  - Riesgo Geológico en la Franja N° 4.: 2,853 registros (21.45%)
+  - Riesgo Geológico en la región Ancash: 1,920 registros (14.44%)
+  - Riesgo Geológico en la  Franja N°4.: 1,521 registros (11.44%)
+  - Estudio de Riesgo Geológico de la  Franja N°3: 1,278 registros (9.61%)
+  - ESTUDIO DE RIESGO GEOLOGICO EN LA REGIÓN HUÁNUCO: 546 registros (4.11%)
+  - Estudio de Riesgo Geológico de la Región Ucayali: 312 registros (2.35%)
+  - Estudio de Riesgo Geológico de la Franja N° 3: 108 registros (0.81%)
+  - Estudio Geoambiental de la cuenca del río Huaura: 100 registros (0.75%)
+  - GA25: Zona Sur, etapa I: Riesgo Geológico en Zonas Críticas, región Huancavelica: 71 registros (0.53%)
+  - Proyecto GA25: Estudio de Riesgos Geológicos en la región La Libertad: 60 registros (0.45%)
+  - INFORME DE EMERGENCIA N° 1348 - 25/4/2023 / COEN - INDECI / 07:00 HORAS (Informe N° 86): 33 registros (0.25%)
+  - Est. Factib. Geologia de la carretera la oroya-abancay.: 33 registros (0.25%)
+  - INFORME DE EMERGENCIA Nº 1362 - 26/4/2023 / COEN - INDECI / 01:00 HORAS (Informe N° 30): 23 registros (0.17%)
+  - Geología de los Cuadrángulos de Poyeni y Cutivireni.: 23 registros (0.17%)
+  - Zonas críticas por peligros geológicos en la región Lima. Primer reporte: 21 registros (0.16%)
+  - Estudio Geoambiental de la cuenca del río Hiaura: 13 registros (0.10%)
+  - Estudio geodinamico  cuenca del rio lurin: 12 registros (0.09%)
+  - Estudio Geodinámico de la cuenca del rio Mantaro.: 10 registros (0.08%)
+  - EVALUACIÓN DE PELIGROS GEOLÓGICOS EN EL SECTOR DE MARIPOSA Y SANTA ANA: 8 registros (0.06%)
+  - INFORME DE EMERGENCIA Nº 1366 - 26/4/2023 / COEN - INDECI / 06:50 HORAS (Informe N° 30): 7 registros (0.05%)
+  - Estudio geodinamico de la cuenca del rio mantaro.: 7 registros (0.05%)
+  - ESTUDIO DEL FENOMENO EL NIÑO: 7 registros (0.05%)
+  - A6768 "Evaluación geológica de las zonas afectadas por El Niño Costero 2017 en las regiones Lima, Ica": 5 registros (0.04%)
+  - Est. Factib. Geologia de la carretera la Oroya-Abancay.: 5 registros (0.04%)
+  - IT A7010: Evaluación de Peligros Geológicos en las Localidades de Pampa La Libertad, Eimar, Yungaypampa y Huallanca: 4 registros (0.03%)
+  - Opinión Técnica Peligros Geológicos en el distrito de Chaclacayo, provincia y departamento Lima: 4 registros (0.03%)
+  - Estudio geodinamico de la cuenca del rio lurin.: 4 registros (0.03%)
+  - Opinión Técnica sobre susceptibilidad a los peligros geológicos por movimientos en masa en la Quebrada Vizcachera - Vallecito (Distrito Lurigancho, Chosica, Departamento de Lima): 4 registros (0.03%)
+  - IT A7025: Evaluación de Peligros Geológicos en los sectores Pasacancha, Tarabamba y Colpa: 3 registros (0.02%)
+
+COLUMNA: FECHA
+Valores únicos no nulos: 515
+  - 01/04/03: 5,727 registros (43.06%)
+  - 05/02/07: 2,232 registros (16.78%)
+  - 19/03/08: 840 registros (6.32%)
+  - <NULO>: 246 registros (1.85%)
+  - 08/09/11: 120 registros (0.90%)
+  - 03/10/07: 99 registros (0.74%)
+  - 22/10/18: 88 registros (0.66%)
+  - 26/10/21: 87 registros (0.65%)
+  - 22/10/21: 85 registros (0.64%)
+  - 15/11/21: 79 registros (0.59%)
+  - 27/10/21: 70 registros (0.53%)
+  - 18/11/21: 60 registros (0.45%)
+  - 08/11/21: 58 registros (0.44%)
+  - 19/10/21: 55 registros (0.41%)
+  - 10/11/21: 53 registros (0.40%)
+  - 17/11/21: 52 registros (0.39%)
+  - 06/07/18: 52 registros (0.39%)
+  - 15/10/21: 48 registros (0.36%)
+  - 20/10/21: 44 registros (0.33%)
+  - 22/08/08: 44 registros (0.33%)
+  - 05/07/18: 36 registros (0.27%)
+  - 16/10/21: 35 registros (0.26%)
+  - 06/03/08: 34 registros (0.26%)
+  - 04/07/18: 34 registros (0.26%)
+  - 09/11/21: 33 registros (0.25%)
+  - 12/11/21: 33 registros (0.25%)
+  - 13/10/21: 30 registros (0.23%)
+  - 22/07/08: 30 registros (0.23%)
+  - 03/03/08: 27 registros (0.20%)
+  - 25/10/21: 27 registros (0.20%)
+
+COLUMNA: RUTA_FOTO
+Valores únicos no nulos: 1,772
+  - <NULO>: 11,522 registros (86.63%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00038212700001.jpg: 2 registros (0.02%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00038240100001.jpg: 2 registros (0.02%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00038202100001.jpg: 2 registros (0.02%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00038221800001.jpg: 2 registros (0.02%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00017289900001.jpg: 2 registros (0.02%)
+  - pRutaFoto: 2 registros (0.02%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00038210800001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00033247500001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00033246400001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00039028500001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014301100001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014866100001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014860000001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014859700001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014298800001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014855300001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014826100001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014848300001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00033246600001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014290700001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014282800001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014901500001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014306200001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014300000001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014688000001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00040023500001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014697800001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014834400001.jpg: 1 registros (0.01%)
+  - \\srvfile01\bdgeocientifica$\geofotos\peligros\00014297900001.jpg: 1 registros (0.01%)
+
+COLUMNA: ZONA
+Valores únicos no nulos: 3
+  - 18.0: 12,953 registros (97.39%)
+  - 17.0: 346 registros (2.60%)
+  - 0.0: 1 registros (0.01%)
+
+COLUMNA: COD_INT_MU
+Valores únicos no nulos: 1,373
+  - 0: 11,927 registros (89.68%)
+  - 400466: 2 registros (0.02%)
+  - 408045: 1 registros (0.01%)
+  - 407993: 1 registros (0.01%)
+  - 407874: 1 registros (0.01%)
+  - 400757: 1 registros (0.01%)
+  - 400725: 1 registros (0.01%)
+  - 408014: 1 registros (0.01%)
+  - 29362: 1 registros (0.01%)
+  - 400777: 1 registros (0.01%)
+  - 408026: 1 registros (0.01%)
+  - 400807: 1 registros (0.01%)
+  - 400808: 1 registros (0.01%)
+  - 407660: 1 registros (0.01%)
+  - 400713: 1 registros (0.01%)
+  - 400579: 1 registros (0.01%)
+  - 407810: 1 registros (0.01%)
+  - 400679: 1 registros (0.01%)
+  - 400694: 1 registros (0.01%)
+  - 400697: 1 registros (0.01%)
+  - 400809: 1 registros (0.01%)
+  - 400501: 1 registros (0.01%)
+  - 407661: 1 registros (0.01%)
+  - 390285: 1 registros (0.01%)
+  - 407986: 1 registros (0.01%)
+  - 400847: 1 registros (0.01%)
+  - 400584: 1 registros (0.01%)
+  - 407929: 1 registros (0.01%)
+  - 398576: 1 registros (0.01%)
+  - 398600: 1 registros (0.01%)
+
+COLUMNA: CD_DEPA
+Valores únicos no nulos: 14
+  - 15: 5,084 registros (38.23%)
+  - 02: 2,283 registros (17.17%)
+  - 12: 1,792 registros (13.47%)
+  - 10: 1,149 registros (8.64%)
+  - 19: 997 registros (7.50%)
+  - 09: 930 registros (6.99%)
+  - <NULO>: 396 registros (2.98%)
+  - 25: 313 registros (2.35%)
+  - 08: 111 registros (0.83%)
+  - 05: 94 registros (0.71%)
+  - 13: 69 registros (0.52%)
+  - 22: 45 registros (0.34%)
+  - 07: 28 registros (0.21%)
+  - 99: 8 registros (0.06%)
+  - 16: 1 registros (0.01%)
+
+COLUMNA: CD_PROV
+Valores únicos no nulos: 73
+  - 1501: 1,752 registros (13.17%)
+  - 1507: 1,058 registros (7.95%)
+  - 1506: 447 registros (3.36%)
+  - 1510: 434 registros (3.26%)
+  - 1903: 422 registros (3.17%)
+  - 1508: 411 registros (3.09%)
+  - 1002: 410 registros (3.08%)
+  - 0901: 409 registros (3.08%)
+  - <NULO>: 396 registros (2.98%)
+  - 1901: 388 registros (2.92%)
+  - 0205: 355 registros (2.67%)
+  - 1509: 342 registros (2.57%)
+  - 1203: 316 registros (2.38%)
+  - 1504: 289 registros (2.17%)
+  - 0907: 288 registros (2.17%)
+  - 1201: 275 registros (2.07%)
+  - 1206: 254 registros (1.91%)
+  - 0201: 242 registros (1.82%)
+  - 1202: 224 registros (1.68%)
+  - 1001: 205 registros (1.54%)
+  - 0214: 199 registros (1.50%)
+  - 1208: 198 registros (1.49%)
+  - 1204: 189 registros (1.42%)
+  - 1902: 187 registros (1.41%)
+  - 1207: 183 registros (1.38%)
+  - 0217: 181 registros (1.36%)
+  - 1503: 175 registros (1.32%)
+  - 1010: 172 registros (1.29%)
+  - 2503: 172 registros (1.29%)
+  - 0905: 170 registros (1.28%)
+
+COLUMNA: CD_DIST
+Valores únicos no nulos: 608
+  - 150132: 501 registros (3.77%)
+  - 150118: 431 registros (3.24%)
+  - <NULO>: 396 registros (2.98%)
+  - 150103: 213 registros (1.60%)
+  - 150901: 180 registros (1.35%)
+  - 100207: 168 registros (1.26%)
+  - 250301: 137 registros (1.03%)
+  - 150811: 131 registros (0.98%)
+  - 190307: 122 registros (0.92%)
+  - 150109: 115 registros (0.86%)
+  - 150722: 109 registros (0.82%)
+  - 190107: 105 registros (0.79%)
+  - 090101: 104 registros (0.78%)
+  - 150606: 97 registros (0.73%)
+  - 120302: 95 registros (0.71%)
+  - 150702: 94 registros (0.71%)
+  - 190201: 94 registros (0.71%)
+  - 150407: 90 registros (0.68%)
+  - 120206: 86 registros (0.65%)
+  - 020101: 85 registros (0.64%)
+  - 090705: 82 registros (0.62%)
+  - 150701: 80 registros (0.60%)
+  - 090103: 80 registros (0.60%)
+  - 120301: 79 registros (0.59%)
+  - 100205: 78 registros (0.59%)
+  - 150728: 75 registros (0.56%)
+  - 150906: 74 registros (0.56%)
+  - 120605: 72 registros (0.54%)
+  - 100201: 69 registros (0.52%)
+  - 020105: 63 registros (0.47%)
+
+COLUMNA: NM_DEPA
+Valores únicos no nulos: 15
+  - LIMA: 5,158 registros (38.78%)
+  - ANCASH: 2,393 registros (17.99%)
+  - JUNIN: 1,820 registros (13.68%)
+  - HUANUCO: 1,216 registros (9.14%)
+  - PASCO: 1,053 registros (7.92%)
+  - HUANCAVELICA: 959 registros (7.21%)
+  - UCAYALI: 322 registros (2.42%)
+  - CUSCO: 120 registros (0.90%)
+  - AYACUCHO: 98 registros (0.74%)
+  - LA LIBERTAD: 71 registros (0.53%)
+  - SAN MARTIN: 46 registros (0.35%)
+  - CALLAO: 29 registros (0.22%)
+  - FUERA DEL PERU: 8 registros (0.06%)
+  - <NULO>: 5 registros (0.04%)
+  - ---: 1 registros (0.01%)
+  - LORETO: 1 registros (0.01%)
+
+COLUMNA: NM_PROV
+Valores únicos no nulos: 73
+  - LIMA: 1,791 registros (13.47%)
+  - HUAROCHIRI: 1,058 registros (7.95%)
+  - HUARAL: 453 registros (3.41%)
+  - YAUYOS: 440 registros (3.31%)
+  - OXAPAMPA: 434 registros (3.26%)
+  - AMBO: 419 registros (3.15%)
+  - HUAURA: 415 registros (3.12%)
+  - PASCO: 415 registros (3.12%)
+  - HUANCAVELICA: 415 registros (3.12%)
+  - BOLOGNESI: 362 registros (2.72%)
+  - OYON: 345 registros (2.59%)
+  - CHANCHAMAYO: 325 registros (2.44%)
+  - TAYACAJA: 299 registros (2.25%)
+  - CANTA: 292 registros (2.20%)
+  - HUANCAYO: 278 registros (2.09%)
+  - SATIPO: 258 registros (1.94%)
+  - HUARAZ: 253 registros (1.90%)
+  - CONCEPCION: 225 registros (1.69%)
+  - HUANUCO: 223 registros (1.68%)
+  - DANIEL ALCIDES CARRION: 204 registros (1.53%)
+  - OCROS: 202 registros (1.52%)
+  - YAULI: 199 registros (1.50%)
+  - JAUJA: 195 registros (1.47%)
+  - TARMA: 185 registros (1.39%)
+  - RECUAY: 181 registros (1.36%)
+  - CAJATAMBO: 179 registros (1.35%)
+  - LAURICOCHA: 178 registros (1.34%)
+  - PADRE ABAD: 178 registros (1.34%)
+  - CHURCAMPA: 178 registros (1.34%)
+  - HUARI: 142 registros (1.07%)
+
+COLUMNA: NM_DIST
+Valores únicos no nulos: 592
+  - SAN JUAN DE LURIGANCHO: 506 registros (3.80%)
+  - LURIGANCHO: 442 registros (3.32%)
+  - ATE: 212 registros (1.59%)
+  - OYON: 180 registros (1.35%)
+  - SAN RAFAEL: 170 registros (1.28%)
+  - COMAS: 149 registros (1.12%)
+  - PADRE ABAD: 143 registros (1.08%)
+  - SAYAN: 132 registros (0.99%)
+  - VILLA RICA: 126 registros (0.95%)
+  - CIENEGUILLA: 119 registros (0.89%)
+  - PAUCARTAMBO: 116 registros (0.87%)
+  - SAN MATEO: 110 registros (0.83%)
+  - HUANCAVELICA: 105 registros (0.79%)
+  - IHUARI: 98 registros (0.74%)
+  - YANAHUANCA: 98 registros (0.74%)
+  - INDEPENDENCIA: 95 registros (0.71%)
+  - PERENE: 95 registros (0.71%)
+  - ANTIOQUIA: 94 registros (0.71%)
+  - SANTA ROSA DE QUIVES: 92 registros (0.69%)
+  - COLCABAMBA: 91 registros (0.68%)
+  - HUARAZ: 86 registros (0.65%)
+  - CHANCHAMAYO: 81 registros (0.61%)
+  - ACORIA: 81 registros (0.61%)
+  - MATUCANA: 80 registros (0.60%)
+  - HUACAR: 79 registros (0.59%)
+  - PACHANGARA: 76 registros (0.57%)
+  - SANTA EULALIA: 75 registros (0.56%)
+  - PAMPA HERMOSA: 74 registros (0.56%)
+  - YANACANCHA: 73 registros (0.55%)
+  - AMBO: 69 registros (0.52%)
+
+COLUMNA: PARAJE
+Valores únicos no nulos: 8,381
+  - <NULO>: 2,737 registros (20.58%)
+  - M. Izquierda Rio Santa: 17 registros (0.13%)
+  - Quebrada Cojup: 13 registros (0.10%)
+  - Cochas: 12 registros (0.09%)
+  - Tinco: 11 registros (0.08%)
+  - Acopalca: 11 registros (0.08%)
+  - Talud superior de carretera Villa Rica-Puerto Bermudez: 11 registros (0.08%)
+  - M. Derecha Rio Santa: 11 registros (0.08%)
+  - Puente Capelo: 11 registros (0.08%)
+  - San Juan: 10 registros (0.08%)
+  - Buenos Aires: 10 registros (0.08%)
+  - La Florida: 10 registros (0.08%)
+  - Quebrada S/N: 10 registros (0.08%)
+  - Cerro San Cristobal: 10 registros (0.08%)
+  - Puente Paucartambo: 10 registros (0.08%)
+  - Vista Alegre: 9 registros (0.07%)
+  - San Gerónimo de Surco: 9 registros (0.07%)
+  - Santa Rosa: 8 registros (0.06%)
+  - Chasquitambo: 8 registros (0.06%)
+  - San Isidro: 8 registros (0.06%)
+  - Cerro Ambococha: 8 registros (0.06%)
+  - Tres Cruces: 7 registros (0.05%)
+  - Rumichaca: 7 registros (0.05%)
+  - La Merced: 7 registros (0.05%)
+  - Rio Aguaytia: 7 registros (0.05%)
+  - M. Izquierda Rio Tablachaca: 7 registros (0.05%)
+  - Bellavista: 7 registros (0.05%)
+  - Margen Derecha Del Rio Boqueron.: 7 registros (0.05%)
+  - Buena Vista: 6 registros (0.05%)
+  - Cerro Inca Huagansa: 6 registros (0.05%)
+
+PRIMEROS 10 REGISTROS
+ MUESTRA                                                                   PROYECTO PROYECTO_C CODIGO_INV     NORTE     ESTE   LONGITUD   LATITUD FRANJA CUADRANGUL        DPTO  PROV        DIST CUENCA FECHA_MUES    TIPO_PELIG            PELIGRO_ES         PENDIENTE GRADO_ALTE GRADO_PELI GRADO_VULN RIESGO_EST MEDIDAS_PR                                                               RECOMENDAC FECHA_REGI      DANHOS                   AUTOR                                                            TITULO_EST    FECHA RUTA_FOTO  ZONA  COD_INT_MU CD_DEPA CD_PROV CD_DIST     NM_DEPA NM_PROV     NM_DIST                        PARAJE
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  115211002 9000034.0 762471.0 -78.612441 -9.038481    NaN       19-f      ANCASH SANTA    CHIMBOTE  Santa        NaT         Caida         Caída de Roca  Media (20 - 35º)        NaN      Medio      Medio       None        NaN                                       Pueden afectar levemente viviendas        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021801      ANCASH   SANTA    CHIMBOTE                   Co Chimbote
+Peligros                     Estudios de Riesgo Geológicos en la Región La Libertad      GA-25  115321032 9015700.0 764600.0 -78.594020 -8.896779    NaN       18-f LA LIBERTAD  VIRU GUADALUPITO    NaN        NaT         Flujo      Flujo de Detrito   Muy Baja (< 5º)        NaN       Bajo       Bajo       None        NaN                                                                      NaN        NaT Ocasionados   Medina, L., Luque, G. Proyecto GA25: Estudio de Riesgos Geológicos en la región La Libertad 19/12/08       NaN  17.0           0      13    1312  131203 LA LIBERTAD    VIRU GUADALUPITO            Pampa Santa Elvira
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  115321009 9023450.0 770300.0 -78.542688 -8.826406    NaN       18-f      ANCASH SANTA    CHIMBOTE  Santa        NaT  Otro Peligro           Arenamiento    Baja (5 - 20º)        NaN       Bajo       Bajo       None        NaN                                Puede afectar terrenos de cultivo y canal        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021801      ANCASH   SANTA    CHIMBOTE  M. Izquierda Quebrada Vinzos
+Peligros                     Estudios de Riesgo Geológicos en la Región La Libertad      GA-25  115421020 9060300.0 765000.0 -78.592960 -8.493697    NaN       17-f LA LIBERTAD  VIRU        CHAO   Chao        NaT  Otro Peligro           Arenamiento    Baja (5 - 20º)        NaN       Bajo       Bajo       None        NaN                                             Limpieza constante del canal        NaT Ocasionados   Medina, L., Luque, G. Proyecto GA25: Estudio de Riesgos Geológicos en la región La Libertad 17/12/08       NaN  17.0           0      13    1312  131202 LA LIBERTAD    VIRU        CHAO                  Cerro Urango
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  115321005 9028300.0 773050.0 -78.517996 -8.782414    NaN       18-f      ANCASH SANTA    CHIMBOTE  Santa        NaT  Otro Peligro     Erosión de Ladera  Media (20 - 35º)        NaN       Bajo       Bajo       None        NaN                              Puede afectar levemente terrenos de cultivo        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021801      ANCASH   SANTA    CHIMBOTE                Co Dos De Mayo
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  115321004 9028950.0 774850.0 -78.501684 -8.776432    NaN       18-f      ANCASH SANTA    CHIMBOTE  Santa        NaT  Otro Peligro     Erosión de Ladera Fuerte (35 - 50º)        NaN       Bajo       Bajo       None        NaN Puede afectar levemente tramo de carretera (km 28) y terrenos de cultivo        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021801      ANCASH   SANTA    CHIMBOTE Km 28+00 Carretera A Chimbote
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  125331091 9031800.0 777000.0 -78.482327 -8.750548    NaN       18-g      ANCASH SANTA    CHIMBOTE  Santa        NaT         Flujo      Flujo de Detrito    Baja (5 - 20º)        NaN       Bajo       Bajo       None        NaN                                       Puede afectar canal de Chavimochic        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021801      ANCASH   SANTA    CHIMBOTE               Co Casa Quemada
+Peligros                     Estudios de Riesgo Geológicos en la Región La Libertad      GA-25  125431079 9061500.0 783500.0 -78.425106 -8.481779    NaN       17-g LA LIBERTAD  VIRU        CHAO   Chao        NaT Mov. Complejo Deslizamiento - Flujo               NaN        NaN        NaN        NaN       None        NaN                                                                      NaN        NaT         NaN   Medina, L., Luque, G. Proyecto GA25: Estudio de Riesgos Geológicos en la región La Libertad 16/10/08       NaN  17.0           0      13    1312  131202 LA LIBERTAD    VIRU        CHAO                Cerro Huaylulo
+Peligros                     Estudios de Riesgo Geológicos en la Región La Libertad      GA-25  125431080 9060925.0 784300.0 -78.417811 -8.486927    NaN       17-g LA LIBERTAD  VIRU        CHAO   Chao        NaT         Flujo      Flujo de Detrito               NaN        NaN        NaN        NaN       None        NaN                                                                      NaN        NaT         NaN   Medina, L., Luque, G. Proyecto GA25: Estudio de Riesgos Geológicos en la región La Libertad 16/10/08       NaN  17.0           0      13    1312  131202 LA LIBERTAD    VIRU        CHAO           Quebrada Purgatorio
+Peligros Estudio de Riesgos Geológicos en las Regiones de Ancash, Huánuco y Ucayali       GA-4  125321100 9016450.0 805600.0 -78.221543 -8.887410    NaN       18-g      ANCASH SANTA      MACATE  Santa        NaT  Otro Peligro     Erosión de Ladera   Abrupta (> 70º)        NaN       Bajo       Bajo       None        NaN                                                                      NaN        NaT         NaN Valderrama P., Luque G.                                  Riesgo Geológico en la región Ancash 05/02/07       NaN  17.0           0      02    0218  021804      ANCASH   SANTA      MACATE                    Co Cuncato
+
+EJEMPLOS DE GEOMETRÍA
+Registro 0: POINT (-78.61244140999997 -9.038480779999986)
+Registro 1: POINT (-78.5940195 -8.89677936999999)
+Registro 2: POINT (-78.54268796999997 -8.826405959999988)
+
+================================================================================
+CAPA: Zonas_Criticas
+================================================================================
+Archivo: /home/sergi/Documents/projects/wintercamp/notebooks/zipfolder/Zonas_Criticas.shp
+Registros: 811
+Columnas: 30
+CRS: EPSG:4326
+Tipos de geometría: {'Point': 811}
+Geometrías nulas: 0
+Geometrías vacías: 0
+Geometrías válidas: 811
+
+EXTENSIÓN ESPACIAL ORIGINAL
+X mínimo: -78.59428632999999
+Y mínimo: -12.817690084999981
+X máximo: -72.38799556599997
+Y máximo: -8.460925029000009
+
+EXTENSIÓN EN EPSG:4326
+Oeste (longitud): -78.59428632999999
+Sur (latitud): -12.817690084999981
+Este (longitud): -72.38799556599997
+Norte (latitud): -8.460925029000009
+
+COLUMNAS, TIPOS Y NULOS
+- NUM: tipo=float64, nulos=0 (0.00%), únicos=811
+- PELIGROS_G: tipo=str, nulos=0 (0.00%), únicos=360
+- ZONA: tipo=float64, nulos=0 (0.00%), únicos=2
+- REGION: tipo=str, nulos=0 (0.00%), únicos=11
+- PARAJE: tipo=str, nulos=0 (0.00%), únicos=799
+- PROVINCIA: tipo=str, nulos=0 (0.00%), únicos=67
+- X: tipo=float64, nulos=0 (0.00%), únicos=807
+- X_GEO: tipo=float64, nulos=0 (0.00%), únicos=809
+- Y_GEO: tipo=float64, nulos=0 (0.00%), únicos=809
+- DISTRITO: tipo=str, nulos=0 (0.00%), únicos=304
+- Y: tipo=float64, nulos=0 (0.00%), únicos=804
+- BOLETIN: tipo=str, nulos=1 (0.12%), únicos=127
+- PROYECTO: tipo=str, nulos=0 (0.00%), únicos=25
+- ELEMENTO: tipo=str, nulos=1 (0.12%), únicos=339
+- RECOMEND: tipo=object, nulos=811 (100.00%), únicos=0
+- COD_PELIGR: tipo=str, nulos=37 (4.56%), únicos=7
+- COD_REGION: tipo=float64, nulos=0 (0.00%), únicos=274
+- COD_PELI_1: tipo=str, nulos=37 (4.56%), únicos=7
+- URL_BOLETI: tipo=str, nulos=75 (9.25%), únicos=119
+- FOTO: tipo=object, nulos=811 (100.00%), únicos=0
+- CD_DEPA: tipo=str, nulos=0 (0.00%), únicos=11
+- CD_PROV: tipo=str, nulos=0 (0.00%), únicos=64
+- CD_DIST: tipo=str, nulos=0 (0.00%), únicos=307
+- NM_DIST: tipo=str, nulos=2 (0.25%), únicos=301
+- NM_PROV: tipo=str, nulos=2 (0.25%), únicos=65
+- NM_DEPA: tipo=str, nulos=2 (0.25%), únicos=12
+- INDICADORA: tipo=str, nulos=2 (0.25%), únicos=1
+- ANIO: tipo=object, nulos=811 (100.00%), únicos=0
+- RECOMEND_1: tipo=object, nulos=811 (100.00%), únicos=0
+- geometry: tipo=geometry, nulos=0 (0.00%), únicos=no aplica
+
+ESTADÍSTICAS NUMÉRICAS
+            count          mean            std           min           25%           50%           75%           max
+NUM         811.0  1.133192e+03     547.062702  1.220000e+02  9.195000e+02  1.293000e+03  1.503500e+03  2.185000e+03
+ZONA        811.0  1.797904e+01       0.143345  1.700000e+01  1.800000e+01  1.800000e+01  1.800000e+01  1.800000e+01
+X           811.0  3.547018e+05  130146.597605  1.740500e+05  2.756639e+05  3.008330e+05  4.176235e+05  8.237750e+05
+X_GEO       811.0 -7.645463e+01       1.061894 -7.859429e+01 -7.708719e+01 -7.684923e+01 -7.586368e+01 -7.238800e+01
+Y_GEO       811.0 -1.092136e+01       1.205573 -1.281769e+01 -1.197284e+01 -1.110570e+01 -9.960083e+00 -8.460925e+00
+Y           811.0  8.792152e+06  133224.273812  8.581905e+06  8.675735e+06  8.771270e+06  8.898671e+06  9.064000e+06
+COD_REGION  811.0  7.390382e+01      75.910413  0.000000e+00  1.800000e+01  4.600000e+01  1.105000e+02  2.990000e+02
+
+VALORES POR COLUMNA
+
+COLUMNA: NUM
+Valores únicos no nulos: 811
+  - 209.0: 1 registros (0.12%)
+  - 1170.0: 1 registros (0.12%)
+  - 1169.0: 1 registros (0.12%)
+  - 185.0: 1 registros (0.12%)
+  - 184.0: 1 registros (0.12%)
+  - 190.0: 1 registros (0.12%)
+  - 244.0: 1 registros (0.12%)
+  - 246.0: 1 registros (0.12%)
+  - 227.0: 1 registros (0.12%)
+  - 1511.0: 1 registros (0.12%)
+  - 1374.0: 1 registros (0.12%)
+  - 1382.0: 1 registros (0.12%)
+  - 123.0: 1 registros (0.12%)
+  - 169.0: 1 registros (0.12%)
+  - 164.0: 1 registros (0.12%)
+  - 228.0: 1 registros (0.12%)
+  - 1448.0: 1 registros (0.12%)
+  - 1480.0: 1 registros (0.12%)
+  - 1503.0: 1 registros (0.12%)
+  - 1567.0: 1 registros (0.12%)
+  - 1585.0: 1 registros (0.12%)
+  - 1483.0: 1 registros (0.12%)
+  - 1578.0: 1 registros (0.12%)
+  - 1584.0: 1 registros (0.12%)
+  - 1452.0: 1 registros (0.12%)
+  - 1624.0: 1 registros (0.12%)
+  - 1625.0: 1 registros (0.12%)
+  - 1622.0: 1 registros (0.12%)
+  - 1619.0: 1 registros (0.12%)
+  - 1537.0: 1 registros (0.12%)
+
+COLUMNA: PELIGROS_G
+Valores únicos no nulos: 360
+  - Deslizamiento: 85 registros (10.48%)
+  - Flujo de detritos: 52 registros (6.41%)
+  - Caída de rocas: 34 registros (4.19%)
+  - Erosión fluvial: 33 registros (4.07%)
+  - Derrumbe: 32 registros (3.95%)
+  - Caída de rocas, flujo de detritos: 26 registros (3.21%)
+  - Flujo: 24 registros (2.96%)
+  - Inundación fluvial: 14 registros (1.73%)
+  - Inundación fluvial y erosión fluvial: 13 registros (1.60%)
+  - Erosión fluvial e inundación fluvial: 9 registros (1.11%)
+  - Arenamiento: 8 registros (0.99%)
+  - Flujos de detritos: 8 registros (0.99%)
+  - Flujo de detritos, caída de rocas y derrumbes: 7 registros (0.86%)
+  - Hundimiento: 7 registros (0.86%)
+  - Deslizamiento, flujo de detritos: 7 registros (0.86%)
+  - Flujo - derrumbe - caída de rocas: 6 registros (0.74%)
+  - Erosión fluvial y flujo de detritos: 5 registros (0.62%)
+  - Derrumbe y caída de rocas: 5 registros (0.62%)
+  - Erosión de ladera: 4 registros (0.49%)
+  - Deslizamiento, derrumbe, flujo de detritos: 4 registros (0.49%)
+  - Derrumbe, flujo de detritos: 4 registros (0.49%)
+  - Caída de rocas y flujo de detritos: 4 registros (0.49%)
+  - Derrumbe y erosión fluvial: 4 registros (0.49%)
+  - Inundación fluvial, erosión fluvial y flujo de detritos: 4 registros (0.49%)
+  - Flujo - derrumbe: 4 registros (0.49%)
+  - Deslizamiento, derrumbe y flujo de detritos: 4 registros (0.49%)
+  - Deslizamiento y caída de rocas: 4 registros (0.49%)
+  - Erosión fluvial, inundación fluvial: 4 registros (0.49%)
+  - Movimiento complejo: 4 registros (0.49%)
+  - Deslizamiento rotacional: 4 registros (0.49%)
+
+COLUMNA: ZONA
+Valores únicos no nulos: 2
+  - 18.0: 794 registros (97.90%)
+  - 17.0: 17 registros (2.10%)
+
+COLUMNA: REGION
+Valores únicos no nulos: 11
+  - Lima: 352 registros (43.40%)
+  - Ancash: 153 registros (18.87%)
+  - Junín: 76 registros (9.37%)
+  - Huánuco: 68 registros (8.38%)
+  - Huancavelica: 50 registros (6.17%)
+  - Ucayali: 44 registros (5.43%)
+  - Pasco: 34 registros (4.19%)
+  - Ayacucho: 11 registros (1.36%)
+  - Cusco: 9 registros (1.11%)
+  - La Libertad: 7 registros (0.86%)
+  - Callao: 7 registros (0.86%)
+
+COLUMNA: PARAJE
+Valores únicos no nulos: 799
+  - Punta Hermosa: 2 registros (0.25%)
+  - Pucayacu: 2 registros (0.25%)
+  - Santa Rosa: 2 registros (0.25%)
+  - Nevado Yanarraju: 2 registros (0.25%)
+  - Tilarwasi: 2 registros (0.25%)
+  - Socosbamba: 2 registros (0.25%)
+  - Aczo: 2 registros (0.25%)
+  - Sector Sillapata-Porvenir: 2 registros (0.25%)
+  - Carampa: 2 registros (0.25%)
+  - San Isidro: 2 registros (0.25%)
+  - Cerro El Agustino: 2 registros (0.25%)
+  - Quebrada Río Seco: 2 registros (0.25%)
+  - Pampa Gramadal, Km. 252-254, Panamericana Norte: 1 registros (0.12%)
+  - Campamento Chavimochic: 1 registros (0.12%)
+  - Bocatoma De Chavimochic: 1 registros (0.12%)
+  - Cerro Pariacalqui: 1 registros (0.12%)
+  - Portachuelo: 1 registros (0.12%)
+  - San Nicolás: 1 registros (0.12%)
+  - Parte media alta, de la quebrada Acararanco: 1 registros (0.12%)
+  - Cerro Pajan: 1 registros (0.12%)
+  - Valle del río Rupac, puente Cajas: 1 registros (0.12%)
+  - Pasamayo: 1 registros (0.12%)
+  - Malecón turístico: 1 registros (0.12%)
+  - Bocatoma Lule Alto - Ambar Puquio: 1 registros (0.12%)
+  - Cabeceras de la Quebrada Yanayacu (Ticllos): 1 registros (0.12%)
+  - Sector Chicabamba- Llacma, río Yurma: 1 registros (0.12%)
+  - Yauya-Huarijirca: 1 registros (0.12%)
+  - Huacyacancha: 1 registros (0.12%)
+  - Cerro Conchita, AH Jose Gálvez: 1 registros (0.12%)
+  - AA.HH Víctor Raul Haya-Cerro La Milla: 1 registros (0.12%)
+
+COLUMNA: PROVINCIA
+Valores únicos no nulos: 67
+  - Lima: 177 registros (21.82%)
+  - Huaura: 58 registros (7.15%)
+  - Bolognesi: 32 registros (3.95%)
+  - Oyón: 31 registros (3.82%)
+  - Canta: 26 registros (3.21%)
+  - Padre Abad: 26 registros (3.21%)
+  - Huari: 20 registros (2.47%)
+  - Huánuco: 20 registros (2.47%)
+  - Tayacaja: 20 registros (2.47%)
+  - Huancavelica: 19 registros (2.34%)
+  - Satipo: 17 registros (2.10%)
+  - Huaral: 16 registros (1.97%)
+  - Chanchamayo: 16 registros (1.97%)
+  - Ambo: 15 registros (1.85%)
+  - Pomabamba: 14 registros (1.73%)
+  - Yauyos: 14 registros (1.73%)
+  - Huaraz: 13 registros (1.60%)
+  - Pasco: 13 registros (1.60%)
+  - Huarochirí: 13 registros (1.60%)
+  - Concepción: 12 registros (1.48%)
+  - Daniel Alcides Carrión: 11 registros (1.36%)
+  - Oxapampa: 11 registros (1.36%)
+  - Huaylas: 10 registros (1.23%)
+  - Atalaya: 10 registros (1.23%)
+  - Tarma: 10 registros (1.23%)
+  - Cajatambo: 10 registros (1.23%)
+  - La Convención: 9 registros (1.11%)
+  - Carlos F. Fitzcarrald: 8 registros (0.99%)
+  - Coronel Portillo: 8 registros (0.99%)
+  - Churcampa: 8 registros (0.99%)
+
+COLUMNA: X
+Valores únicos no nulos: 807
+  - 289517.0: 2 registros (0.25%)
+  - 227250.0: 2 registros (0.25%)
+  - 418250.0: 2 registros (0.25%)
+  - 304768.0: 2 registros (0.25%)
+  - 810069.0: 1 registros (0.12%)
+  - 797000.0: 1 registros (0.12%)
+  - 798500.0: 1 registros (0.12%)
+  - 180359.500608: 1 registros (0.12%)
+  - 174050.0: 1 registros (0.12%)
+  - 223707.0: 1 registros (0.12%)
+  - 203128.0: 1 registros (0.12%)
+  - 227767.059515: 1 registros (0.12%)
+  - 225353.350525: 1 registros (0.12%)
+  - 260157.0: 1 registros (0.12%)
+  - 260426.0: 1 registros (0.12%)
+  - 261071.0: 1 registros (0.12%)
+  - 259037.0: 1 registros (0.12%)
+  - 237198.507653: 1 registros (0.12%)
+  - 249377.224932: 1 registros (0.12%)
+  - 228100.0: 1 registros (0.12%)
+  - 291543.0: 1 registros (0.12%)
+  - 274881.0: 1 registros (0.12%)
+  - 278244.0: 1 registros (0.12%)
+  - 282426.0: 1 registros (0.12%)
+  - 284016.0: 1 registros (0.12%)
+  - 285696.0: 1 registros (0.12%)
+  - 286150.0: 1 registros (0.12%)
+  - 286705.0: 1 registros (0.12%)
+  - 289456.864899: 1 registros (0.12%)
+  - 292196.31806: 1 registros (0.12%)
+
+COLUMNA: X_GEO
+Valores únicos no nulos: 809
+  - -75.74394753: 2 registros (0.25%)
+  - -76.77979615: 2 registros (0.25%)
+  - -78.17173198: 1 registros (0.12%)
+  - -78.30130831: 1 registros (0.12%)
+  - -78.28769224: 1 registros (0.12%)
+  - -77.90712607: 1 registros (0.12%)
+  - -77.96183101: 1 registros (0.12%)
+  - -77.5171745: 1 registros (0.12%)
+  - -77.70110464: 1 registros (0.12%)
+  - -77.47665669: 1 registros (0.12%)
+  - -77.49517045: 1 registros (0.12%)
+  - -77.20005323: 1 registros (0.12%)
+  - -77.19348383: 1 registros (0.12%)
+  - -77.1877165: 1 registros (0.12%)
+  - -77.19968884: 1 registros (0.12%)
+  - -77.39031726: 1 registros (0.12%)
+  - -77.27957556: 1 registros (0.12%)
+  - -77.47108934: 1 registros (0.12%)
+  - -76.91607826: 1 registros (0.12%)
+  - -77.06772606: 1 registros (0.12%)
+  - -77.03632053: 1 registros (0.12%)
+  - -76.99778714: 1 registros (0.12%)
+  - -76.98389208: 1 registros (0.12%)
+  - -76.96791624: 1 registros (0.12%)
+  - -76.9639089: 1 registros (0.12%)
+  - -76.95917538: 1 registros (0.12%)
+  - -76.934119: 1 registros (0.12%)
+  - -76.93361949: 1 registros (0.12%)
+  - -76.90843225: 1 registros (0.12%)
+  - -76.89663587: 1 registros (0.12%)
+
+COLUMNA: Y_GEO
+Valores únicos no nulos: 809
+  - -9.09936806: 2 registros (0.25%)
+  - -9.75466076: 2 registros (0.25%)
+  - -10.01643965: 1 registros (0.12%)
+  - -8.66165511: 1 registros (0.12%)
+  - -8.66110691: 1 registros (0.12%)
+  - -9.02800839: 1 registros (0.12%)
+  - -8.69990541: 1 registros (0.12%)
+  - -9.59165734: 1 registros (0.12%)
+  - -9.14878727: 1 registros (0.12%)
+  - -9.08967342: 1 registros (0.12%)
+  - -8.5800129: 1 registros (0.12%)
+  - -11.66377272: 1 registros (0.12%)
+  - -11.12941063: 1 registros (0.12%)
+  - -11.14753729: 1 registros (0.12%)
+  - -10.22654688: 1 registros (0.12%)
+  - -9.00111897: 1 registros (0.12%)
+  - -8.99677474: 1 registros (0.12%)
+  - -8.71154394: 1 registros (0.12%)
+  - -12.20783449: 1 registros (0.12%)
+  - -12.02012275: 1 registros (0.12%)
+  - -11.94968419: 1 registros (0.12%)
+  - -11.92979628: 1 registros (0.12%)
+  - -12.02555717: 1 registros (0.12%)
+  - -11.94969267: 1 registros (0.12%)
+  - -11.97188318: 1 registros (0.12%)
+  - -12.02194453: 1 registros (0.12%)
+  - -12.12834084: 1 registros (0.12%)
+  - -11.98154695: 1 registros (0.12%)
+  - -11.97630382: 1 registros (0.12%)
+  - -12.00737867: 1 registros (0.12%)
+
+COLUMNA: DISTRITO
+Valores únicos no nulos: 304
+  - Lurigancho: 43 registros (5.30%)
+  - San Juan de Lurigancho: 40 registros (4.93%)
+  - Sayán: 19 registros (2.34%)
+  - Carabayllo: 16 registros (1.97%)
+  - Oyón: 15 registros (1.85%)
+  - Huaura: 13 registros (1.60%)
+  - Santa Rosa de Quives: 12 registros (1.48%)
+  - Aquia: 12 registros (1.48%)
+  - Comas: 11 registros (1.36%)
+  - Cieneguilla: 11 registros (1.36%)
+  - Boquerón: 11 registros (1.36%)
+  - Ate Vitarte: 9 registros (1.11%)
+  - Padre Abad: 8 registros (0.99%)
+  - San Rafael: 8 registros (0.99%)
+  - Huaraz: 7 registros (0.86%)
+  - Villa María del Triunfo: 7 registros (0.86%)
+  - Ihuari: 7 registros (0.86%)
+  - Paccho: 7 registros (0.86%)
+  - Pachangara: 7 registros (0.86%)
+  - Chinchao: 7 registros (0.86%)
+  - Chao: 6 registros (0.74%)
+  - Ventanilla: 6 registros (0.74%)
+  - Caujul: 6 registros (0.74%)
+  - Pachacamac: 6 registros (0.74%)
+  - Canta: 6 registros (0.74%)
+  - Pampa Hermosa: 6 registros (0.74%)
+  - Santa Leonor: 6 registros (0.74%)
+  - Huacrachucro: 6 registros (0.74%)
+  - Huallanca: 5 registros (0.62%)
+  - San Ramón: 5 registros (0.62%)
+
+COLUMNA: Y
+Valores únicos no nulos: 804
+  - 8649727.0: 2 registros (0.25%)
+  - 8744750.0: 2 registros (0.25%)
+  - 8994078.0: 2 registros (0.25%)
+  - 8939253.0: 2 registros (0.25%)
+  - 9038536.0: 2 registros (0.25%)
+  - 8771270.0: 2 registros (0.25%)
+  - 8921199.0: 2 registros (0.25%)
+  - 8891438.0: 1 registros (0.12%)
+  - 9041500.0: 1 registros (0.12%)
+  - 9041550.0: 1 registros (0.12%)
+  - 9000778.01336: 1 registros (0.12%)
+  - 9037050.0: 1 registros (0.12%)
+  - 8938723.0: 1 registros (0.12%)
+  - 8987585.0: 1 registros (0.12%)
+  - 8994303.80713: 1 registros (0.12%)
+  - 9050687.28117: 1 registros (0.12%)
+  - 8709694.0: 1 registros (0.12%)
+  - 8768826.0: 1 registros (0.12%)
+  - 8766825.0: 1 registros (0.12%)
+  - 8868718.0: 1 registros (0.12%)
+  - 9004166.07682: 1 registros (0.12%)
+  - 9004724.4391: 1 registros (0.12%)
+  - 9036150.0: 1 registros (0.12%)
+  - 8670375.0: 1 registros (0.12%)
+  - 8678194.0: 1 registros (0.12%)
+  - 8680425.0: 1 registros (0.12%)
+  - 8669841.0: 1 registros (0.12%)
+  - 8678247.0: 1 registros (0.12%)
+  - 8675795.0: 1 registros (0.12%)
+  - 8670260.0: 1 registros (0.12%)
+
+COLUMNA: BOLETIN
+Valores únicos no nulos: 127
+  - Riesgos geológicos en la región Ancash - [Boletín C 38]: 114 registros (14.06%)
+  - Peligro geológico en la región Lima - [Boletín C 76]: 107 registros (13.19%)
+  - Peligro geológico en la región Lima - [Boletín C 76] Peligros geológicos en el área de Lima Metropolitana y la región Callao - [Boletín C 59]: 85 registros (10.48%)
+  - Peligros geológicos en Lima Este: 73 registros (9.00%)
+  - Estudio de riesgos geológicos en la región Huánuco - [Boletín C 34]: 60 registros (7.40%)
+  - Peligro geológico en la región Junín - [Boletín C 72]: 58 registros (7.15%)
+  - Peligro geológico en la región Lima - [Boletín C 76] Estudio geoambiental de la cuenca del río Huaura - [Boletín C 41]: 54 registros (6.66%)
+  - Riesgos geológicos en la región Ucayali - [Boletín C 37]: 44 registros (5.43%)
+  - Peligro geológico en la región Huancavelica - [Boletín C 69]: 34 registros (4.19%)
+  - Peligro geológico en la región Pasco - [Boletín C 73]: 25 registros (3.08%)
+  - Peligro geológico en la región Lima - [Boletín C 76] Peligros geológicos en Lima Este Peligros geológicos en el área de Lima Metropolitana y la región Callao - [Boletín C 59]: 15 registros (1.85%)
+  - Riesgo geológico en la región La Libertad [Boletín C 50]: 7 registros (0.86%)
+  - Estudio de riesgos geológicos del Perú: Franja N° 4 - [Boletín C 29]: 6 registros (0.74%)
+  - Peligro geológico en la región Ayacucho [Boletín C 70]: 6 registros (0.74%)
+  - Peligro geológico en la región Cusco - [Boletín C 74]: 5 registros (0.62%)
+  - Peligro geológico en la región Lima - [Boletín C 76] Estudio de riesgos geológicos del Perú: Franja N° 4 - [Boletín C 29]: 3 registros (0.37%)
+  - Informe Técnico N° A6982: 2 registros (0.25%)
+  - Informe Técnico N° A6946: 2 registros (0.25%)
+  - Peligros geológicos en Lima Este Peligro geológico en la región Lima - [Boletín C 76] Peligros geológicos en el área de Lima Metropolitana y la región Callao - [Boletín C 59]: 2 registros (0.25%)
+  - Informe Técnico N° A6972: 1 registros (0.12%)
+  - Informe Técnico N° A6908: 1 registros (0.12%)
+  - Informe Técnico N° A7086: 1 registros (0.12%)
+  - Informe Técnico N° A6927: 1 registros (0.12%)
+  - Informe Técnico N° A6795: 1 registros (0.12%)
+  - Informe Técnico N° A6840: 1 registros (0.12%)
+  - Informe Técnico N° A6907: 1 registros (0.12%)
+  - Informe Técnico N° A6962: 1 registros (0.12%)
+  - Informe Técnico N° A6880: 1 registros (0.12%)
+  - Informe Técnico N° A7170: 1 registros (0.12%)
+  - Informe Técnico N° A7132: 1 registros (0.12%)
+
+COLUMNA: PROYECTO
+Valores únicos no nulos: 25
+  - GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali: 218 registros (26.88%)
+  - GA-25A: Riesgo geológico en las regiones Pasco, Junín y Lima: 189 registros (23.30%)
+  - ACT-11: Evaluación de peligros geológicos a nivel nacional: 111 registros (13.69%)
+  - GA11: Peligros Geológicos en el área de Lima Metropolitana y la Región Callao: 84 registros (10.36%)
+  - Estudio Geoambiental de la cuenca del río Huaura: 54 registros (6.66%)
+  - GA-25C: Riesgo geológico en las regiones Ayacucho, Huancavelica e Ica: 38 registros (4.69%)
+  - ACT-07: Evaluación de peligros geológicos a nivel nacional: 37 registros (4.56%)
+  - ACT-01: Estandarización y asistencia técnica a los gobiernos locales, regionales y nacional: 22 registros (2.71%)
+  - ACT-11: Evaluación de peligros geológicos a nivel nacional GA11: Peligros Geológicos en el área de Lima Metropolitana y la Región Callao: 10 registros (1.23%)
+  - Estudio de Riesgos Geológicos en el Perú: Franja 4: 9 registros (1.11%)
+  - ACT-7: Evaluación de peligros geológicos y consideraciones geotécnicas a nivel nacional: 8 registros (0.99%)
+  - GA-25: Riesgo geológico en la región La Libertad: 7 registros (0.86%)
+  - GA-44: Riesgo geológico en las regiones Cusco y Puno: 5 registros (0.62%)
+  - GA-25A: Riesgo geológico en las regiones Pasco, Junín y Lima ACT-07: Evaluación de peligros geológicos a nivel nacional: 5 registros (0.62%)
+  - GA-25A: Riesgo geológico en las regiones Pasco, Junín y Lima ACT-11: Evaluación de peligros geológicos a nivel nacional: 4 registros (0.49%)
+  - GA11: Peligros Geológicos en el área de Lima Metropolitana y la Región Callao-Informe técnico A6905: 1 registros (0.12%)
+  - GA-25A: Riesgo geológico en las regiones Pasco, Junín y Lima- Informe técnico A6910: 1 registros (0.12%)
+  - GA-25C: Riesgo geológico en las regiones Ayacucho, Huancavelica e Ica-Informe técnico A6878: 1 registros (0.12%)
+  - GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali- ACT-07: Evaluación de peligros geológicos a nivel nacional: 1 registros (0.12%)
+  - ACT-11: Evaluación de peligros geológicos a nivel nacional Peligro geológico en la región Lima - [Boletín C 76] Peligros geológicos en el área de Lima Metropolitana y la región Callao - [Boletín C 59]: 1 registros (0.12%)
+  - GA-25A: Riesgo geológico en las regiones Pasco, Junín y Lima ACT11: Evaluación de peligros geológicos a nivel nacional: 1 registros (0.12%)
+  - ACT11: Evaluación de peligros geológicos a nivel nacional: 1 registros (0.12%)
+  - GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali ACT-07: Evaluación de peligros geológicos a nivel nacional: 1 registros (0.12%)
+  - Proyecto GA07: Apoyo técnico en riesgos geológicos a entidades públicas: 1 registros (0.12%)
+  - GA-25C: Riesgo geológico en las regiones Ayacucho, Huancavelica e Ica ACT-11 Informe Técnico N° A 6907: 1 registros (0.12%)
+
+COLUMNA: ELEMENTO
+Valores únicos no nulos: 339
+  - Viviendas: 117 registros (14.43%)
+  - Carretera: 116 registros (14.30%)
+  - Carretera y Viviendas: 43 registros (5.30%)
+  - Carretera y Cultivos: 31 registros (3.82%)
+  - Cultivos y Viviendas: 24 registros (2.96%)
+  - Carretera, cultivos y Viviendas: 20 registros (2.47%)
+  - Viviendas y vías de acceso: 18 registros (2.22%)
+  - Viviendas, infraestructuras y vías de acceso: 11 registros (1.36%)
+  - Cultivos: 10 registros (1.23%)
+  - Asentamientos humanos.: 9 registros (1.11%)
+  - Los lugares afectados por derrumbes podrían ser las viviendas y vías de acceso ubicados al pie de los muros o pircas precarias.: 7 registros (0.86%)
+  - Caminos de acceso y Viviendas: 6 registros (0.74%)
+  - Las ocurrencias de flujos podrían comprometer la seguridad física de las viviendas y las vías de acceso en la zona.: 6 registros (0.74%)
+  - Carretera y Puente: 5 registros (0.62%)
+  - Viviendas y terrenos de cultivo: 5 registros (0.62%)
+  - Cultivos y Carretera: 4 registros (0.49%)
+  - Carreteras, espigones y zonas urbanas.: 4 registros (0.49%)
+  - Cultivos, poblado y Carretera: 4 registros (0.49%)
+  - Podrían ser afectadas las viviendas asentadas en las laderas de los cerros sobre pircas, así como las viviendas y población asentadas en el cauce de las quebradas: 4 registros (0.49%)
+  - Carretera, terreno de cultivo, viviendas: 4 registros (0.49%)
+  - Puente: 4 registros (0.49%)
+  - Viviendas, carretera: 4 registros (0.49%)
+  - Trocha carrozable de acceso, terreno de cultivo, viviendas: 4 registros (0.49%)
+  - En temporada de lluvias puede llegar a obstruirse la carretera Federico Basadre, vía importante que comunica Huánuco-Aguaytía-Pucallpa, caracterizada por tránsito fluido de transporte de pasajeros y de carga.: 4 registros (0.49%)
+  - Carretera, cultivos y Puente: 3 registros (0.37%)
+  - Las ocurrencias de flujos podrían comprometer la seguridad física de las viviendas y las vías de acceso en la zona.Las viviendas de la zona fueron afectadas por flujos durante el niño costero del 2017.: 3 registros (0.37%)
+  - Carretera, pastizales y Viviendas: 3 registros (0.37%)
+  - Cultivos, pastizales y Viviendas: 3 registros (0.37%)
+  - Carretera : 3 registros (0.37%)
+  - Poblado y Carretera: 2 registros (0.25%)
+
+COLUMNA: RECOMEND
+Valores únicos no nulos: 0
+  - <NULO>: 811 registros (100.00%)
+
+COLUMNA: COD_PELIGR
+Valores únicos no nulos: 7
+  - t: 439 registros (54.13%)
+  - t,x: 101 registros (12.45%)
+  - t,v: 94 registros (11.59%)
+  - v: 78 registros (9.62%)
+  - <NULO>: 37 registros (4.56%)
+  - t,v,x: 32 registros (3.95%)
+  - x: 25 registros (3.08%)
+  - v,x: 5 registros (0.62%)
+
+COLUMNA: COD_REGION
+Valores únicos no nulos: 274
+  - 1.0: 16 registros (1.97%)
+  - 2.0: 15 registros (1.85%)
+  - 4.0: 14 registros (1.73%)
+  - 3.0: 14 registros (1.73%)
+  - 5.0: 13 registros (1.60%)
+  - 7.0: 12 registros (1.48%)
+  - 6.0: 12 registros (1.48%)
+  - 22.0: 12 registros (1.48%)
+  - 21.0: 12 registros (1.48%)
+  - 10.0: 11 registros (1.36%)
+  - 9.0: 11 registros (1.36%)
+  - 8.0: 11 registros (1.36%)
+  - 26.0: 11 registros (1.36%)
+  - 20.0: 11 registros (1.36%)
+  - 25.0: 11 registros (1.36%)
+  - 29.0: 10 registros (1.23%)
+  - 14.0: 10 registros (1.23%)
+  - 27.0: 10 registros (1.23%)
+  - 19.0: 10 registros (1.23%)
+  - 18.0: 10 registros (1.23%)
+  - 30.0: 9 registros (1.11%)
+  - 23.0: 9 registros (1.11%)
+  - 11.0: 9 registros (1.11%)
+  - 24.0: 9 registros (1.11%)
+  - 28.0: 9 registros (1.11%)
+  - 31.0: 9 registros (1.11%)
+  - 17.0: 9 registros (1.11%)
+  - 15.0: 9 registros (1.11%)
+  - 13.0: 9 registros (1.11%)
+  - 32.0: 8 registros (0.99%)
+
+COLUMNA: COD_PELI_1
+Valores únicos no nulos: 7
+  - 20: 439 registros (54.13%)
+  - 20,24: 101 registros (12.45%)
+  - 20,22: 94 registros (11.59%)
+  - 22: 78 registros (9.62%)
+  - <NULO>: 37 registros (4.56%)
+  - 20,22,24: 32 registros (3.95%)
+  - 24: 25 registros (3.08%)
+  - 22,24: 5 registros (0.62%)
+
+COLUMNA: URL_BOLETI
+Valores únicos no nulos: 119
+  - https://hdl.handle.net/20.500.12544/2571: 264 registros (32.55%)
+  - https://hdl.handle.net/20.500.12544/243: 116 registros (14.30%)
+  - <NULO>: 75 registros (9.25%)
+  - https://hdl.handle.net/20.500.12544/278: 60 registros (7.40%)
+  - https://hdl.handle.net/20.500.12544/2545: 58 registros (7.15%)
+  - https://hdl.handle.net/20.500.12544/242: 44 registros (5.43%)
+  - https://hdl.handle.net/20.500.12544/2479: 34 registros (4.19%)
+  - https://hdl.handle.net/20.500.12544/2563: 26 registros (3.21%)
+  - https://hdl.handle.net/20.500.12544/290: 7 registros (0.86%)
+  - https://hdl.handle.net/20.500.12544/263: 6 registros (0.74%)
+  - https://hdl.handle.net/20.500.12544/2480: 6 registros (0.74%)
+  - https://hdl.handle.net/20.500.12544/2564: 5 registros (0.62%)
+  - https://hdl.handle.net/20.500.12544/2535: 2 registros (0.25%)
+  - https://hdl.handle.net/20.500.12544/2387: 2 registros (0.25%)
+  - https://hdl.handle.net/20.500.12544/2571 http://sigrid.cenepred.gob.pe/docs/PARA%20PUBLICAR/INGEMMET/Peligros%20geologicos_area%20de%20Lima%20metropolitana%20y%20Region%20Callao_2015.pdf: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2423: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2196: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/3179: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2330: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/1274: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/1878: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2212: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2483: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2034: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/3193: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/3098: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/4370: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/1190: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/2255: 1 registros (0.12%)
+  - https://hdl.handle.net/20.500.12544/3045: 1 registros (0.12%)
+
+COLUMNA: FOTO
+Valores únicos no nulos: 0
+  - <NULO>: 811 registros (100.00%)
+
+COLUMNA: CD_DEPA
+Valores únicos no nulos: 11
+  - 15: 353 registros (43.53%)
+  - 02: 152 registros (18.74%)
+  - 12: 75 registros (9.25%)
+  - 10: 68 registros (8.38%)
+  - 09: 50 registros (6.17%)
+  - 25: 44 registros (5.43%)
+  - 19: 35 registros (4.32%)
+  - 05: 11 registros (1.36%)
+  - 08: 9 registros (1.11%)
+  - 13: 7 registros (0.86%)
+  - 07: 7 registros (0.86%)
+
+COLUMNA: CD_PROV
+Valores únicos no nulos: 64
+  - 1501: 177 registros (21.82%)
+  - 1508: 58 registros (7.15%)
+  - 0205: 32 registros (3.95%)
+  - 1509: 30 registros (3.70%)
+  - 1504: 26 registros (3.21%)
+  - 2503: 26 registros (3.21%)
+  - 1001: 21 registros (2.59%)
+  - 0901: 21 registros (2.59%)
+  - 0210: 20 registros (2.47%)
+  - 0907: 18 registros (2.22%)
+  - 1506: 17 registros (2.10%)
+  - 1206: 17 registros (2.10%)
+  - 1203: 16 registros (1.97%)
+  - 1002: 15 registros (1.85%)
+  - 1510: 14 registros (1.73%)
+  - 1901: 13 registros (1.60%)
+  - 1507: 13 registros (1.60%)
+  - 0216: 12 registros (1.48%)
+  - 1202: 12 registros (1.48%)
+  - 0201: 11 registros (1.36%)
+  - 1902: 11 registros (1.36%)
+  - 1903: 11 registros (1.36%)
+  - 1503: 11 registros (1.36%)
+  - 2502: 10 registros (1.23%)
+  - 1207: 10 registros (1.23%)
+  - 0212: 9 registros (1.11%)
+  - 0809: 9 registros (1.11%)
+  - 0219: 8 registros (0.99%)
+  - 2501: 8 registros (0.99%)
+  - 0905: 8 registros (0.99%)
+
+COLUMNA: CD_DIST
+Valores únicos no nulos: 307
+  - 150118: 45 registros (5.55%)
+  - 150132: 38 registros (4.69%)
+  - 150811: 19 registros (2.34%)
+  - 150106: 16 registros (1.97%)
+  - 150901: 15 registros (1.85%)
+  - 150806: 14 registros (1.73%)
+  - 250307: 13 registros (1.60%)
+  - 150407: 12 registros (1.48%)
+  - 020504: 12 registros (1.48%)
+  - 150109: 11 registros (1.36%)
+  - 150103: 8 registros (0.99%)
+  - 150606: 8 registros (0.99%)
+  - 150808: 8 registros (0.99%)
+  - 100207: 8 registros (0.99%)
+  - 020101: 7 registros (0.86%)
+  - 150143: 7 registros (0.86%)
+  - 150906: 7 registros (0.86%)
+  - 131202: 6 registros (0.74%)
+  - 150110: 6 registros (0.74%)
+  - 070106: 6 registros (0.74%)
+  - 150123: 6 registros (0.74%)
+  - 250301: 6 registros (0.74%)
+  - 120605: 6 registros (0.74%)
+  - 150809: 6 registros (0.74%)
+  - 120206: 6 registros (0.74%)
+  - 100701: 6 registros (0.74%)
+  - 100103: 6 registros (0.74%)
+  - 150903: 5 registros (0.62%)
+  - 120305: 5 registros (0.62%)
+  - 120301: 5 registros (0.62%)
+
+COLUMNA: NM_DIST
+Valores únicos no nulos: 301
+  - LURIGANCHO: 45 registros (5.55%)
+  - SAN JUAN DE LURIGANCHO: 38 registros (4.69%)
+  - SAYAN: 19 registros (2.34%)
+  - CARABAYLLO: 16 registros (1.97%)
+  - OYON: 15 registros (1.85%)
+  - HUAURA: 14 registros (1.73%)
+  - BOQUERON: 13 registros (1.60%)
+  - COMAS: 12 registros (1.48%)
+  - SANTA ROSA DE QUIVES: 12 registros (1.48%)
+  - AQUIA: 12 registros (1.48%)
+  - CIENEGUILLA: 11 registros (1.36%)
+  - ATE: 8 registros (0.99%)
+  - PACCHO: 8 registros (0.99%)
+  - SAN RAFAEL: 8 registros (0.99%)
+  - HUARAZ: 7 registros (0.86%)
+  - VILLA MARIA DEL TRIUNFO: 7 registros (0.86%)
+  - IHUARI: 7 registros (0.86%)
+  - PACHANGARA: 7 registros (0.86%)
+  - CHAO: 6 registros (0.74%)
+  - VENTANILLA: 6 registros (0.74%)
+  - PACHACAMAC: 6 registros (0.74%)
+  - PADRE ABAD: 6 registros (0.74%)
+  - PAMPA HERMOSA: 6 registros (0.74%)
+  - SANTA LEONOR: 6 registros (0.74%)
+  - HUACRACHUCO: 6 registros (0.74%)
+  - CHINCHAO: 6 registros (0.74%)
+  - HUALLANCA: 5 registros (0.62%)
+  - CAUJUL: 5 registros (0.62%)
+  - SAN RAMON: 5 registros (0.62%)
+  - CHANCHAMAYO: 5 registros (0.62%)
+
+COLUMNA: NM_PROV
+Valores únicos no nulos: 65
+  - LIMA: 176 registros (21.70%)
+  - HUAURA: 58 registros (7.15%)
+  - BOLOGNESI: 32 registros (3.95%)
+  - OYON: 30 registros (3.70%)
+  - CANTA: 26 registros (3.21%)
+  - PADRE ABAD: 26 registros (3.21%)
+  - HUANUCO: 21 registros (2.59%)
+  - HUANCAVELICA: 21 registros (2.59%)
+  - HUARI: 19 registros (2.34%)
+  - TAYACAJA: 18 registros (2.22%)
+  - SATIPO: 17 registros (2.10%)
+  - HUARAL: 16 registros (1.97%)
+  - CHANCHAMAYO: 16 registros (1.97%)
+  - AMBO: 15 registros (1.85%)
+  - YAUYOS: 14 registros (1.73%)
+  - PASCO: 13 registros (1.60%)
+  - HUAROCHIRI: 13 registros (1.60%)
+  - POMABAMBA: 12 registros (1.48%)
+  - CONCEPCION: 12 registros (1.48%)
+  - HUARAZ: 11 registros (1.36%)
+  - DANIEL ALCIDES CARRION: 11 registros (1.36%)
+  - OXAPAMPA: 11 registros (1.36%)
+  - CAJATAMBO: 11 registros (1.36%)
+  - ATALAYA: 10 registros (1.23%)
+  - TARMA: 10 registros (1.23%)
+  - HUAYLAS: 9 registros (1.11%)
+  - LA CONVENCION: 9 registros (1.11%)
+  - SIHUAS: 8 registros (0.99%)
+  - CORONEL PORTILLO: 8 registros (0.99%)
+  - CHURCAMPA: 8 registros (0.99%)
+
+COLUMNA: NM_DEPA
+Valores únicos no nulos: 12
+  - LIMA: 351 registros (43.28%)
+  - ANCASH: 151 registros (18.62%)
+  - JUNIN: 75 registros (9.25%)
+  - HUANUCO: 68 registros (8.38%)
+  - HUANCAVELICA: 50 registros (6.17%)
+  - UCAYALI: 44 registros (5.43%)
+  - PASCO: 35 registros (4.32%)
+  - AYACUCHO: 11 registros (1.36%)
+  - CUSCO: 9 registros (1.11%)
+  - LA LIBERTAD: 7 registros (0.86%)
+  - CALLAO: 7 registros (0.86%)
+  - <NULO>: 2 registros (0.25%)
+  - Lima: 1 registros (0.12%)
+
+COLUMNA: INDICADORA
+Valores únicos no nulos: 1
+  - A: 809 registros (99.75%)
+  - <NULO>: 2 registros (0.25%)
+
+COLUMNA: ANIO
+Valores únicos no nulos: 0
+  - <NULO>: 811 registros (100.00%)
+
+COLUMNA: RECOMEND_1
+Valores únicos no nulos: 0
+  - <NULO>: 811 registros (100.00%)
+
+PRIMEROS 10 REGISTROS
+   NUM                                PELIGROS_G  ZONA      REGION                                          PARAJE PROVINCIA             X      X_GEO      Y_GEO   DISTRITO            Y                                                                                                                                        BOLETIN                                                                      PROYECTO                                                                            ELEMENTO RECOMEND COD_PELIGR  COD_REGION COD_PELI_1                               URL_BOLETI FOTO CD_DEPA CD_PROV CD_DIST    NM_DIST NM_PROV     NM_DEPA INDICADORA ANIO RECOMEND_1
+ 209.0                               Arenamiento  17.0      Ancash Pampa Gramadal, Km. 252-254, Panamericana Norte   Huarmey 810069.000000 -78.171732 -10.016440    Huarmey 8.891438e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                           Carretera     None          x        83.0         24  https://hdl.handle.net/20.500.12544/243 None      02    0211  021101    HUARMEY HUARMEY      ANCASH          A None       None
+1170.0                         Flujo de detritos  17.0 La Libertad                          Campamento Chavimochic      Virú 797000.000000 -78.301308  -8.661655       Chao 9.041500e+06                                                                                       Riesgo geológico en la región La Libertad [Boletín C 50]                              GA-25: Riesgo geológico en la región La Libertad   Puede afectar a las viviendas del campamento Chavimochic asentadas en el abanico.     None          t        52.0         20  https://hdl.handle.net/20.500.12544/290 None      13    1312  131202       CHAO    VIRU LA LIBERTAD          A None       None
+1169.0                         Flujo de detritos  17.0 La Libertad                         Bocatoma De Chavimochic      Virú 798500.000000 -78.287692  -8.661107       Chao 9.041550e+06                                                                                       Riesgo geológico en la región La Libertad [Boletín C 50]                              GA-25: Riesgo geológico en la región La Libertad Puede afectar la infraestructura de la bocatoma principal del proyecto Chavimochic.     None          t        51.0         20  https://hdl.handle.net/20.500.12544/290 None      13    1312  131202       CHAO    VIRU LA LIBERTAD          A None       None
+ 185.0      Erosión de ladera, flujo de detritos  18.0      Ancash                               Cerro Pariacalqui   Huaylas 180359.500608 -77.907126  -9.028008      Huata 9.000778e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                           Viviendas     None        t,x        59.0      20,24  https://hdl.handle.net/20.500.12544/243 None      02    0212  021203      HUATA HUAYLAS      ANCASH          A None       None
+ 184.0        Caída de rocas, avalancha de rocas  18.0      Ancash                                     Portachuelo   Huaylas 174050.000000 -77.961831  -8.699905  Huallanca 9.037050e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                           Carretera     None          t        58.0         20  https://hdl.handle.net/20.500.12544/243 None      02    0212  021202  HUALLANCA HUAYLAS      ANCASH          A None       None
+ 190.0                             Deslizamiento  18.0      Ancash                                     San Nicolás    Huaraz 223707.000000 -77.517174  -9.591657     Huaraz 8.938723e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                           Carretera     None          t        64.0         20  https://hdl.handle.net/20.500.12544/243 None      02    0201  020101     HUARAZ  HUARAZ      ANCASH          A None       None
+ 244.0                                  Derrumbe  18.0      Ancash     Parte media alta, de la quebrada Acararanco    Yungay 203128.000000 -77.701105  -9.148787 Ranrahirca 8.987585e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                 Poblado y Carretera     None          t       118.0         20  https://hdl.handle.net/20.500.12544/243 None      02    0220  022006 RANRAHIRCA  YUNGAY      ANCASH          A None       None
+ 246.0                                  Derrumbe  18.0      Ancash                                     Cerro Pajan    Yungay 227767.059515 -77.476657  -9.089673     Yanama 8.994304e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                              Camino rural (1000 m).     None          t       120.0         20  https://hdl.handle.net/20.500.12544/243 None      02    0220  022008     YANAMA  YUNGAY      ANCASH          A None       None
+ 227.0 Flujo de detritos y avalancha de detritos  18.0      Ancash               Valle del río Rupac, puente Cajas Pomabamba 225353.350525 -77.495170  -8.580013 Sicsibamba 9.050687e+06                                                                                        Riesgos geológicos en la región Ancash - [Boletín C 38]            GA-4: Riesgos geológicos en las regiones Ancash, Huánuco y Ucayali                                                                           Carretera     None          t       101.0         20  https://hdl.handle.net/20.500.12544/243 None      02    0219  021910 SICSIBAMBA  SIHUAS      ANCASH          A None       None
+1511.0             Arenamiento, derrumbe y flujo  18.0        Lima                                        Pasamayo    Huaral 260157.000000 -77.200053 -11.663773  Aucallama 8.709694e+06 Peligro geológico en la región Lima - [Boletín C 76]\nPeligros geológicos en el área de Lima Metropolitana y la región Callao - [Boletín C 59] GA11: Peligros Geológicos en el área de Lima Metropolitana y la Región Callao                                                                           Carretera     None        t,x       262.0      20,24 https://hdl.handle.net/20.500.12544/2571 None      15    1506  150604  AUCALLAMA  HUARAL        LIMA          A None       None
+
+EJEMPLOS DE GEOMETRÍA
+Registro 0: POINT (-78.17173197599999 -10.016439647000027)
+Registro 1: POINT (-78.301308307 -8.661655110000027)
+Registro 2: POINT (-78.287692241 -8.661106908000022)
+
+================================================================================
+CAPA: Informes_T├йcnicos
+================================================================================
+Archivo: /home/sergi/Documents/projects/wintercamp/notebooks/zipfolder/Informes_T├йcnicos.shp
+Registros: 7,149
+Columnas: 33
+CRS: EPSG:4326
+Tipos de geometría: {'Point': 7149}
+Geometrías nulas: 0
+Geometrías vacías: 0
+Geometrías válidas: 7,149
+
+EXTENSIÓN ESPACIAL ORIGINAL
+X mínimo: -78.66944444400002
+Y mínimo: -12.8125
+X máximo: -72.312776456
+Y máximo: -8.45777777799998
+
+EXTENSIÓN EN EPSG:4326
+Oeste (longitud): -78.66944444400002
+Sur (latitud): -12.8125
+Este (longitud): -72.312776456
+Norte (latitud): -8.45777777799998
+
+COLUMNAS, TIPOS Y NULOS
+- ID: tipo=int64, nulos=0 (0.00%), únicos=6944
+- CODIGO: tipo=str, nulos=0 (0.00%), únicos=7149
+- TITULO: tipo=str, nulos=0 (0.00%), únicos=6194
+- VOLUMEN: tipo=str, nulos=7,057 (98.71%), únicos=18
+- NUMERO_PAG: tipo=str, nulos=91 (1.27%), únicos=226
+- ANO_MES_DI: tipo=str, nulos=267 (3.73%), únicos=3995
+- NUMERO_PUB: tipo=str, nulos=7,147 (99.97%), únicos=1
+- EDICION: tipo=str, nulos=7,146 (99.96%), únicos=3
+- TOTAL_PAGI: tipo=int64, nulos=0 (0.00%), únicos=188
+- TOTAL_LAMI: tipo=int64, nulos=0 (0.00%), únicos=43
+- TOTAL_MAPA: tipo=int64, nulos=0 (0.00%), únicos=49
+- TAMANO_MAP: tipo=str, nulos=4,032 (56.40%), únicos=1849
+- TOTAL_MA_1: tipo=int64, nulos=0 (0.00%), únicos=24
+- NUMERO_ILU: tipo=str, nulos=2,712 (37.94%), únicos=1524
+- CODIGO_ORI: tipo=str, nulos=3,367 (47.10%), únicos=2359
+- URL_ARCHIV: tipo=str, nulos=328 (4.59%), únicos=6821
+- LATITUD: tipo=str, nulos=6,011 (84.08%), únicos=731
+- LONGITUD: tipo=str, nulos=6,011 (84.08%), únicos=722
+- RESUMEN: tipo=str, nulos=7,098 (99.29%), únicos=47
+- OBSERVACIO: tipo=str, nulos=6,385 (89.31%), únicos=493
+- CODIGO_C_1: tipo=str, nulos=7,070 (98.89%), únicos=25
+- TIPO_EDITO: tipo=str, nulos=4,369 (61.11%), únicos=1
+- URL: tipo=str, nulos=0 (0.00%), únicos=6961
+- FUENTE: tipo=str, nulos=6,925 (96.87%), únicos=1
+- AUTOR: tipo=str, nulos=357 (4.99%), únicos=1870
+- CATEGORIA: tipo=str, nulos=1,640 (22.94%), únicos=3
+- TIPOESTUDI: tipo=str, nulos=6,811 (95.27%), únicos=10
+- PELIGRO: tipo=str, nulos=6,846 (95.76%), únicos=3
+- TIPOPELIGR: tipo=str, nulos=6,854 (95.87%), únicos=12
+- SUBTIPOPEL: tipo=str, nulos=6,876 (96.18%), únicos=24
+- FECHA_ACTU: tipo=datetime64[ms], nulos=6,773 (94.74%), únicos=10
+- ESTADO: tipo=object, nulos=7,149 (100.00%), únicos=0
+- geometry: tipo=geometry, nulos=0 (0.00%), únicos=no aplica
+
+ESTADÍSTICAS NUMÉRICAS
+             count         mean          std  min     25%     50%      75%      max
+ID          7149.0  7882.852986  4752.745552  0.0  3958.0  7784.0  12034.0  18663.0
+TOTAL_PAGI  7149.0    15.794237    27.617284  0.0     3.0     8.0     17.0    415.0
+TOTAL_LAMI  7149.0     0.446356     3.278627  0.0     0.0     0.0      0.0    100.0
+TOTAL_MAPA  7149.0     1.317107     3.924728  0.0     0.0     0.0      1.0    104.0
+TOTAL_MA_1  7149.0     0.273465     1.404205  0.0     0.0     0.0      0.0     30.0
+
+VALORES POR COLUMNA
+
+COLUMNA: ID
+Valores únicos no nulos: 6,944
+  - 46: 166 registros (2.32%)
+  - 0: 34 registros (0.48%)
+  - 38: 2 registros (0.03%)
+  - 37: 2 registros (0.03%)
+  - 2: 2 registros (0.03%)
+  - 32: 2 registros (0.03%)
+  - 40: 2 registros (0.03%)
+  - 39: 2 registros (0.03%)
+  - 7: 2 registros (0.03%)
+  - 534: 1 registros (0.01%)
+  - 1977: 1 registros (0.01%)
+  - 456: 1 registros (0.01%)
+  - 5193: 1 registros (0.01%)
+  - 9223: 1 registros (0.01%)
+  - 11364: 1 registros (0.01%)
+  - 4975: 1 registros (0.01%)
+  - 7703: 1 registros (0.01%)
+  - 5969: 1 registros (0.01%)
+  - 7651: 1 registros (0.01%)
+  - 7321: 1 registros (0.01%)
+  - 6332: 1 registros (0.01%)
+  - 5058: 1 registros (0.01%)
+  - 4694: 1 registros (0.01%)
+  - 14630: 1 registros (0.01%)
+  - 9628: 1 registros (0.01%)
+  - 9092: 1 registros (0.01%)
+  - 1529: 1 registros (0.01%)
+  - 5101: 1 registros (0.01%)
+  - 1859: 1 registros (0.01%)
+  - 1877: 1 registros (0.01%)
+
+COLUMNA: CODIGO
+Valores únicos no nulos: 7,149
+  - A0631: 1 registros (0.01%)
+  - A2760: 1 registros (0.01%)
+  - A0543: 1 registros (0.01%)
+  - B3335: 1 registros (0.01%)
+  - B7561: 1 registros (0.01%)
+  - C09468: 1 registros (0.01%)
+  - B3107: 1 registros (0.01%)
+  - B5953: 1 registros (0.01%)
+  - B4141: 1 registros (0.01%)
+  - B5897: 1 registros (0.01%)
+  - B5556: 1 registros (0.01%)
+  - B4526: 1 registros (0.01%)
+  - B3196: 1 registros (0.01%)
+  - B2812: 1 registros (0.01%)
+  - C12965: 1 registros (0.01%)
+  - B8004: 1 registros (0.01%)
+  - B7417: 1 registros (0.01%)
+  - A1973: 1 registros (0.01%)
+  - B3241: 1 registros (0.01%)
+  - A2465: 1 registros (0.01%)
+  - A2516: 1 registros (0.01%)
+  - A1375: 1 registros (0.01%)
+  - A2129: 1 registros (0.01%)
+  - B2909: 1 registros (0.01%)
+  - A3305: 1 registros (0.01%)
+  - C08137: 1 registros (0.01%)
+  - C09510: 1 registros (0.01%)
+  - B7438: 1 registros (0.01%)
+  - A0740: 1 registros (0.01%)
+  - C12784: 1 registros (0.01%)
+
+COLUMNA: TITULO
+Valores únicos no nulos: 6,194
+  - Proposed Action on Cerro Claims: 29 registros (0.41%)
+  - Mina, "Nueva California" - Cia. Min. Nueva California SA: 20 registros (0.28%)
+  - Mina, "Desagravio" - Sr. Juan Luis Cochella Garcia: 20 registros (0.28%)
+  - Mina, "Constancia" - Negociacion Minera Lizandro Proano SRL: 18 registros (0.25%)
+  - Mina, "Diez de Diciembre" - Cia. Min. San Mateo SA: 14 registros (0.20%)
+  - Planned Examination: 12 registros (0.17%)
+  - Mina, "Suerte" - Cia. Min. Esparta SA: 12 registros (0.17%)
+  - Cantera, "San Juan Bosco" - Cia. Materiales y Construcciones Maria Auxiliadora SA: 12 registros (0.17%)
+  - Mina, "Colqui" - Cia. Min. Huampar SA: 11 registros (0.15%)
+  - Productores de Sustancias No Metalicas de la Region Lima - Callao - Anexo B: Fichas: 11 registros (0.15%)
+  - Mina, "Santa Catalina" - SMRL Santa Catalina de Lima: 10 registros (0.14%)
+  - Mina, "Jorge Chavez" - Empresa Minera San Nonato SA: 9 registros (0.13%)
+  - Mina, "Santo Toribio" - Cia. Min. Santo Toribio SA: 9 registros (0.13%)
+  - Mina, "La Esperanza de Huaraz" - SMRL La Esperanza de Huaraz: 8 registros (0.11%)
+  - Mina, "Condor Pasa" - Minas de Venturosa SA: 8 registros (0.11%)
+  - Mina, "Acococha" - Cia. Min. Monterrey SA: 7 registros (0.10%)
+  - Mina, "Mi Porvenir R.M." - Sr. Roman Medina Valenzuela: 7 registros (0.10%)
+  - Mina, "Colqui Camino" - Cia. Min. Huampar SA: 7 registros (0.10%)
+  - Mina, "Austria Duvaz" - Sociedad Minera Austria Duvaz SA: 7 registros (0.10%)
+  - Mina, "Azulcocha" - Sociedad Minera Gran Bretana SA: 7 registros (0.10%)
+  - Mina, "Martha" - Sr. Ramiro Lopez Adrianzen: 7 registros (0.10%)
+  - Mina, "Aguila" - Mina Aguila SA: 7 registros (0.10%)
+  - Mina, "Santa Teresita" - Minera Santa Teresita SA: 7 registros (0.10%)
+  - Mina, "Venturosa" - Minas de Venturosa SA: 7 registros (0.10%)
+  - Mina, "Pichita Caluga" - Cia. Min. Chanchamina SA: 7 registros (0.10%)
+  - Mina, "Uchucchacua" - Cia. de Minas Buenaventura SA: 7 registros (0.10%)
+  - Mina, "Palca" - Cia. Min. Palca SA: 7 registros (0.10%)
+  - Coking Tests: 6 registros (0.08%)
+  - Cantera, "Lomo de Corvina" - Luren SA: 6 registros (0.08%)
+  - Mina, "Carhuacayan" - Sindicato Minero Rio Pallanga: 6 registros (0.08%)
+
+COLUMNA: VOLUMEN
+Valores únicos no nulos: 18
+  - <NULO>: 7,057 registros (98.71%)
+  - vol 1.: 29 registros (0.41%)
+  - vol 1: 25 registros (0.35%)
+  - I vol.: 10 registros (0.14%)
+  - Vol. II: 10 registros (0.14%)
+  - Vol. I: 3 registros (0.04%)
+  - 1: 2 registros (0.03%)
+  - I vol: 2 registros (0.03%)
+  - Tomo I: 1 registros (0.01%)
+  - VOL 1.: 1 registros (0.01%)
+  - 11 p.: 1 registros (0.01%)
+  - Vol. VI: 1 registros (0.01%)
+  - Tomo IV: 1 registros (0.01%)
+  - Tomo V-a: 1 registros (0.01%)
+  - Tomo VIII: 1 registros (0.01%)
+  - Tomo X: 1 registros (0.01%)
+  - 43 p.: 1 registros (0.01%)
+  - Tomo V-b: 1 registros (0.01%)
+  - Vol. V: 1 registros (0.01%)
+
+COLUMNA: NUMERO_PAG
+Valores únicos no nulos: 226
+  - 2 p.: 889 registros (12.44%)
+  - 1 p.: 658 registros (9.20%)
+  - 3 p.: 443 registros (6.20%)
+  - 4 p.: 376 registros (5.26%)
+  - 5 p.: 358 registros (5.01%)
+  - 7 p.: 323 registros (4.52%)
+  - 6 p.: 320 registros (4.48%)
+  - 8 p.: 316 registros (4.42%)
+  - 9 p.: 314 registros (4.39%)
+  - 10 p.: 221 registros (3.09%)
+  - 11 p.: 214 registros (2.99%)
+  - 12 p.: 189 registros (2.64%)
+  - 13 p.: 164 registros (2.29%)
+  - 15 p.: 155 registros (2.17%)
+  - 14 p.: 139 registros (1.94%)
+  - 16 p.: 114 registros (1.59%)
+  - 17 p.: 111 registros (1.55%)
+  - 18 p.: 97 registros (1.36%)
+  - <NULO>: 91 registros (1.27%)
+  - 19 p.: 90 registros (1.26%)
+  - 20 p.: 84 registros (1.17%)
+  - 24 p.: 63 registros (0.88%)
+  - 23 p.: 62 registros (0.87%)
+  - 22 p.: 60 registros (0.84%)
+  - 21 p.: 57 registros (0.80%)
+  - 25 p.: 57 registros (0.80%)
+  - 28 p.: 55 registros (0.77%)
+  - 26 p.: 53 registros (0.74%)
+  - 31 p.: 43 registros (0.60%)
+  - 32 p.: 41 registros (0.57%)
+
+COLUMNA: ANO_MES_DI
+Valores únicos no nulos: 3,995
+  - <NULO>: 267 registros (3.73%)
+  - 1997: 85 registros (1.19%)
+  - 1981: 65 registros (0.91%)
+  - 1977: 55 registros (0.77%)
+  - 1978: 49 registros (0.69%)
+  - 1980: 40 registros (0.56%)
+  - 1979: 35 registros (0.49%)
+  - 1976: 34 registros (0.48%)
+  - 1975: 31 registros (0.43%)
+  - 1974: 28 registros (0.39%)
+  - 1985: 27 registros (0.38%)
+  - 1982: 27 registros (0.38%)
+  - 1966: 26 registros (0.36%)
+  - 1961: 26 registros (0.36%)
+  - 1988: 25 registros (0.35%)
+  - 1987: 25 registros (0.35%)
+  - 1951: 24 registros (0.34%)
+  - 1960: 22 registros (0.31%)
+  - 1972: 22 registros (0.31%)
+  - 1967: 21 registros (0.29%)
+  - 1964: 18 registros (0.25%)
+  - 1963: 18 registros (0.25%)
+  - 1955: 17 registros (0.24%)
+  - 199404: 17 registros (0.24%)
+  - 1965: 16 registros (0.22%)
+  - 1950: 15 registros (0.21%)
+  - 1998: 15 registros (0.21%)
+  - 1984: 14 registros (0.20%)
+  - 19630211: 14 registros (0.20%)
+  - 1986: 13 registros (0.18%)
+
+COLUMNA: NUMERO_PUB
+Valores únicos no nulos: 1
+  - <NULO>: 7,147 registros (99.97%)
+  - 1: 2 registros (0.03%)
+
+COLUMNA: EDICION
+Valores únicos no nulos: 3
+  - <NULO>: 7,146 registros (99.96%)
+  - USGS Bull. 975-E: 1 registros (0.01%)
+  - USGS Bull. 1017: 1 registros (0.01%)
+  - 1: 1 registros (0.01%)
+
+COLUMNA: TOTAL_PAGI
+Valores únicos no nulos: 188
+  - 2: 880 registros (12.31%)
+  - 1: 643 registros (8.99%)
+  - 3: 443 registros (6.20%)
+  - 4: 368 registros (5.15%)
+  - 5: 354 registros (4.95%)
+  - 6: 317 registros (4.43%)
+  - 9: 317 registros (4.43%)
+  - 7: 316 registros (4.42%)
+  - 8: 314 registros (4.39%)
+  - 10: 220 registros (3.08%)
+  - 11: 212 registros (2.97%)
+  - 12: 194 registros (2.71%)
+  - 0: 189 registros (2.64%)
+  - 13: 162 registros (2.27%)
+  - 15: 154 registros (2.15%)
+  - 14: 140 registros (1.96%)
+  - 16: 114 registros (1.59%)
+  - 17: 112 registros (1.57%)
+  - 18: 102 registros (1.43%)
+  - 19: 90 registros (1.26%)
+  - 20: 85 registros (1.19%)
+  - 22: 63 registros (0.88%)
+  - 24: 63 registros (0.88%)
+  - 23: 62 registros (0.87%)
+  - 25: 57 registros (0.80%)
+  - 21: 56 registros (0.78%)
+  - 28: 54 registros (0.76%)
+  - 26: 52 registros (0.73%)
+  - 31: 44 registros (0.62%)
+  - 32: 44 registros (0.62%)
+
+COLUMNA: TOTAL_LAMI
+Valores únicos no nulos: 43
+  - 0: 6,803 registros (95.16%)
+  - 2: 39 registros (0.55%)
+  - 3: 34 registros (0.48%)
+  - 5: 32 registros (0.45%)
+  - 4: 31 registros (0.43%)
+  - 1: 30 registros (0.42%)
+  - 6: 29 registros (0.41%)
+  - 8: 28 registros (0.39%)
+  - 7: 16 registros (0.22%)
+  - 9: 12 registros (0.17%)
+  - 14: 12 registros (0.17%)
+  - 10: 10 registros (0.14%)
+  - 12: 9 registros (0.13%)
+  - 11: 8 registros (0.11%)
+  - 13: 6 registros (0.08%)
+  - 16: 5 registros (0.07%)
+  - 21: 4 registros (0.06%)
+  - 30: 4 registros (0.06%)
+  - 15: 3 registros (0.04%)
+  - 26: 3 registros (0.04%)
+  - 18: 3 registros (0.04%)
+  - 20: 3 registros (0.04%)
+  - 27: 2 registros (0.03%)
+  - 28: 2 registros (0.03%)
+  - 22: 2 registros (0.03%)
+  - 19: 2 registros (0.03%)
+  - 40: 1 registros (0.01%)
+  - 65: 1 registros (0.01%)
+  - 31: 1 registros (0.01%)
+  - 98: 1 registros (0.01%)
+  - 44: 1 registros (0.01%)
+  - 24: 1 registros (0.01%)
+  - 48: 1 registros (0.01%)
+  - 25: 1 registros (0.01%)
+  - 34: 1 registros (0.01%)
+  - 57: 1 registros (0.01%)
+  - 23: 1 registros (0.01%)
+  - 32: 1 registros (0.01%)
+  - 100: 1 registros (0.01%)
+  - 71: 1 registros (0.01%)
+  - 56: 1 registros (0.01%)
+  - 47: 1 registros (0.01%)
+  - 29: 1 registros (0.01%)
+
+COLUMNA: TOTAL_MAPA
+Valores únicos no nulos: 49
+  - 0: 4,043 registros (56.55%)
+  - 1: 1,418 registros (19.83%)
+  - 2: 792 registros (11.08%)
+  - 3: 327 registros (4.57%)
+  - 4: 157 registros (2.20%)
+  - 5: 93 registros (1.30%)
+  - 6: 67 registros (0.94%)
+  - 7: 47 registros (0.66%)
+  - 8: 28 registros (0.39%)
+  - 11: 23 registros (0.32%)
+  - 10: 22 registros (0.31%)
+  - 9: 18 registros (0.25%)
+  - 14: 16 registros (0.22%)
+  - 15: 12 registros (0.17%)
+  - 12: 11 registros (0.15%)
+  - 13: 8 registros (0.11%)
+  - 17: 5 registros (0.07%)
+  - 22: 5 registros (0.07%)
+  - 26: 5 registros (0.07%)
+  - 23: 4 registros (0.06%)
+  - 19: 4 registros (0.06%)
+  - 16: 4 registros (0.06%)
+  - 20: 3 registros (0.04%)
+  - 27: 3 registros (0.04%)
+  - 24: 3 registros (0.04%)
+  - 28: 3 registros (0.04%)
+  - 18: 2 registros (0.03%)
+  - 25: 2 registros (0.03%)
+  - 30: 2 registros (0.03%)
+  - 21: 2 registros (0.03%)
+  - 35: 2 registros (0.03%)
+  - 46: 1 registros (0.01%)
+  - 56: 1 registros (0.01%)
+  - 49: 1 registros (0.01%)
+  - 55: 1 registros (0.01%)
+  - 60: 1 registros (0.01%)
+  - 31: 1 registros (0.01%)
+  - 43: 1 registros (0.01%)
+  - 69: 1 registros (0.01%)
+  - 32: 1 registros (0.01%)
+  - 104: 1 registros (0.01%)
+  - 40: 1 registros (0.01%)
+  - 61: 1 registros (0.01%)
+  - 65: 1 registros (0.01%)
+  - 47: 1 registros (0.01%)
+  - 39: 1 registros (0.01%)
+  - 93: 1 registros (0.01%)
+  - 72: 1 registros (0.01%)
+  - 36: 1 registros (0.01%)
+
+COLUMNA: TAMANO_MAP
+Valores únicos no nulos: 1,849
+  - <NULO>: 4,032 registros (56.40%)
+  - 21-28: 413 registros (5.78%)
+  - 28-21 cm: 210 registros (2.94%)
+  - 28-22 cm: 86 registros (1.20%)
+  - 21-30 cm: 66 registros (0.92%)
+  - 21 - 30 cm.: 46 registros (0.64%)
+  - 22-29 cm: 30 registros (0.42%)
+  - 42-28: 17 registros (0.24%)
+  - 29-21 cm: 14 registros (0.20%)
+  - 21-30: 14 registros (0.20%)
+  - 21 - 30 cms.: 14 registros (0.20%)
+  - 40-36: 11 registros (0.15%)
+  - 28-21,28-40 cm: 10 registros (0.14%)
+  - 40-30: 10 registros (0.14%)
+  - 30-42 cm: 10 registros (0.14%)
+  - 36-28: 9 registros (0.13%)
+  - 28-22, 40-28 cm: 8 registros (0.11%)
+  - 28-21,28-38 cm: 8 registros (0.11%)
+  - 39-28: 7 registros (0.10%)
+  - 28-21,28-30 cm: 7 registros (0.10%)
+  - 29-21, cm.: 6 registros (0.08%)
+  - 28-21: 6 registros (0.08%)
+  - 28-21,28-39 cm: 6 registros (0.08%)
+  - 28-21 cm.: 6 registros (0.08%)
+  - 42-29: 6 registros (0.08%)
+  - 30-21 cm: 5 registros (0.07%)
+  - 60-28 cm: 5 registros (0.07%)
+  - 30-28 cm: 5 registros (0.07%)
+  - 28-22, 50-28 cm: 5 registros (0.07%)
+  - 28-42 cm: 5 registros (0.07%)
+
+COLUMNA: TOTAL_MA_1
+Valores únicos no nulos: 24
+  - 0: 6,461 registros (90.38%)
+  - 1: 336 registros (4.70%)
+  - 2: 146 registros (2.04%)
+  - 3: 60 registros (0.84%)
+  - 4: 42 registros (0.59%)
+  - 5: 29 registros (0.41%)
+  - 6: 18 registros (0.25%)
+  - 7: 9 registros (0.13%)
+  - 11: 7 registros (0.10%)
+  - 8: 6 registros (0.08%)
+  - 9: 5 registros (0.07%)
+  - 13: 4 registros (0.06%)
+  - 12: 4 registros (0.06%)
+  - 14: 4 registros (0.06%)
+  - 10: 4 registros (0.06%)
+  - 19: 3 registros (0.04%)
+  - 17: 2 registros (0.03%)
+  - 20: 2 registros (0.03%)
+  - 30: 2 registros (0.03%)
+  - 15: 1 registros (0.01%)
+  - 24: 1 registros (0.01%)
+  - 21: 1 registros (0.01%)
+  - 28: 1 registros (0.01%)
+  - 18: 1 registros (0.01%)
+
+COLUMNA: NUMERO_ILU
+Valores únicos no nulos: 1,524
+  - <NULO>: 2,712 registros (37.94%)
+  - 1 plan.: 513 registros (7.18%)
+  - 2 plan.: 490 registros (6.85%)
+  - 1 plano: 379 registros (5.30%)
+  - 3 plan.: 194 registros (2.71%)
+  - 1 mapa: 138 registros (1.93%)
+  - 4 plan.: 94 registros (1.31%)
+  - 2 planos: 70 registros (0.98%)
+  - 1 map.: 61 registros (0.85%)
+  - 1 mapa, 1 plano: 55 registros (0.77%)
+  - 5 plan.: 44 registros (0.62%)
+  - 6 plan.: 39 registros (0.55%)
+  - 1 tabla: 35 registros (0.49%)
+  - 2 mapas: 33 registros (0.46%)
+  - 7 plan.: 29 registros (0.41%)
+  - 1 grafico: 29 registros (0.41%)
+  - 3 planos: 27 registros (0.38%)
+  - 1 analisis: 26 registros (0.36%)
+  - 2 map.: 25 registros (0.35%)
+  - 1 tab.: 21 registros (0.29%)
+  - 1 mapa, 2 planos: 19 registros (0.27%)
+  - 2 tablas: 19 registros (0.27%)
+  - 4 planos: 18 registros (0.25%)
+  - 1 ilus.: 17 registros (0.24%)
+  - 1 cuadro: 16 registros (0.22%)
+  - 5 planos: 15 registros (0.21%)
+  - 1 pla.: 15 registros (0.21%)
+  - 2 tab.: 15 registros (0.21%)
+  - 1 cuad.: 15 registros (0.21%)
+  - 1plano: 12 registros (0.17%)
+
+COLUMNA: CODIGO_ORI
+Valores únicos no nulos: 2,359
+  - <NULO>: 3,367 registros (47.10%)
+  - 12-75-2-B: 64 registros (0.90%)
+  - 10-75-11: 46 registros (0.64%)
+  - 11-75-6: 37 registros (0.52%)
+  - 10-76-9-C: 36 registros (0.50%)
+  - 10-77-9-C: 36 registros (0.50%)
+  - 11-75-3-B: 36 registros (0.50%)
+  - 11-75-6-A: 29 registros (0.41%)
+  - 11-75-15: 29 registros (0.41%)
+  - 10-77-16: 27 registros (0.38%)
+  - 10-76-3: 26 registros (0.36%)
+  - 11-75-10: 26 registros (0.36%)
+  - 10-76-9: 23 registros (0.32%)
+  - 11-75-3-C: 23 registros (0.32%)
+  - 11-75-11-B: 22 registros (0.31%)
+  - 11-75-13: 21 registros (0.29%)
+  - 11-75-10-B: 21 registros (0.29%)
+  - 12-75-4: 20 registros (0.28%)
+  - 11-76-5: 20 registros (0.28%)
+  - 9-77-16: 19 registros (0.27%)
+  - 10-76-7: 19 registros (0.27%)
+  - 12-75-5-B: 19 registros (0.27%)
+  - 12-75-2-A: 19 registros (0.27%)
+  - 11-76-16: 18 registros (0.25%)
+  - 11-75-5-B: 17 registros (0.24%)
+  - 5-E-1-2-20: 17 registros (0.24%)
+  - 12-75-2: 16 registros (0.22%)
+  - 12-74-10-B: 16 registros (0.22%)
+  - 10-76-1: 15 registros (0.21%)
+  - 10-76-9-B: 15 registros (0.21%)
+
+COLUMNA: URL_ARCHIV
+Valores únicos no nulos: 6,821
+  - <NULO>: 328 registros (4.59%)
+  - A0631.djvu: 1 registros (0.01%)
+  - A2760.djvu: 1 registros (0.01%)
+  - A0543.djvu: 1 registros (0.01%)
+  - B3335.djvu: 1 registros (0.01%)
+  - B7561.djvu: 1 registros (0.01%)
+  - C09468.djvu: 1 registros (0.01%)
+  - B3107.djvu: 1 registros (0.01%)
+  - B5953.djvu: 1 registros (0.01%)
+  - B4141.djvu: 1 registros (0.01%)
+  - B5897.djvu: 1 registros (0.01%)
+  - B5556.djvu: 1 registros (0.01%)
+  - B4526.djvu: 1 registros (0.01%)
+  - B3196.djvu: 1 registros (0.01%)
+  - B2812.djvu: 1 registros (0.01%)
+  - C12965.djvu: 1 registros (0.01%)
+  - B8004.djvu: 1 registros (0.01%)
+  - B7417.djvu: 1 registros (0.01%)
+  - A1973.djvu: 1 registros (0.01%)
+  - B3241.djvu: 1 registros (0.01%)
+  - A2465.djvu: 1 registros (0.01%)
+  - A2516.djvu: 1 registros (0.01%)
+  - A1375.djvu: 1 registros (0.01%)
+  - A2129.djvu: 1 registros (0.01%)
+  - B2909.djvu: 1 registros (0.01%)
+  - C08137.djvu: 1 registros (0.01%)
+  - C09510.djvu: 1 registros (0.01%)
+  - B7438.djvu: 1 registros (0.01%)
+  - A0740.djvu: 1 registros (0.01%)
+  - C12784.djvu: 1 registros (0.01%)
+
+COLUMNA: LATITUD
+Valores únicos no nulos: 731
+  - <NULO>: 6,011 registros (84.08%)
+  - 10°40'00'': 29 registros (0.41%)
+  - 10°47'12'': 18 registros (0.25%)
+  - 12°42'08'': 18 registros (0.25%)
+  - 09°31'36'': 15 registros (0.21%)
+  - 08°59'04'': 14 registros (0.20%)
+  - 12°37'05'': 14 registros (0.20%)
+  - 08°49'00'': 13 registros (0.18%)
+  - 09°46'45'': 12 registros (0.17%)
+  - 12°02'36'': 12 registros (0.17%)
+  - 09°20'43'': 10 registros (0.14%)
+  - 09°04'15'': 9 registros (0.13%)
+  - 12°47'06'': 9 registros (0.13%)
+  - 09°55'40'': 9 registros (0.13%)
+  - 11°06'22'': 9 registros (0.13%)
+  - 09°28'25'': 8 registros (0.11%)
+  - 10°40'40'': 7 registros (0.10%)
+  - 12°23'42'': 7 registros (0.10%)
+  - 08°54'58'': 7 registros (0.10%)
+  - 11°46'27'': 7 registros (0.10%)
+  - 10°23'10'': 6 registros (0.08%)
+  - 11°35'57'': 6 registros (0.08%)
+  - 11°30'00'': 6 registros (0.08%)
+  - 10°34'29'': 6 registros (0.08%)
+  - 11°31'03'': 6 registros (0.08%)
+  - 11°33'27'': 5 registros (0.07%)
+  - 09°31': 5 registros (0.07%)
+  - 11°09'45'': 5 registros (0.07%)
+  - 11°12'29'': 5 registros (0.07%)
+  - 11°39'48'': 5 registros (0.07%)
+
+COLUMNA: LONGITUD
+Valores únicos no nulos: 722
+  - <NULO>: 6,011 registros (84.08%)
+  - 76°46'15'': 30 registros (0.42%)
+  - 76°44'11'': 18 registros (0.25%)
+  - 76°35'23'': 18 registros (0.25%)
+  - 77°31'34'': 17 registros (0.24%)
+  - 77°51'12'': 15 registros (0.21%)
+  - 78°37'14'': 14 registros (0.20%)
+  - 74°17'30'': 13 registros (0.18%)
+  - 76°05'17'': 12 registros (0.17%)
+  - 77°01'42'': 12 registros (0.17%)
+  - 77°10'13'': 10 registros (0.14%)
+  - 77°36'24'': 10 registros (0.14%)
+  - 74°58'17'': 9 registros (0.13%)
+  - 76°15'00'': 9 registros (0.13%)
+  - 76°14'00'': 9 registros (0.13%)
+  - 78°35'27'': 8 registros (0.11%)
+  - 76°15'22'': 7 registros (0.10%)
+  - 76°08'27'': 7 registros (0.10%)
+  - 74°52'02'': 7 registros (0.10%)
+  - 77°24'36'': 7 registros (0.10%)
+  - 75°29'39'': 7 registros (0.10%)
+  - 77°21'00'': 6 registros (0.08%)
+  - 76°12'43'': 6 registros (0.08%)
+  - 75°53'38'': 6 registros (0.08%)
+  - 78°18'45'': 5 registros (0.07%)
+  - 77°16'07'': 5 registros (0.07%)
+  - 77°10': 5 registros (0.07%)
+  - 76°10'04'': 5 registros (0.07%)
+  - 76°59'39'': 5 registros (0.07%)
+  - 75°17'21'': 5 registros (0.07%)
+
+COLUMNA: RESUMEN
+Valores únicos no nulos: 47
+  - <NULO>: 7,098 registros (99.29%)
+  -  : 4 registros (0.06%)
+  - El presente informe técnico es el resultado de la evaluación de peligro geológicos por movimientos en masa, realizado en el centro poblado La Perla, perteneciente a la jurisdicción distrital Atavillos Bajo, provincia Huaral, departamento Lima. Con es: 2 registros (0.03%)
+  - El Ingemmet, ente técnico-científico que desarrolla a través de los proyectos de la Dirección de Geología Ambiental y Riesgo Geológico (DGAR) la “Evaluación de peligros geológicos a nivel nacional (ACT. 11)”, contribuye de esta forma con enti: 1 registros (0.01%)
+  - El presente informe técnico, es el resultado de la evaluación de peligros geológicos por movimientos en masa realizado en el condominio Flor del Valle, ubicado en la margen derecha del río Santa, perteneciente a la jurisdicción del distrito Ranrahir: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, realizado en las localidades de Hornuyoc y Shauri del centro poblado de Maya, que pertenecen a la jurisdicción de la Municipalidad distrital: 1 registros (0.01%)
+  - El Barrio de Chua Alto, políticamente pertenece al distrito de Independencia, provincia  de Huaraz, región Ancash: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, realizado en el Barrio de Chua Bajo, perteneciente a la jurisdicción distrital de Independencia, provincia Huaraz, departamento Áncash. Con: 1 registros (0.01%)
+  - El presente informe es el resultado de la evaluación de peligros geológicos y otros peligros geológicos, realizado en los sectores de Jatun Piruro, Piruro, Chipta, Chaquicocha, Pillayacu, Pincullo y Shaguanga, del caserío San Antonio de Juprog, perte: 1 registros (0.01%)
+  - El presente informe, es el resultado de la evaluación de peligros geológicos en la Caserío de Cashapatac, distrito San Pedro de Chaná, provincia Huari, departamento Áncash. Con este trabajo el Instituto Geológico Minero y Metalúrgico – Ingemmet,: 1 registros (0.01%)
+  - ESTE ES UN RESULTADO DE CAMPO PARA LUEGO SER ANALISADO Y DETERMINAR EL RIESGO GEOLOGICO: 1 registros (0.01%)
+  - PROPORCIONA LAS CAUSAS PRINCIPALES DE LA INESTABILIDAD Y HUNDIMIENTO QUE SE ESTA PRODUCIENDO EN EL DISTRITO DEL EL AGUSTINO: 1 registros (0.01%)
+  - El presente informe contiene documentación geológica y cartográfica existente (boletines técnicos, topografía, imágenes de satelitales), fotografías, así como de la información disponible de trabajos anteriores realizados en el área de estudio: 1 registros (0.01%)
+  - El presente informe, es el resultado de la evaluación de peligro geológico por deslizamiento realizado en el centro poblado El Porvenir del distrito de Llata, provincia Huamalíes, departamento Huánuco. Con este trabajo, el Instituto Geológico, Miner: 1 registros (0.01%)
+  - Latitud:        -11.141699° Longitud:     -76.621740°: 1 registros (0.01%)
+  - 12° 21' 44.98" S 76° 13' 35.57" O  : 1 registros (0.01%)
+  - El presente informe geológico preliminar de los cuadrángulos de Obenti (22-ñ) y Atalaya (22-o). se ha elaborado tomando en cuenta como base la interpretación de las imágenes de satélite LANSAT TM (banda 4 – monocromática y 7.4.2 – policromáti: 1 registros (0.01%)
+  - El Instituto Geológico Minero y Metalúrgico – Ingemmet, a través de la Dirección de Geología Ambiental y Riesgo Geológico (DGAR), realiza como parte de sus funciones estudios de patrimonio geológico y geoturismo a nivel nacional a través del Pr: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, tipo deslizamientos y derrumbes, en el caserío Mishiruri; perteneciente a la jurisdicción del distrito de Pariacoto, provincia Huaraz y depa: 1 registros (0.01%)
+  - El sector de Huantay, políticamente pertenece al Centro Poblado de Hualcán, distrito y  provincia de Carhuaz, región Ancash: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, realizado en el cerro Cachipuquio del sector Huanunca, perteneciente a la jurisdicción distrital de Marcará, provincia Carhuaz, departamento: 1 registros (0.01%)
+  - 	: 1 registros (0.01%)
+  - 8°59'34.52"S,    77°17'6.31"O Fecha de emisión: 22/05/2020 : 1 registros (0.01%)
+  - Este informe se realiza a solicitud de la Unión de los Asentamientos Humanos de la Nueva Rinconada, del distrito de San Juan de Miraflores, provincia y departamento de Lima, mediante carta S/N de fecha 23 de agosto del 2004 dirigida al presidente del Co: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, realizado en el sector de Yanalpan Wasurrumi, ladera este del cerro Yanalpan y Cusicancha, margen derecha del río Huaura, perteneciente a la: 1 registros (0.01%)
+  - El presente informe técnico, es el resultado de la evaluación de peligros geológicos por movimientos en masa realizado en la represa Tuctococha, políticamente enmarcados en la jurisdicción del distrito de San Damián, provincia de Huarochirí, depar: 1 registros (0.01%)
+  - El presente informe es el resultado de la evaluación de peligros geológicos en los sectores de cerro Wishcana e Independencia, de la jurisdicción distrital de Ranrahirca, provincia Yungay, departamento Áncash. Con este trabajo, el Instituto Geológic: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligro geológicos por movimientos en masa, realizado en los sectores de Ututupampa y Lloclla, perteneciente a la jurisdicción distrital de Olleros, provincia Huaraz, departamento Ancash: 1 registros (0.01%)
+  - El presente informe, es el resultado de la evaluación de peligro geológico por flujo de detritos realizado en la urbanización El Cuadro del distrito de Chaclacayo, provincia y departamento de Lima. Con este trabajo, el Instituto Geológico, Minero y M: 1 registros (0.01%)
+  - El presente proyecto involucra la evaluación geológica de los acantilados de la Costa Verde, que compren los distritos de San Miguel, Magdalena del Mar, San Isidro, Miraflores, Barranco y Chorrillos. El informe presenta las características generales d: 1 registros (0.01%)
+  - El Instituto Nacional de Defensa Civil (INDECI), mediante oficio No 2860 del 10 de Julio de 1997, solicita al INGEMMET, integrante del Sistema Nacional de Defensa Civil efectúe una evaluación del peligro geológico del Anexo José Galvez, del distrito: 1 registros (0.01%)
+  - El presente informe es el resultado de la evaluación de peligros geológicos, realizado en el Campus Universitario de Paturpampa, perteneciente a la jurisdicción distrital de Huancavelica, en la provincia Huancavelica, departamento Huancavelica. Con es: 1 registros (0.01%)
+  - Latitud   10° 37' 11.47'' Longitud   77° 39' 36.96'' Fecha de emisión: 18/05/2020 : 1 registros (0.01%)
+  - El presente informe técnico, es el resultado de la evaluación de peligros geológicos por movimientos en masa realizado en el caserío Llactash, ubicado en la margen derecha del río Santa, perteneciente a la jurisdicción del distrito Independencia, p: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa, realizado en el centro poblado de Pomabamba, distrito y provincia de Pomabamba, departamento Áncash. Con este trabajo, el Instituto Geológic: 1 registros (0.01%)
+  - El 17 de enero de 1945 a las 7.00 am, una avalancha de hielo proveniente del Nevado Huantsán a 6 369 m.s.n.m. se precipitó sobre la laguna Ayhuinyaraju, rompiendo su dique morrénico y precipitándose sobre la laguna de Carhuacocha dando origen así al: 1 registros (0.01%)
+  - Latitud                         :   8°49'5.94"S Longitud                     : 77°51'42.62"O : 1 registros (0.01%)
+  - El presente informe es el resultado de la cartografía de peligros geológicos y la determinación de zonas críticas, realizado entre la localidad de Chavín de Huántar y Pomachaca, perteneciente a las jurisdicciones distritales de Chavín de Huántar,: 1 registros (0.01%)
+  - El presente informe técnico, es el resultado de la evaluación de peligros geológicos por movimientos en masa realizado en la ladera suroeste del cerro Chachas, por debajo del C.P. Pueblo Libre, ubicado en la margen izquierda del río Conyartuna, perte: 1 registros (0.01%)
+  - SE PRESENTA EL ANALISIS DE VULNERABILIDAD DE LOS ASENTAMIENTOS HUMANOS, FRENTE A FENOMENOS DE GEODINAMICA EXTERNA: 1 registros (0.01%)
+  - El presente informe es el resultado de la evaluación de peligros geológicos por movimientos en masa y otros peligros geológicos, realizado en el centro poblado Pariacancha, perteneciente a la jurisdicción distrital de Uco, provincia Huari, departamen: 1 registros (0.01%)
+  - Atendiendo la declaratoria de emergencia en La Perla, Atavillos Bajo (Decreto Supremo D.S. N° 035-2023-PCM) por parte de gobierno peruano; en el marco de las competencias del Ingemmet, se realiza la evaluación de la avalancha de detritos que ocurrió e: 1 registros (0.01%)
+  - El presente informe es el resultado de la evaluación ingeniero geológica realizado en el centro poblado de Nunupata, de la jurisdicción distrital de Chavín de Huántar, provincia Huari, departamento Áncash. Con este trabajo, el Instituto Geológico: 1 registros (0.01%)
+  - El presente informe es el resultado del estudio ingeniero-geológico, realizado en el cerro Cruz de Shallapa, perteneciente a la jurisdicción distrital de Chavín de Huántar; en la provincia Huari, departamento Áncash. Con este trabajo, el Ingemmet, c: 1 registros (0.01%)
+  - 76°59’12.780”	12°03’13.30”: 1 registros (0.01%)
+  - El presente informe técnico, es el resultado de la evaluación de peligros geológicos por movimientos en masa realizado en el sector de acceso al anexo Unión Mantus, margen derecha del río Aynamayo, perteneciente a la jurisdicción del distrito de Vi: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa en el sector Unión Tarancato Alto, ubicado en la margen derecha de la quebrada Tarancato, al norte del C.P. Tarancato, distrito de Pichari, pr: 1 registros (0.01%)
+  - El presente informe técnico es el resultado de la evaluación de peligros geológicos por movimientos en masa y peligros geohidrológicos en los sectores de Ichiquiato Bajo, Coribeni, Caserío Talancato y Palma Real, distrito de Echarati, provincia de L: 1 registros (0.01%)
+
+COLUMNA: OBSERVACIO
+Valores únicos no nulos: 493
+  - <NULO>: 6,385 registros (89.31%)
+  - falta Sc: 39 registros (0.55%)
+  - fotos oscuras: 26 registros (0.36%)
+  - documento de gestión: 24 registros (0.34%)
+  - 1 ejem sin planos: 19 registros (0.27%)
+  - eliminar plano por empalmar: 16 registros (0.22%)
+  - 1 ejem falta plano: 14 registros (0.20%)
+  - 1 ejem sin plano: 14 registros (0.20%)
+  - 2 ejem sin planos: 13 registros (0.18%)
+  - 2(28-21): 11 registros (0.15%)
+  - informe de actividades: 10 registros (0.14%)
+  - falta Sc plano O.K. (SANDOVAL): 9 registros (0.13%)
+  - eliminar planos por empalmar: 9 registros (0.13%)
+  - 1 ejem faltan planos: 7 registros (0.10%)
+  - fotos mal Sc: 5 registros (0.07%)
+  - este ejemplar tiene una copia.: 5 registros (0.07%)
+  - 2 ejem sin plano: 5 registros (0.07%)
+  - cronograma de trabajo: 5 registros (0.07%)
+  - 2 ejem faltan planos: 5 registros (0.07%)
+  - planos 2(28-21): 4 registros (0.06%)
+  - eliminar plano por empalmar, Sc plano: 4 registros (0.06%)
+  - 1 ejem falta planos: 4 registros (0.06%)
+  - falta Sc informe: 3 registros (0.04%)
+  - 	: 3 registros (0.04%)
+  - elim pag 3 y 4: 3 registros (0.04%)
+  -  : 3 registros (0.04%)
+  - O.K. (SANDOVAL): 3 registros (0.04%)
+  - documento incompleto: 3 registros (0.04%)
+  - 1 ejem falta 1 plano: 3 registros (0.04%)
+  - 3(28-21): 3 registros (0.04%)
+
+COLUMNA: CODIGO_C_1
+Valores únicos no nulos: 25
+  - <NULO>: 7,070 registros (98.89%)
+  - C09215: 12 registros (0.17%)
+  - C10458: 10 registros (0.14%)
+  - C10074: 9 registros (0.13%)
+  - C10295: 8 registros (0.11%)
+  - C09325: 7 registros (0.10%)
+  - C11360: 5 registros (0.07%)
+  - C09206: 4 registros (0.06%)
+  - C09210: 4 registros (0.06%)
+  - A1061: 3 registros (0.04%)
+  - C09183: 2 registros (0.03%)
+  - A0956: 1 registros (0.01%)
+  - A0277: 1 registros (0.01%)
+  - C12042: 1 registros (0.01%)
+  - C11209: 1 registros (0.01%)
+  - A3604: 1 registros (0.01%)
+  - C12517: 1 registros (0.01%)
+  - C09368: 1 registros (0.01%)
+  - C09312: 1 registros (0.01%)
+  - A5194: 1 registros (0.01%)
+  - A3686: 1 registros (0.01%)
+  - C10286: 1 registros (0.01%)
+  - C09028: 1 registros (0.01%)
+  - C11307: 1 registros (0.01%)
+  - C10523: 1 registros (0.01%)
+  - C08716: 1 registros (0.01%)
+
+COLUMNA: TIPO_EDITO
+Valores únicos no nulos: 1
+  - <NULO>: 4,369 registros (61.11%)
+  - I: 2,780 registros (38.89%)
+
+COLUMNA: URL
+Valores únicos no nulos: 6,961
+  - https://repositorio.ingemmet.gob.pe/: 188 registros (2.63%)
+  - https://hdl.handle.net/20.500.12544/4583: 2 registros (0.03%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A0631.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A2760.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A0543.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3335.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B7561.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/C09468.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3107.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B5953.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B4141.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B5897.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B5556.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B4526.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3196.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B2812.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/C12965.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B8004.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B7417.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A1973.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3241.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A2465.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A2516.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A1375.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A2129.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B2909.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/C08137.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/C09510.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B7438.pdf: 1 registros (0.01%)
+  - https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A0740.pdf: 1 registros (0.01%)
+
+COLUMNA: FUENTE
+Valores únicos no nulos: 1
+  - <NULO>: 6,925 registros (96.87%)
+  - A: 224 registros (3.13%)
+
+COLUMNA: AUTOR
+Valores únicos no nulos: 1,870
+  - <NULO>: 357 registros (4.99%)
+  - Wolfe, Karl: 115 registros (1.61%)
+  - Cerro de Pasco Copper Corporation: 111 registros (1.55%)
+  - Petersen B., Ulrich: 104 registros (1.45%)
+  - Kobe, Howard: 95 registros (1.33%)
+  - U.S. Geological Survey: 67 registros (0.94%)
+  - Ingemmet: 57 registros (0.80%)
+  - Fernández Concha, Jaime: 56 registros (0.78%)
+  - Higgs, H.W.: 55 registros (0.77%)
+  - Philipps Jaramillo, Carlos G.: 54 registros (0.76%)
+  - Robilliard, Rex: 52 registros (0.73%)
+  - Hernández Morey, José: 50 registros (0.70%)
+  - Ingemmet. Dirección de Geotécnia: 48 registros (0.67%)
+  - Tello Burgos, Manuel E.: 47 registros (0.66%)
+  - Castellares A., Javier: 44 registros (0.62%)
+  - Blanco Zamudio, Edgardo: 43 registros (0.60%)
+  - H.A. Simons (International) Ltd. Ingenieros Consultores; Hatfield Consultants Ltd.; Klohn-Crippen Consultants Ltd.: 43 registros (0.60%)
+  - Jiménez Borja, Luis: 40 registros (0.56%)
+  - Medina Cruz, Guillermo: 39 registros (0.55%)
+  - Diaz Loza, Hector: 38 registros (0.53%)
+  - Valencia Bellido, Rónal Gerardo: 37 registros (0.52%)
+  - Clemente Larrañaga, Jaime: 37 registros (0.52%)
+  - Flores Torres, Rafael: 36 registros (0.50%)
+  - Pareja Marmanillo, Rodolfo: 33 registros (0.46%)
+  - Ingemmet. Dirección de Geología Ambiental: 33 registros (0.46%)
+  - Ocola Aquice, Percy: 33 registros (0.46%)
+  - Instituto Geológico Minero y Metalúrgico. Dirección de Geología Ambiental y Riesgo Geológico: 32 registros (0.45%)
+  - Venegas Hauxwell, Franco: 32 registros (0.45%)
+  - Díaz, Ranulfo: 32 registros (0.45%)
+  - Nuñez Almeida, Luis A.: 31 registros (0.43%)
+
+COLUMNA: CATEGORIA
+Valores únicos no nulos: 3
+  - BancoMinero: 2,788 registros (39.00%)
+  - Centromin: 2,411 registros (33.72%)
+  - <NULO>: 1,640 registros (22.94%)
+  - Geología Ambiental y Riesgo Geológico: 310 registros (4.34%)
+
+COLUMNA: TIPOESTUDI
+Valores únicos no nulos: 10
+  - <NULO>: 6,811 registros (95.27%)
+  - Peligros Geológicos: 311 registros (4.35%)
+  - Hidrogeología: 9 registros (0.13%)
+  - Otros informes: 6 registros (0.08%)
+  - Evaluación de Peligros Geológicos: 3 registros (0.04%)
+  - Zonas Criticas: 3 registros (0.04%)
+  - Geofísica: 2 registros (0.03%)
+  - El Niño Costero 2017: 1 registros (0.01%)
+  - Geotecnia: 1 registros (0.01%)
+  - Geología Marina: 1 registros (0.01%)
+  - Geotermia: 1 registros (0.01%)
+
+COLUMNA: PELIGRO
+Valores únicos no nulos: 3
+  - <NULO>: 6,846 registros (95.76%)
+  - Movimientos en Masa: 256 registros (3.58%)
+  - Geohidrológicos: 28 registros (0.39%)
+  - Otros peligros geológicos: 19 registros (0.27%)
+
+COLUMNA: TIPOPELIGR
+Valores únicos no nulos: 12
+  - <NULO>: 6,854 registros (95.87%)
+  - Movimiento complejo: 83 registros (1.16%)
+  - Deslizamiento: 72 registros (1.01%)
+  - Caída: 63 registros (0.88%)
+  - Erosión fluvial: 25 registros (0.35%)
+  - Flujo: 23 registros (0.32%)
+  - Reptación de suelos: 7 registros (0.10%)
+  - Erosión de ladera: 6 registros (0.08%)
+  - Arenamiento: 6 registros (0.08%)
+  - Hundimiento: 5 registros (0.07%)
+  - Erosión marina: 2 registros (0.03%)
+  - Inundación fluvial: 2 registros (0.03%)
+  - Inundación pluvial: 1 registros (0.01%)
+
+COLUMNA: SUBTIPOPEL
+Valores únicos no nulos: 24
+  - <NULO>: 6,876 registros (96.18%)
+  - Caída de rocas: 50 registros (0.70%)
+  - Deslizamiento - flujo: 36 registros (0.50%)
+  - Deslizamiento rotacional: 36 registros (0.50%)
+  - Deslizamiento - derrumbe: 27 registros (0.38%)
+  - Erosión fluvial: 25 registros (0.35%)
+  - Flujo de detritros: 17 registros (0.24%)
+  - Deslizamiento traslacional: 14 registros (0.20%)
+  - Derrumbe: 13 registros (0.18%)
+  - Derrumbe - deslizamiento: 9 registros (0.13%)
+  - Reptación de suelos: 7 registros (0.10%)
+  - Erosión en cárcava: 6 registros (0.08%)
+  - Arenamiento: 6 registros (0.08%)
+  - Hundimiento: 5 registros (0.07%)
+  - Flujo de lodo: 4 registros (0.06%)
+  - Deslizamiento - caída de rocas: 4 registros (0.06%)
+  - Derrumbe - flujo: 3 registros (0.04%)
+  - Erosión marina: 2 registros (0.03%)
+  - Aluvión: 2 registros (0.03%)
+  - Inundación fluvial: 2 registros (0.03%)
+  - Caída de rocas - flujo: 1 registros (0.01%)
+  - Inundación pluvial: 1 registros (0.01%)
+  - Alud - aluvión: 1 registros (0.01%)
+  - Reptación - deslizamiento: 1 registros (0.01%)
+  - Deslizamiento - reptación: 1 registros (0.01%)
+
+COLUMNA: FECHA_ACTU
+Valores únicos no nulos: 10
+  - <NULO>: 6,773 registros (94.74%)
+  - 2023-05-18 00:00:00: 363 registros (5.08%)
+  - 2023-10-04 00:00:00: 3 registros (0.04%)
+  - 2023-06-23 00:00:00: 2 registros (0.03%)
+  - 2023-08-30 00:00:00: 2 registros (0.03%)
+  - 2023-07-08 00:00:00: 1 registros (0.01%)
+  - 2023-06-02 00:00:00: 1 registros (0.01%)
+  - 2023-09-06 00:00:00: 1 registros (0.01%)
+  - 2023-07-24 00:00:00: 1 registros (0.01%)
+  - 2023-06-14 00:00:00: 1 registros (0.01%)
+  - 2023-09-27 00:00:00: 1 registros (0.01%)
+
+COLUMNA: ESTADO
+Valores únicos no nulos: 0
+  - <NULO>: 7,149 registros (100.00%)
+
+PRIMEROS 10 REGISTROS
+   ID CODIGO                                                                                                                           TITULO VOLUMEN NUMERO_PAG ANO_MES_DI NUMERO_PUB EDICION  TOTAL_PAGI  TOTAL_LAMI  TOTAL_MAPA            TAMANO_MAP  TOTAL_MA_1                     NUMERO_ILU  CODIGO_ORI  URL_ARCHIV    LATITUD   LONGITUD RESUMEN                                              OBSERVACIO CODIGO_C_1 TIPO_EDITO                                                                           URL FUENTE                                         AUTOR   CATEGORIA TIPOESTUDI PELIGRO TIPOPELIGR SUBTIPOPEL FECHA_ACTU ESTADO
+  534  A0631                                                            Informe sobre la cubicacion de guano de lobo en la Bahia de Chimbote.     NaN       5 p.       1938        NaN     NaN           5           0           1             68-55 cm.           0                        1 plan.         NaN  A0631.djvu 09°04'15'' 78°35'27''     NaN falata Sc plano\r\nPASO PARA ESCANEO MAPA A0 (SANDOVAL)        NaN        NaN  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A0631.pdf    NaN        Del Solar B., Carlos; Díaz Dulanto, O.         NaN        NaN     NaN        NaN        NaN        NaT   None
+ 1977  A2760 Estudio para el desarrollo de las industrias minera y siderurgica en Chimbote (Peru). Investigaciones del Carbon Tomo I, Tomo II     NaN     181 p.       1956        NaN     NaN         181          40           3 28-22,28-19,30-38 cm.           0 40  fot., 1 map., 13 tab.,2 pl         NaN  A2760.djvu 09°04'15'' 78°35'27''     NaN                                                     NaN        NaN        NaN  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A2760.pdf    NaN                           Elsenbau Essen GMBH         NaN        NaN     NaN        NaN        NaN        NaT   None
+  456  A0543                                                                                        Informe de la Cuenca Carbonera del Santa.     NaN      10 p.   19650220        NaN     NaN          10           0           0                   NaN           0                            NaN         NaN  A0543.djvu 08°59'04'' 78°37'14''     NaN                                      informe con tachas        NaN        NaN  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/A0543.pdf    NaN                         Escudero Ratto, Julio         NaN        NaN     NaN        NaN        NaN        NaT   None
+ 5193  B3335                    Prospecto, "El Milagro" - SMRL El Milagro de Trujillo, Srs. Juan Pizarro Hagueran y Sr. Julio Morales Quezada     NaN       6 p.   19770329        NaN     NaN           6           0           0                   NaN           0                            NaN   1-D-1-6-9  B3335.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3335.pdf    NaN                        Medina Cruz, Guillermo BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+ 9223  B7561                                                          Minas; "La Navidad N. 1" y "La Navidad N. 2" - Sr. Hernan Salas Zenteno     NaN       9 p.   19711001        NaN     NaN           9           0           1              25-32 cm           0                        1 plan. 4-D-1-16-23  B7561.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B7561.pdf    NaN Banco Minero del Perú; Vilchez Ortiz, Nicanor BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+11364 C09468                                                                                            Machacala Mine - Compania Minera Acre     NaN      18 p.   19611220        NaN     NaN          18           5           1                 21-28           0      2 tablas, 5 fotos, 1 mapa      8-78-2 C09468.djvu        NaN        NaN     NaN                                                     NaN        NaN        NaN https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/C09468.pdf    NaN                           Petersen B., Ulrich   Centromin        NaN     NaN        NaN        NaN        NaT   None
+ 4975  B3107                                                                Minas "Fidel Lazaro, II, III y IV" - Sr. Victor Galarreta y otros     NaN      17 p.   19740806        NaN     NaN          17           0           3       28-22, 41-34 cm           0                        3 plan.   4-C-4-8-1  B3107.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B3107.pdf    NaN                      Zorrilla Malca, Jorge A. BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+ 7703  B5953                                                                                      Pellets de antracita para usos metalurgicos     NaN      29 p.     195901        NaN     NaN          29           0           0                   NaN           0                        5 Graf.  1-C-2-3-18  B5953.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B5953.pdf    NaN           Morán G., Luis F.; López S., Máximo BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+ 5969  B4141                                                                                                Campo carbonifero Chimbote-Ancash     NaN      89 p.     194801        NaN     NaN          89           0           0                   NaN           0                            NaN  3-E-4-4-22  B4141.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B4141.pdf    NaN                                           NaN BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+ 7651  B5897                                                                         Minas, ''Centenario'' y ''Vizcaya'' - Carbonera Ancos SA     NaN      27 p.     195409        NaN     NaN          27           0           0                   NaN           0                            NaN   1-C-1-3-4  B5897.djvu        NaN        NaN     NaN                                                     NaN        NaN          I  https://geocatmin.ingemmet.gob.pe/BusquedaGeodoc/imagenes/Informes/B5897.pdf    NaN                           Gordillo, Guillermo BancoMinero        NaN     NaN        NaN        NaN        NaT   None
+
+EJEMPLOS DE GEOMETRÍA
+Registro 0: POINT (-78.59083333299998 -9.070833332999996)
+Registro 1: POINT (-78.59083333299998 -9.070833332999996)
+Registro 2: POINT (-78.620555556 -8.984444444000019)
+
+
+ARCHIVOS DEL CONJUNTO
+- La Ronda.ecw: 431225.32 KB
+- RO-MDT-R2.tif: 38972.36 KB
+- Uso_suelo.cpg: 0.00 KB
+- Uso_suelo.dbf: 1.47 KB
+- Uso_suelo.prj: 0.40 KB
+- Uso_suelo.qmd: 0.66 KB
+- Uso_suelo.shp: 213.54 KB
+- Uso_suelo.shx: 0.31 KB
+- datos_geocatmin.zip: 2924.07 KB
+- resumen_geocatmin.txt: 156.68 KB
+- visualizando.ipynb: 3311.36 KB
+- Informes_T├йcnicos.cpg: 0.00 KB
+- Informes_T├йcnicos.dbf: 16735.56 KB
+- Informes_T├йcnicos.prj: 0.30 KB
+- Informes_T├йcnicos.sbn: 66.09 KB
+- Informes_T├йcnicos.sbx: 2.47 KB
+- Informes_T├йcnicos.shp: 195.58 KB
+- Informes_T├йcnicos.shp.xml: 20.88 KB
+- Informes_T├йcnicos.shx: 55.95 KB
+- Peligros_Geologicos.cpg: 0.00 KB
+- Peligros_Geologicos.dbf: 34459.16 KB
+- Peligros_Geologicos.prj: 0.14 KB
+- Peligros_Geologicos.sbn: 126.10 KB
+- Peligros_Geologicos.sbx: 6.68 KB
+- Peligros_Geologicos.shp: 363.77 KB
+- Peligros_Geologicos.shp.xml: 23.99 KB
+- Peligros_Geologicos.shx: 104.00 KB
+- Zonas_Criticas.cpg: 0.00 KB
+- Zonas_Criticas.dbf: 2151.99 KB
+- Zonas_Criticas.prj: 0.14 KB
+- Zonas_Criticas.sbn: 7.89 KB
+- Zonas_Criticas.sbx: 0.58 KB
+- Zonas_Criticas.shp: 22.27 KB
+- Zonas_Criticas.shp.xml: 46.41 KB
+- Zonas_Criticas.shx: 6.43 KB

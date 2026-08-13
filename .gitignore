@@ -1,0 +1,47 @@
+# Entorno y cachés locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos crudos y artefactos pesados (se descargan/generan localmente)
+data/sen12ls/
+data/derived/
+data/results/
+data/results_v1_slope_bug/
+data/results_lio_rain_epoca1/
+data/**/*.pt
+data/**/*.npy
+data/**/*.npz
+data/**/*.memmap
+
+# Datos geoespaciales locales y archivos binarios de apoyo
+notebooks/*.ecw
+notebooks/*.tif
+notebooks/datos_geocatmin.zip
+notebooks/zipfolder/
+preprojects/*.pdf
+lessons/*.pdf
+lessons/content/
+lessons/pucp_bootcamp_202401/
+
+# Salidas temporales de notebooks y compilación LaTeX
+.ipynb_checkpoints/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+
+# Archivos del sistema/editor
+.DS_Store
+.env
+.env.*
+!.env.example
+*.swp

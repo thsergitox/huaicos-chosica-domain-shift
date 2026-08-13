@@ -1,0 +1,981 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{caption}
+
+% Columnas de tabla alineadas a la izquierda sin justificación forzada
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds, shapes.geometric, calc}
+
+% Tema y colores
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{pucpazul}{HTML}{003366}
+\definecolor{pucpteal}{HTML}{00A9A5}
+\definecolor{pucpnaranja}{HTML}{F5A623}
+\definecolor{pucpverde}{HTML}{4CAF50}
+\definecolor{pucprojo}{HTML}{E74C6B}
+\definecolor{pucpmorado}{HTML}{7E57C2}
+\definecolor{grisclaro}{HTML}{ECEFF1}
+
+\setbeamercolor{structure}{fg=pucpazul}
+\setbeamercolor{palette primary}{bg=pucpazul,fg=white}
+\setbeamercolor{block title}{bg=pucpazul,fg=white}
+\setbeamercolor{block body}{bg=grisclaro,fg=black}
+\setbeamercolor{alerted text}{fg=pucprojo}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+% Estilos de bloque TikZ reutilizables
+\tikzset{
+  dato/.style={rectangle, rounded corners=2pt, draw=pucpazul, fill=pucpazul!10,
+               text width=2.5cm, align=center, font=\scriptsize, minimum height=0.75cm},
+  proc/.style={rectangle, rounded corners=2pt, draw=pucpteal!80!black, fill=pucpteal!18,
+               text width=2.6cm, align=center, font=\scriptsize, minimum height=0.75cm},
+  modelo/.style={rectangle, rounded corners=2pt, draw=pucpnaranja!85!black, fill=pucpnaranja!22,
+               text width=2.6cm, align=center, font=\scriptsize, minimum height=0.8cm},
+  salida/.style={rectangle, rounded corners=2pt, draw=pucpverde!70!black, fill=pucpverde!20,
+               text width=2.5cm, align=center, font=\scriptsize, minimum height=0.75cm},
+  nuestro/.style={rectangle, rounded corners=2pt, draw=pucprojo, fill=pucprojo!15, very thick,
+               text width=2.6cm, align=center, font=\scriptsize, minimum height=0.8cm},
+  ensayo/.style={rectangle, rounded corners=2pt, draw=pucpmorado, fill=pucpmorado!12, dashed,
+               thick, text width=2.6cm, align=center, font=\scriptsize, minimum height=0.8cm},
+  flecha/.style={-{Latex[length=2mm]}, draw=pucpazul!70, thick},
+  grupo/.style={rectangle, rounded corners=4pt, draw=gray!55, dashed, inner sep=5pt},
+  etiq/.style={font=\tiny\itshape, text=gray!60!black}
+}
+
+\newcommand{\fuente}[1]{\vspace{0.2em}{\tiny\color{gray!70!black} Fuente: #1}}
+
+% Metadatos
+\title[Huaicos en Chosica]{Predicción probabilística de huaicos en Chosica}
+\subtitle{Cuánto cuesta el umbral de lluvia, y qué puede corregir un modelo de aprendizaje automático}
+\author[Grupo 6]{%
+  Pezo Jiménez Sergio \and Huamán Morales Anggie \and Lozada Pérez María\\[0.2em]
+  Prada Conde Grecia \and Villarroel Segovia Jamir \and Cueva Portal Michel}
+\institute[PUCP]{Grupo 6 --- Agricultura y Medio Ambiente\\ Winter Camp en IA --- PUCP}
+\date{14 de agosto de 2026}
+
+\begin{document}
+
+% =========================================================
+\begin{frame}
+    \maketitle
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+% =========================================================
+\section{Definición del problema}
+
+\begin{frame}{Un peligro recurrente con una ventana de aviso de treinta minutos}
+    \begin{columns}
+        \column{0.56\textwidth}
+        \begin{itemize}
+            \item Un \textbf{huaico} es un flujo de detritos: agua, lodo y rocas descendiendo
+                  por una quebrada seca a gran velocidad.
+            \item Chosica (Lurigancho, Lima) los registra \textbf{cada temporada de lluvias}.
+                  Cada activación interrumpe la Carretera Central, que conecta Lima con la
+                  sierra central.
+            \item El INGEMMET inventaría \textbf{57 puntos de peligro ``Muy Alto''} y 165
+                  ``Alto'' solo en la envolvente del Rímac.
+            \item Las quebradas críticas tienen nombre propio: Quirio, Pedregal, California,
+                  Yanacoto, La Cantuta.
+        \end{itemize}
+
+        \column{0.44\textwidth}
+        \begin{block}{La pregunta operativa}
+            \centering
+            \emph{¿Cuál es la probabilidad de que la quebrada Quirio se active
+            en las próximas 48 horas?}
+        \end{block}
+        \vspace{0.4em}
+        \begin{alertblock}{Lo disponible hoy}
+            El CENDEHUA del IGP emite alertas por \textbf{detección instrumental} con hasta
+            \textbf{30 minutos} de anticipación, en \textbf{dos} quebradas instrumentadas.
+            Treinta minutos permiten evacuar; no permiten prepararse.
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{El estándar de la literatura es un umbral de dos parámetros}
+    \begin{columns}
+        \column{0.52\textwidth}
+        La respuesta clásica al problema es la \textbf{curva intensidad--duración (I--D)}:
+        se calibra sobre los eventos históricos y se declara alerta cuando la lluvia la supera.
+        \vspace{0.5em}
+        \begin{block}{Existe ya para la costa árida peruana}
+            \small
+            Goyburo \emph{et al.} (2025), cuenca Malanche--Río Seco, Punta Hermosa:
+            \[ I = 4.05\, D^{-0.73} \quad (R^2 = 0.79) \]
+        \end{block}
+        \vspace{0.3em}
+        \begin{alertblock}{La objeción que hay que responder}
+            Si una curva de dos parámetros ya reproduce los eventos históricos,
+            \textbf{¿qué añade un modelo de aprendizaje automático?}
+        \end{alertblock}
+
+        \column{0.48\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.95, transform shape]
+          \draw[->, gray!70, thick] (0,0) -- (5.0,0) node[right, font=\tiny, black] {duración $D$};
+          \draw[->, gray!70, thick] (0,0) -- (0,3.1) node[above, font=\tiny, black] {intensidad $I$};
+          \draw[pucpazul, very thick, domain=0.55:4.7, samples=80, smooth]
+            plot (\x, {2.6/(\x^0.73)});
+          \node[font=\tiny, text=pucpazul, anchor=west] at (2.9,1.35) {umbral I--D};
+          \foreach \x/\y in {0.9/2.9, 1.5/2.3, 2.3/1.75, 3.4/1.45, 4.2/1.25}{
+            \fill[pucprojo] (\x,\y) circle (2.0pt);}
+          \foreach \x/\y in {1.2/0.55, 2.0/0.85, 3.0/0.5, 3.9/0.75, 1.7/0.35, 2.7/1.05}{
+            \fill[gray!55] (\x,\y) circle (1.5pt);}
+          \node[font=\tiny, text=pucprojo, anchor=west] at (2.6,2.75) {$\bullet$ con huaico};
+          \node[font=\tiny, text=gray!60!black, anchor=west] at (2.6,2.45) {$\bullet$ sin huaico};
+        \end{tikzpicture}
+        \fuente{Goyburo \emph{et al.} (2025), \emph{Frontiers in Water} 7:1637115}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{El umbral no falla al detectar: falla al descartar}
+    \centering
+    {\scriptsize Cada punto es una alerta emitida; en \textcolor{pucprojo}{\textbf{rojo}},
+    las que corresponden a un huaico real.}\\[0.7em]
+
+    \begin{tikzpicture}
+      % --- Panel izquierdo: cuenca instrumentada ---
+      \node[font=\scriptsize\bfseries, anchor=south west] at (0,1.32)
+        {Cuenca instrumentada, pluviómetro propio};
+      \node[font=\tiny, text=gray!55!black, anchor=north west] at (0,1.30)
+        {Illgraben, Suiza: 17 años, 67 huaicos};
+      \foreach \i in {0,...,4}{\fill[gray!55] (\i*0.50,0.62) circle (1.9pt);}
+      \fill[pucprojo] (0,0.62) circle (1.9pt);
+      \node[font=\scriptsize, anchor=north west, text width=5.2cm] at (0,0.28)
+        {Detecta el \textbf{92\,\%} de los huaicos, pero solo el \textbf{20\,\%}
+         de las alertas es real.};
+      \node[font=\small\bfseries, text=pucprojo, anchor=north west] at (0,-0.75)
+        {1 huaico por cada 5 alertas};
+
+      % --- Separador ---
+      \draw[gray!35] (5.9,-1.95) -- (5.9,1.50);
+
+      % --- Panel derecho: escala regional ---
+      \node[font=\scriptsize\bfseries, anchor=south west] at (6.35,1.32)
+        {Escala regional, lluvia grillada};
+      \node[font=\tiny, text=gray!55!black, anchor=north west] at (6.35,1.30)
+        {el régimen en el que está Chosica};
+      \foreach \i in {0,...,262}{
+        \pgfmathsetmacro\cx{6.35 + mod(\i,24)*0.19}
+        \pgfmathsetmacro\cy{0.62 - floor(\i/24)*0.19}
+        \fill[gray!55] (\cx,\cy) circle (1.9pt);}
+      \fill[pucprojo] (6.35,0.62) circle (1.9pt);
+      \node[font=\small\bfseries, text=pucprojo, anchor=north west] at (6.35,-1.45)
+        {1 huaico por cada 263 alertas};
+    \end{tikzpicture}
+
+    \vspace{0.3em}
+    \begin{block}{Qué significa}
+        \small
+        Reproducir los eventos históricos es trivial: basta bajar el umbral hasta capturarlos
+        todos. El problema nunca fue la detección, sino \textbf{el precio en falsas alarmas}.
+        Un sistema que declara alerta 263 veces por cada huaico real deja de ser creído.
+        \\[0.2em]
+        {\tiny\color{gray!60!black} Cifras textuales de Hirschberg \emph{et al.} (2021),
+        \emph{NHESS} 21:2773--2789.}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Por qué la cuenca del Rímac es el peor caso para un umbral local}
+    \begin{columns}
+        \column{0.52\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.95, transform shape]
+          \draw[thick, gray!60] (0,0) -- (6,3.1);
+          \fill[gray!12] (0,0) -- (6,3.1) -- (6,0) -- cycle;
+
+          \foreach \x/\y/\n/\p/\c in {
+             0.4/0.2/Chosica/26/pucprojo,
+             1.8/0.95/Sta. Eulalia/107/pucpnaranja,
+             3.2/1.65/Matucana/444/pucpteal,
+             4.4/2.3/San Mateo/653/pucpazul,
+             5.6/2.9/Huanza/780/pucpazul}{
+             \fill[\c] (\x,\y) circle (2.6pt);
+             \node[font=\tiny, text=\c, anchor=south west, rotate=28] at (\x+0.05,\y+0.08) {\n};
+             \node[font=\tiny\bfseries, anchor=north west] at (\x+0.05,\y-0.02) {\p};
+          }
+          \node[font=\scriptsize, anchor=west] at (-0.3,3.15) {mm/año};
+          \draw[flecha, pucprojo, very thick] (5.4,2.55) .. controls (3.5,1.6) .. (0.75,0.05);
+          \node[font=\tiny\bfseries, text=pucprojo] at (3.3,0.85) {el huaico desciende};
+        \end{tikzpicture}
+
+        \fuente{PRECIPITACION\_ANUAL\_COORDENADAS, SENAMHI/MINAM}
+
+        \column{0.48\textwidth}
+        \begin{block}{Gradiente orográfico del Rímac}
+            \small
+            En la cabecera llueve \textbf{30 veces más} que en Chosica. El material se moviliza
+            \textbf{40 km río arriba}.
+        \end{block}
+        \vspace{0.25em}
+        \begin{itemize}\scriptsize
+            \item El umbral se calibra con la lluvia \emph{medida}. En Chosica no hay
+                  pluviómetro en la quebrada, y la lluvia que dispara cae lejos.
+            \item Nikolopoulos \emph{et al.} (2014): la distancia al pluviómetro produce
+                  \textbf{subestimación sistemática} de los parámetros del umbral. Es el origen
+                  documentado de su alta tasa de falsas alarmas.
+        \end{itemize}
+        \vspace{0.15em}
+        \begin{alertblock}{El punto de partida del proyecto}
+            \small
+            Las variables de lluvia del modelo global son \textbf{locales al píxel}. Integrar la
+            lluvia \textbf{aguas arriba} de cada quebrada es la corrección natural.
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{La ganancia del aprendizaje automático depende de la escala}
+    \scriptsize
+    \begin{table}
+    \centering
+    \begin{tabular}{@{}L{2.9cm} L{3.4cm} L{5.6cm}@{}}
+        \toprule
+        \textbf{Estudio} & \textbf{Condiciones} & \textbf{Umbral frente a modelo, mismo conjunto de datos} \\
+        \midrule
+        \textbf{Illgraben, Suiza}\newline{\tiny Hirschberg \emph{et al.} 2021}
+          & 1 cuenca \textbf{instrumentada}, pluviómetro propio, 67 huaicos
+          & Random forest mejora el TSS en \textbf{solo 0.04}. Los autores concluyen que
+            \emph{``no se cumplió la expectativa de reducir las falsas alarmas''}. \\
+        \addlinespace
+        \textbf{Taiwán, sistema operativo}\newline{\tiny Tsai \emph{et al.} 2022 (Stanford)}
+          & \textbf{Multicuenca}, lluvia grillada, 104 huaicos, umbral oficial que ordena
+            evacuaciones
+          & A \textbf{igual tasa de falsas alarmas}, el modelo captura
+            \textbf{8 veces más huaicos}. AUPRC 0.276 frente a 0.141. \\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+    \vspace{0.5em}
+    \begin{columns}
+      \column{0.94\textwidth}
+      \begin{exampleblock}{La conclusión que ordena todo el proyecto}
+        \small
+        Con un pluviómetro dentro de la cuenca, el umbral es casi tan bueno como un modelo:
+        \textbf{la objeción tendría razón}. Sin instrumentación y con lluvia satelital sobre
+        varias quebradas, el modelo gana por un factor de ocho.
+        \textbf{Chosica es el segundo caso}, y por eso el proyecto se justifica.
+      \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Objetivos}
+
+\begin{frame}{Objetivos}
+    \begin{block}{Objetivo general}
+        \textbf{Cuantificar el costo operativo del umbral I--D} en cuencas torrenciales de la
+        costa árida peruana y \textbf{medir cuánto de ese costo corrige} un modelo de
+        aprendizaje automático entrenado sobre datos abiertos, con una demostración por
+        quebrada para Chosica.
+    \end{block}
+    \vspace{0.4em}
+    \textbf{Objetivos específicos}
+    \begin{enumerate}\small
+        \item \textbf{Calibrar} el umbral I--D del Rímac y reportar su tasa de falsas alarmas.
+              \emph{Ningún trabajo publicado en Perú lo ha reportado.}
+        \item \textbf{Medir} la diferencia entre el umbral y el modelo sobre los
+              \textbf{893 flujos globales con coordenada confiable}, donde el tamaño de muestra
+              permite una afirmación estadística.
+        \item \textbf{Evaluar} el modelo global LHASA v2 de la NASA sobre la cuenca del Rímac
+              como \textbf{estudio de caso de transferencia}, con intervalos de confianza
+              explícitos.
+        \item \textbf{Construir} el primer inventario de huaicos del Rímac georreferenciado a
+              quebrada nombrada.
+        \item \textbf{Entregar} una demostración de probabilidad diaria por quebrada.
+    \end{enumerate}
+\end{frame}
+
+% =========================================================
+\section{Metodología}
+
+\begin{frame}{Metodología: del dato crudo a la probabilidad evaluada}
+    \centering
+    \begin{tikzpicture}[scale=0.78, transform shape, node distance=0.5cm]
+
+    \node[dato, text width=2.1cm] (rec) {\textbf{1. Recolección}\\[0.15em]
+      \scriptsize COOLR, INGEMMET,\\ IMERG, DEM};
+    \node[proc, right=0.5cm of rec, text width=2.1cm] (eda) {\textbf{2. EDA}\\[0.15em]
+      \scriptsize integridad, categorías,\\ precisión de coordenada};
+    \node[nuestro, right=0.5cm of eda, text width=2.1cm] (var) {\textbf{3. Variables}\\[0.15em]
+      \scriptsize etiquetas, negativos,\\ lluvia aguas arriba};
+    \node[modelo, right=0.5cm of var, text width=2.1cm] (ent) {\textbf{4. Entrenamiento}\\[0.15em]
+      \scriptsize 4 configuraciones\\ sobre el mismo split};
+    \node[salida, right=0.5cm of ent, text width=2.1cm] (tes) {\textbf{5. Prueba}\\[0.15em]
+      \scriptsize PR-AUC, POD/FAR,\\ DeLong pareado};
+    \node[salida, right=0.5cm of tes, text width=2.1cm] (dem) {\textbf{6. Demostración}\\[0.15em]
+      \scriptsize $P$ diaria\\ por quebrada};
+
+    \foreach \a/\b in {rec/eda, eda/var, var/ent, ent/tes, tes/dem}{
+      \draw[flecha] (\a) -- (\b);}
+
+    \node[below=0.45cm of rec, font=\scriptsize\bfseries, text=pucpverde!50!black] {hecho};
+    \node[below=0.45cm of eda, font=\scriptsize\bfseries, text=pucpverde!50!black] {hecho};
+    \node[below=0.45cm of var, font=\scriptsize\bfseries, text=pucpnaranja!80!black] {en curso};
+    \node[below=0.45cm of ent, font=\scriptsize\bfseries, text=pucpnaranja!80!black] {en curso};
+    \node[below=0.45cm of tes, font=\scriptsize\bfseries, text=gray!60] {diseñado};
+    \node[below=0.45cm of dem, font=\scriptsize\bfseries, text=gray!60] {diseñado};
+    \end{tikzpicture}
+
+    \vspace{0.6em}
+    \begin{columns}
+      \column{0.92\textwidth}
+      \begin{block}{Lo que fija el orden}
+        \small
+        El análisis exploratorio (paso 2) \textbf{precede} a la definición de la unidad de
+        predicción, y de hecho la cambió. La regla de decisión del paso 5 se escribe
+        \textbf{antes} de entrenar: si el brazo experimental no supera a su alternativa,
+        no entra al modelo final.
+      \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Etiquetas: los positivos se anotan, los negativos se generan}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm and 1.0cm]
+
+      \node[dato, text width=3.1cm] (cat) {\textbf{Catálogo COOLR}\\ \scriptsize 17 eventos en el Rímac};
+      \node[nuestro, right=of cat, text width=3.4cm] (mano)
+        {\textbf{Anotación manual}\\ \scriptsize 17 registros\\ \scriptsize prensa + informes INGEMMET/IGP};
+      \node[salida, right=of mano, text width=2.9cm] (pos)
+        {\textbf{POSITIVOS}\\ \scriptsize 17 pares\\ \textit{(quebrada, fecha)}};
+
+      \node[dato, below=1.5cm of cat, text width=3.1cm] (lluvia)
+        {\textbf{Serie IMERG/PISCO}\\ \scriptsize $\sim$9\,000 días $\times$ 8 quebradas};
+      \node[proc, right=of lluvia, text width=3.4cm] (script)
+        {\textbf{Generación por script}\\ \scriptsize días con lluvia $>$ umbral\\ \scriptsize sin evento reportado};
+      \node[salida, right=of script, text width=2.9cm] (neg)
+        {\textbf{NEGATIVOS}\\ \scriptsize miles de pares\\ \scriptsize sin trabajo manual};
+
+      \draw[flecha] (cat) -- (mano);
+      \draw[flecha] (mano) -- (pos);
+      \draw[flecha] (lluvia) -- (script);
+      \draw[flecha] (script) -- (neg);
+
+      \node[modelo, right=1.0cm of $(pos)!0.5!(neg)$, text width=2.2cm] (ds)
+        {\textbf{Conjunto}\\ \scriptsize supervisado};
+      \draw[flecha] (pos.east) to[out=0,in=180] (ds.west);
+      \draw[flecha] (neg.east) to[out=0,in=180] (ds.west);
+    \end{tikzpicture}
+
+    \vspace{0.5em}
+    \begin{columns}
+      \column{0.88\textwidth}
+      \begin{block}{Por qué esta asimetría}
+        \small
+        Los catálogos de deslizamientos son \emph{presence-only}: registran lo ocurrido, nunca
+        lo no ocurrido. En detección de eventos raros \textbf{solo los positivos requieren
+        criterio humano} --- hay que leer la fuente para saber qué quebrada se activó.
+        Los negativos se derivan por regla y no cuestan anotación.
+      \end{block}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{La definición de los negativos determina lo que el modelo aprende}
+    \begin{columns}[t]
+        \column{0.5\textwidth}
+        \centering
+        {\small\textbf{NASA LHASA v2}}\\[0.3em]
+        \begin{tikzpicture}[scale=0.8, transform shape]
+          \draw[gray!40] (0,0) rectangle (4.6,2.8);
+          \foreach \x/\y in {0.4/0.4, 1.1/2.2, 2.0/0.9, 3.3/2.4, 4.1/1.2,
+                             0.8/1.6, 2.7/2.0, 3.8/0.4, 1.6/1.1, 2.4/2.5,
+                             3.0/0.6, 4.3/2.0, 0.5/2.6, 1.9/1.8, 3.5/1.5}{
+            \fill[gray!65] (\x,\y) circle (1.6pt);}
+          \foreach \x/\y in {1.4/0.7, 2.9/1.4, 3.9/2.2}{
+            \fill[pucprojo] (\x,\y) circle (2.4pt);}
+          \node[font=\tiny, anchor=north] at (2.3,-0.1) {1 millón de celdas \textbf{al azar}};
+        \end{tikzpicture}
+        \vspace{0.3em}
+        \begin{itemize}\scriptsize
+          \item Negativos en desierto, mar y terreno plano.
+          \item El modelo aprende \emph{``no llueve $\Rightarrow$ no hay huaico''}: trivial.
+        \end{itemize}
+
+        \column{0.5\textwidth}
+        \centering
+        {\small\textbf{Nuestra propuesta}}\\[0.3em]
+        \begin{tikzpicture}[scale=0.8, transform shape]
+          \draw[gray!40] (0,0) rectangle (4.6,2.8);
+          \fill[pucpteal!14] (0.8,0.5) rectangle (3.9,2.4);
+          \node[font=\tiny, text=pucpteal!60!black, anchor=south west] at (0.85,2.42)
+            {quebradas $\times$ días con lluvia};
+          \foreach \x/\y in {1.2/0.9, 1.9/1.5, 2.5/0.8, 3.1/2.0, 3.6/1.1,
+                             1.5/2.1, 2.8/1.3, 3.4/0.7, 2.1/2.2}{
+            \fill[gray!70] (\x,\y) circle (1.6pt);}
+          \foreach \x/\y in {1.7/1.0, 2.9/1.8, 3.3/1.4}{
+            \fill[pucprojo] (\x,\y) circle (2.4pt);}
+          \node[font=\tiny, anchor=north] at (2.3,-0.1) {negativos \textbf{condicionados a lluvia}};
+        \end{tikzpicture}
+        \vspace{0.3em}
+        \begin{itemize}\scriptsize
+          \item Negativos \emph{difíciles}: llovió y no ocurrió nada.
+          \item El modelo aprende a \textbf{descartar}, que es donde el umbral falla.
+        \end{itemize}
+    \end{columns}
+    \vspace{0.3em}
+    \begin{columns}
+      \column{0.94\textwidth}
+      {\scriptsize Es el mismo argumento de Mondini \emph{et al.} (2023, \emph{Nature Communications}):
+      los umbrales \emph{``ignoran los eventos que no produjeron deslizamientos''}; nosotros los
+      usamos como la parte informativa del problema.}
+    \end{columns}
+    \fuente{Stanley \emph{et al.} 2021 --- ``over 1 million grid cells randomly selected across space and time''}
+\end{frame}
+
+% =========================================================
+\section{Análisis y visualización de datos}
+
+\begin{frame}{Los datos ya recolectados y verificados}
+    \begin{columns}
+        \column{0.56\textwidth}
+        \small
+        \begin{table}
+        \begin{tabular}{@{}lrl@{}}
+            \toprule
+            \textbf{Fuente} & \textbf{Filas} & \textbf{Rol} \\
+            \midrule
+            COOLR global (lluvia) & 9\,807 & entrenamiento \\
+            \quad de tipo flujo   & 2\,666 & variable objetivo \\
+            \quad \textbf{con coordenada fiable} & \textbf{893} & \textbf{validación} \\
+            COOLR Perú            & 80     & contexto \\
+            COOLR Rímac           & 17     & estudio de caso \\
+            INGEMMET flujos       & 623    & susceptibilidad \\
+            INGEMMET peligros     & 1\,740 & contexto \\
+            \bottomrule
+        \end{tabular}
+        \end{table}
+        \vspace{0.2em}
+        {\scriptsize Reproducible: \texttt{uv run python scripts/descargar\_crudos.py}\\
+        \textbf{79 pruebas automatizadas} en verde. Integridad verificada: 9\,807
+        \texttt{event\_id} únicos, cero fechas nulas, coordenadas en WGS84.}
+
+        \column{0.44\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85, transform shape]
+          \foreach \i/\v/\c in {
+             0/6591/gray!55,
+             1/2187/pucpteal,
+             2/403/gray!40,
+             3/248/pucpnaranja,
+             4/216/pucpteal!60}{
+             \pgfmathsetmacro\w{\v/6591*4.2}
+             \fill[\c] (0,-\i*0.55) rectangle (\w,-\i*0.55+0.38);
+             \node[font=\tiny, anchor=west] at (\w+0.08,-\i*0.55+0.19) {\v};
+          }
+          \node[font=\tiny, anchor=east] at (-0.08, 0.19) {landslide};
+          \node[font=\tiny, anchor=east] at (-0.08,-0.36) {mudslide};
+          \node[font=\tiny, anchor=east] at (-0.08,-0.91) {rock\_fall};
+          \node[font=\tiny, anchor=east] at (-0.08,-1.46) {debris\_flow};
+          \node[font=\tiny, anchor=east] at (-0.08,-2.01) {complex};
+          \node[font=\scriptsize\bfseries, anchor=west] at (-1.5,0.85)
+            {Categorías (COOLR global)};
+        \end{tikzpicture}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{El análisis exploratorio impuso la unidad de predicción}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \centering
+        {\scriptsize\bfseries Precisión de la coordenada (\texttt{location\_accuracy})}\\[0.4em]
+        \begin{tikzpicture}[scale=0.85, transform shape]
+          \foreach \i/\v/\l/\c in {
+             0/651/exact/pucpverde,
+             1/2059/1km/pucpverde!60,
+             2/3006/5km/pucpnaranja,
+             3/1403/10km/pucprojo!60,
+             4/1382/25km/pucprojo,
+             5/729/50km/pucprojo!80}{
+             \pgfmathsetmacro\w{\v/3006*3.6}
+             \fill[\c] (0,-\i*0.5) rectangle (\w,-\i*0.5+0.34);
+             \node[font=\tiny, anchor=west] at (\w+0.07,-\i*0.5+0.17) {\v};
+             \node[font=\tiny, anchor=east] at (-0.07,-\i*0.5+0.17) {\l};
+          }
+          \draw[dashed, pucpazul, thick] (-0.75,-0.58) -- (4.6,-0.58);
+          \node[font=\tiny\bfseries, text=pucpazul, anchor=north west] at (-0.75,-2.80)
+            {Sobre la línea punteada: solo el 27.6\,\% es utilizable.};
+        \end{tikzpicture}
+
+        \column{0.5\textwidth}
+        \begin{alertblock}{Las quebradas distan 1--3 km entre sí}
+            Con una coordenada de $\pm 5$ km, un evento cae indistintamente sobre
+            \textbf{cinco quebradas}. En el Rímac solo \textbf{1 evento} es
+            \texttt{exact} y \textbf{4} son \texttt{1km}.
+        \end{alertblock}
+        \vspace{0.3em}
+        \textbf{Decisión derivada del hallazgo:}
+        \begin{enumerate}\small
+            \item Anotar los 17 eventos del Rímac a mano $\rightarrow$ \emph{inventario que hoy
+                  no existe públicamente}.
+            \item Entrenar el modelo base solo con \texttt{exact} $+$ \texttt{1km}:
+                  2\,710 eventos, de los cuales \textbf{893 son de tipo flujo}.
+        \end{enumerate}
+        \vspace{0.2em}
+        {\scriptsize Este hallazgo apareció al materializar los datos, no al planificarlos.}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Diecisiete eventos no alcanzan para una afirmación estadística}
+    \begin{columns}
+        \column{0.54\textwidth}
+        \centering
+        {\scriptsize\bfseries Potencia para detectar que el modelo supera al umbral}\\
+        {\tiny (prueba de DeLong pareada sobre ROC-AUC, $\alpha = 0.05$)}\\[0.6em]
+        \begin{tikzpicture}[scale=0.92, transform shape]
+          \foreach \i/\v/\l/\c in {
+             0/0.16/{17 eventos, $\Delta$AUC $+0.05$}/pucprojo,
+             1/0.54/{17 eventos, $\Delta$AUC $+0.10$}/pucprojo!65,
+             2/1.00/{893 eventos, $\Delta$AUC $+0.05$}/pucpverde,
+             3/1.00/{893 eventos, $\Delta$AUC $+0.10$}/pucpverde!70}{
+             \pgfmathsetmacro\w{\v*4.4}
+             \fill[\c] (0,-\i*0.62) rectangle (\w,-\i*0.62+0.4);
+             \node[font=\tiny\bfseries, anchor=west] at (\w+0.08,-\i*0.62+0.2) {\v};
+             \node[font=\tiny, anchor=east] at (-0.1,-\i*0.62+0.2) {\l};
+          }
+          \draw[dashed, pucpazul, very thick] (3.52,0.55) -- (3.52,-2.0);
+          \node[font=\tiny\bfseries, text=pucpazul, anchor=south] at (3.52,0.58)
+            {potencia exigida 0.80};
+        \end{tikzpicture}
+        \fuente{simulación propia, 2\,000 réplicas por escenario}
+
+        \column{0.46\textwidth}
+        \begin{alertblock}{Con 17 eventos el resultado es indemostrable}
+            \scriptsize
+            Una tasa de detección de 14/17 $=$ 82\,\% tiene un intervalo de confianza del 95\,\%
+            de \textbf{[57\,\%, 96\,\%]}: no distingue un modelo bueno de uno mediocre.
+        \end{alertblock}
+        \begin{itemize}\scriptsize
+          \item Con 17 eventos, alcanzar significancia exigiría \textbf{AUC $\geq$ 0.94}
+                frente a un umbral de 0.80. Con 893 basta \textbf{0.83}.
+          \item Hirschberg \emph{et al.} calculan que hacen falta \textbf{25 huaicos solo para
+                calibrar el propio umbral} a $\pm$30\,\%. Tenemos 17.
+        \end{itemize}
+        \begin{exampleblock}{Cómo lo resolvemos}
+            \scriptsize
+            La \textbf{afirmación cuantitativa} vive en los 893 flujos globales. El Rímac se
+            presenta como \textbf{estudio de caso de transferencia}, con intervalos de confianza
+            y sin declarar significancia.
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Modelamiento}
+
+\begin{frame}{Arquitectura del modelo}
+    \centering
+    \begin{tikzpicture}[scale=0.82, transform shape]
+
+    % --- Columna 1: entradas ---
+    \node[dato, text width=2.35cm] (est) at (0,0)
+      {\textbf{Variables estáticas}\\ \scriptsize litología, pendiente,
+       \texttt{pga}, INGEMMET};
+    \node[dato, text width=2.35cm] (lluv) at (0,-1.35)
+      {\textbf{Lluvia diaria}\\ \scriptsize IMERG: día actual\\ y 2 días previos};
+    \node[nuestro, text width=2.35cm] (arriba) at (0,-2.70)
+      {\textbf{Lluvia aguas arriba}\\ \scriptsize agregada sobre\\ la microcuenca};
+    \node[ensayo, text width=2.35cm] (sec) at (0,-4.05)
+      {\textbf{Secuencia IMERG}\\ \scriptsize 30 min, últimas 96 h};
+
+    \begin{scope}[on background layer]
+      \node[grupo, fit=(est)(sec), label={[etiq]above:Entradas}] {};
+    \end{scope}
+
+    % --- Columna 2: modelos base ---
+    \node[modelo, text width=2.6cm] (lhasa) at (4.1,-0.65)
+      {\textbf{LHASA v2}\\ \scriptsize XGBoost, 300 árboles\\ \scriptsize \textit{congelado, sin reentrenar}};
+    \node[ensayo, text width=2.6cm] (cnn) at (4.1,-4.05)
+      {\textbf{Codificador 1D-CNN}\\ \scriptsize secuencia $\rightarrow$ vector\\ \scriptsize \textit{brazo experimental}};
+
+    % --- Columna 3: modelo local ---
+    \node[nuestro, text width=2.6cm] (lgbm) at (8.1,-2.35)
+      {\textbf{LightGBM local}\\ \scriptsize variables $+\ p_{\text{global}}$\\
+       \scriptsize $(+$ vector, solo si gana$)$};
+
+    % --- Columna 4: salida ---
+    \node[salida, text width=2.4cm] (cal) at (11.9,-2.35)
+      {\textbf{Calibración isotónica}\\ \scriptsize sobre eventos peruanos};
+    \node[font=\scriptsize\bfseries, text=pucpverde!42!black, align=center,
+      text width=3.0cm] (out) at (11.9,-0.75)
+      {$P(\text{huaico} \mid$\\ $\text{quebrada}, \text{día})$};
+
+    % --- Flechas ---
+    \draw[flecha] (est.east) to[out=0,in=170] (lhasa.west);
+    \draw[flecha] (lluv.east) to[out=0,in=190] (lhasa.west);
+    \draw[flecha] (sec.east) -- (cnn.west);
+    \draw[flecha, gray!65] (arriba.east) to[out=0,in=180] (lgbm.west);
+    \draw[flecha, pucprojo, very thick] (lhasa.east) to[out=0,in=100]
+      node[etiq, above right, pos=0.35]{$p_{\text{global}}$} (lgbm.north);
+    \draw[flecha, pucpmorado, dashed, thick] (cnn.east) to[out=0,in=260] (lgbm.south);
+    \draw[flecha] (lgbm) -- (cal);
+    \draw[flecha] (cal) -- (out);
+
+    \end{tikzpicture}
+
+    \vspace{0.3em}
+    {\scriptsize
+    \textcolor{pucprojo}{$\blacksquare$} aporte original del grupo \quad
+    \textcolor{pucpmorado}{$\blacksquare$} brazo experimental: entra solo si supera la regla de decisión \quad
+    \textcolor{pucpnaranja}{$\blacksquare$} modelo preentrenado, sin reentrenar}
+\end{frame}
+
+\begin{frame}{Por qué el modelo global no se reentrena}
+    \begin{columns}
+        \column{0.52\textwidth}
+        \begin{alertblock}{Un modelo de árboles no admite \emph{fine-tuning}}
+            XGBoost no tiene pesos que ajustar por descenso de gradiente: son
+            \textbf{300 árboles ya fijos}.
+        \end{alertblock}
+        \vspace{0.4em}
+        \textbf{Las tres opciones reales:}
+        \begin{enumerate}\small
+            \item \textbf{Continuar el \emph{boosting}} (\texttt{xgb\_model=}): añade árboles
+                  nuevos. \textcolor{pucprojo}{Con 17 positivos, sobreajuste garantizado.}
+                  Descartada.
+            \item \textbf{\emph{Stacking}:} usar $p_{\text{global}}$ como \textbf{una variable
+                  más} del modelo local. \textcolor{pucpverde!55!black}{Elegida.}
+            \item \textbf{Recalibración isotónica:} ajustar solo la curva de probabilidad con
+                  datos locales. \textcolor{pucpverde!55!black}{Elegida, se aplica encima.}
+        \end{enumerate}
+
+        \column{0.48\textwidth}
+        \begin{block}{La justificación científica, en palabras de la NASA}
+            \centering\itshape\small
+            ``\ldots the new version placed \textbf{less emphasis on arid regions}
+            and areas far from the Pacific Rim''
+        \end{block}
+        {\tiny Stanley \emph{et al.} (2021), \emph{Frontiers in Earth Science} 9:640043}
+        \vspace{0.4em}
+        \begin{itemize}\scriptsize
+            \item Chosica es régimen \textbf{árido costero}: 26 mm/año.
+            \item Perú aporta \textbf{80 de 14\,753} registros del catálogo global: 0.5\,\%.
+        \end{itemize}
+        \begin{exampleblock}{Hipótesis falsable}
+            \scriptsize
+            LHASA v2 \textbf{subestima} el peligro en la cuenca del Rímac. Es medible con los
+            17 eventos, reportando el intervalo de confianza.
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Cuatro configuraciones y una regla de decisión escrita de antemano}
+    \scriptsize
+    \begin{table}
+    \centering
+    \begin{tabular}{@{}c L{3.6cm} L{2.4cm} L{4.7cm}@{}}
+        \toprule
+        & \textbf{Entrada de lluvia} & \textbf{Modelo} & \textbf{Pregunta que responde} \\
+        \midrule
+        0 & Intensidad y duración del evento & Umbral I--D & Línea base obligatoria \\
+        \addlinespace
+        1 & \texttt{rain} $+$ \texttt{antecedent} (2 días, como LHASA) & LightGBM
+          & ¿El aprendizaje automático supera al umbral? \\
+        \addlinespace
+        2 & Secuencia IMERG 30 min, \textbf{plana} & LightGBM
+          & ¿La resolución sub-diaria aporta sobre la variable hecha a mano? \\
+        \addlinespace
+        3 & Secuencia IMERG 30 min & \textcolor{pucpmorado}{\textbf{1D-CNN} $+$ cabeza densa}
+          & ¿Un codificador aprendido supera a la secuencia plana? \\
+        \bottomrule
+    \end{tabular}
+    \end{table}
+    \vspace{0.4em}
+    \begin{columns}[T]
+      \column{0.46\textwidth}
+      \begin{block}{Regla de decisión, escrita ya}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{2 $>$ 1} $\rightarrow$ la resolución sub-diaria importa.
+          \item \textbf{3 $>$ 2} $\rightarrow$ el codificador entra al modelo final.
+          \item \textbf{3 $\leq$ 2} $\rightarrow$ \textbf{no entra}; se reporta como resultado
+                negativo.
+        \end{itemize}
+        {\tiny Todo con PR-AUC y prueba de DeLong pareada, $p<0.05$.}
+      \end{block}
+
+      \column{0.54\textwidth}
+      \begin{exampleblock}{Por qué la red es un brazo y no el modelo}
+        \scriptsize
+        La mejor variable individual medida en la literatura es la \textbf{intensidad pico de
+        30 minutos}, y LHASA la destruye al agregar a escala diaria: ahí está la hipótesis.
+        Pero en Taiwán el \textbf{random forest superó al perceptrón multicapa} sobre esa misma
+        secuencia, y el estado del arte en \emph{Nature Communications} usa una red de
+        \textbf{41 parámetros}. Con 893 positivos, lo prudente es medir.
+      \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Diseño experimental: partición y métricas}
+    \begin{columns}
+        \column{0.55\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9, transform shape]
+          \fill[pucpteal!35] (0,0) rectangle (3.9,0.55);
+          \fill[gray!25]     (4.15,0) rectangle (4.75,0.55);
+          \fill[pucpnaranja!45] (5.0,0) rectangle (6.5,0.55);
+          \fill[pucprojo!40] (6.75,0) rectangle (8.3,0.55);
+
+          \node[font=\tiny] at (1.95,0.28) {ENTRENAMIENTO};
+          \node[font=\tiny] at (5.75,0.28) {VALIDACIÓN};
+          \node[font=\tiny] at (7.52,0.28) {PRUEBA};
+
+          \node[font=\tiny, anchor=north] at (1.95,-0.05) {2000--2018};
+          \node[font=\tiny, anchor=north] at (4.45,-0.05) {\textit{embargo}};
+          \node[font=\tiny, anchor=north] at (5.75,-0.05) {2019--2020};
+          \node[font=\tiny, anchor=north] at (7.52,-0.05) {2021--2025};
+
+          \draw[flecha] (0,-0.78) -- (8.3,-0.78);
+          \node[font=\tiny, anchor=north] at (4.15,-0.88) {tiempo};
+
+          \node[font=\scriptsize\bfseries, anchor=west] at (0,1.35) {$+$ \texttt{GroupKFold} por quebrada};
+          \foreach \i/\c in {0/pucpteal, 1/pucpteal, 2/pucpnaranja, 3/pucprojo}{
+            \fill[\c!45] (\i*1.15,0.85) rectangle (\i*1.15+0.95,1.15);
+          }
+          \node[font=\tiny, anchor=west] at (4.8,1.0) {ninguna quebrada cruza la frontera};
+        \end{tikzpicture}
+
+        \vspace{0.6em}
+        \begin{alertblock}{El error que no vamos a cometer}
+            \small
+            Una partición aleatoria sobre datos espacio-temporales \textbf{coloca el mismo dato
+            en entrenamiento y en prueba}.
+        \end{alertblock}
+        {\scriptsize
+        Lo verificamos en un proyecto previo del equipo: el \textbf{70.9\,\%} de las filas
+        compartía vector de entrada exacto entre ambos lados. El \emph{accuracy} reportado de
+        100\,\% era memorización.}
+
+        \column{0.45\textwidth}
+        \begin{block}{Métricas (evento raro)}
+        \begin{itemize}\scriptsize
+            \item \textbf{PR-AUC}, no ROC-AUC: con desbalance extremo el ROC engaña.
+            \item \textbf{POD / FAR / CSI}: el lenguaje de la alerta temprana, y el terreno
+                  donde el umbral pierde.
+            \item \textbf{Brier} y curva de fiabilidad: prometemos \emph{probabilidad}, no
+                  una etiqueta.
+            \item \textbf{Prueba de DeLong pareada} con intervalos de confianza por
+                  \emph{bootstrap}.
+        \end{itemize}
+        \end{block}
+        \begin{alertblock}{Métrica prohibida: \emph{accuracy}}
+            \small
+            Con 1 huaico cada 500 días, predecir ``nunca'' da 99.8\,\% de \emph{accuracy}
+            y ninguna utilidad.
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Impacto}
+
+\begin{frame}{Impacto}
+    \begin{columns}[T]
+        \column{0.25\textwidth}
+        \begin{block}{\small Social}
+            \scriptsize Chosica concentra población en zonas de alto peligro. Pasar de
+            30 minutos a \textbf{24--72 horas} cambia evacuar por \textbf{prepararse}.
+        \end{block}
+
+        \column{0.25\textwidth}
+        \begin{block}{\small Económico}
+            \scriptsize La Carretera Central conecta Lima con la sierra central.
+            Cada corte interrumpe el abastecimiento de alimentos a la capital.
+        \end{block}
+
+        \column{0.25\textwidth}
+        \begin{block}{\small Científico}
+            \scriptsize Primera medición de la \textbf{tasa de falsas alarmas} del umbral I--D
+            en el Rímac. Primera evaluación de LHASA v2 en régimen árido peruano.
+        \end{block}
+
+        \column{0.25\textwidth}
+        \begin{block}{\small Tecnológico}
+            \scriptsize \textbf{Sin hardware}: solo datos abiertos satelitales.
+            Replicable a cualquier quebrada del Perú sin instrumentar.
+        \end{block}
+    \end{columns}
+    \vspace{0.7em}
+    \begin{exampleblock}{Complementariedad, no competencia}
+        El CENDEHUA del IGP \textbf{detecta} a 30 minutos con radar e instrumentación: sirve
+        para evacuar. Nosotros \textbf{estimamos probabilidad} a 24--72 horas con datos
+        abiertos: sirve para prepararse. El INGEMMET tiene \textbf{8\,754 flujos inventariados}
+        a nivel nacional, y la limitación para escalar es de datos de lluvia, no de hardware
+        ni de licencias.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Consideraciones de responsabilidad}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{block}{Sesgos y equidad}
+            \scriptsize
+            El catálogo tiene \textbf{sesgo de reporte}: se registra lo que corta una
+            carretera o daña viviendas. Una quebrada sin población puede activarse y no
+            aparecer nunca. \textbf{Ausencia de reporte $\neq$ ausencia de evento}, y por eso
+            los negativos se condicionan a lluvia en vez de asumirse.
+        \end{block}
+        \begin{block}{Transparencia}
+            \scriptsize
+            Modelo de árboles con SHAP: se puede explicar por qué subió la probabilidad.
+            Publicamos código, datos, la partición exacta y la regla de decisión previa.
+        \end{block}
+
+        \column{0.5\textwidth}
+        \begin{block}{Privacidad de datos}
+            \scriptsize
+            Sin datos personales. Todas las fuentes son públicas y están georreferenciadas
+            a fenómenos naturales, no a personas.
+        \end{block}
+        \begin{alertblock}{Uso responsable}
+            \scriptsize
+            Es una \textbf{herramienta de apoyo a la decisión, no una alerta oficial}.
+            Un falso negativo puede costar vidas; un exceso de falsas alarmas destruye la
+            confianza y también cuesta vidas. La autoridad competente es el \textbf{INDECI} y
+            el sistema operativo es el \textbf{CENDEHUA del IGP}. Cualquier despliegue real
+            debe coordinarse con ellos.
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Conclusiones}
+
+\begin{frame}{Conclusiones}
+    \begin{enumerate}\small
+        \item \textbf{La objeción al proyecto era pertinente, y responderla lo reorientó.}
+              El umbral I--D reproduce los eventos históricos, pero al precio de
+              \textbf{1 acierto por cada 5 alertas} en cuenca instrumentada y
+              \textbf{1 por cada 263} a escala regional. El aporte no está en detectar más,
+              sino en \textbf{descartar mejor}.
+        \item \textbf{La ganancia depende de la escala, y hay que decirlo.} Con pluviómetro en
+              la cuenca, el modelo mejora al umbral en apenas 0.04 de TSS. Sin instrumentación
+              y con lluvia grillada, lo supera por un factor de ocho. Chosica está en el
+              segundo régimen.
+        \item \textbf{Diecisiete eventos no sostienen una afirmación estadística.}
+              La potencia es de 0.16 a 0.54, frente al 0.80 exigido. Por eso la validación
+              cuantitativa se traslada a los \textbf{893 flujos con coordenada fiable} y el
+              Rímac se presenta como estudio de caso con intervalos de confianza.
+        \item \textbf{La red neuronal entra como brazo de comparación, no como conclusión.}
+              Hay una hipótesis física que la respalda --- la intensidad sub-diaria que la
+              agregación diaria destruye --- y una regla escrita de antemano que decide si
+              se queda.
+    \end{enumerate}
+    \vspace{0.3em}
+    \begin{exampleblock}{}
+        \centering\small
+        Reformular el objetivo con la evidencia en la mano fue el resultado más valioso
+        de esta semana.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Estado del prototipo}
+    \begin{columns}[T]
+        \column{0.52\textwidth}
+        \textbf{Completado}
+        \begin{itemize}\small
+            \item[\textcolor{pucpverde}{$\checkmark$}] Ingesta reproducible: \textbf{9\,807 eventos} en disco.
+            \item[\textcolor{pucpverde}{$\checkmark$}] \textbf{79 pruebas} en verde, integridad verificada.
+            \item[\textcolor{pucpverde}{$\checkmark$}] Modelo XGBoost de la NASA descargado y auditado.
+            \item[\textcolor{pucpverde}{$\checkmark$}] Análisis exploratorio que cambió la unidad de predicción.
+            \item[\textcolor{pucpverde}{$\checkmark$}] Análisis de potencia y diseño experimental cerrado.
+        \end{itemize}
+
+        \column{0.48\textwidth}
+        \textbf{Pendiente}
+        \begin{itemize}\small
+            \item[\textcolor{pucpnaranja}{$\circ$}] Cuenta \textbf{Earthdata} $\rightarrow$ IMERG y DEM.
+            \item[\textcolor{pucpnaranja}{$\circ$}] Anotar los 17 eventos del Rímac.
+            \item[\textcolor{pucpnaranja}{$\circ$}] Ejecutar los cuatro brazos.
+            \item[\textcolor{pucpnaranja}{$\circ$}] Demostración por quebrada.
+        \end{itemize}
+    \end{columns}
+    \vspace{0.6em}
+    \begin{block}{Modalidad}
+        Nos presentamos como \textbf{prototipo}: canal de datos funcional, diseño experimental
+        cerrado y línea base auditada. La rúbrica lo admite explícitamente ---
+        \emph{``un prototipo bien fundamentado vale tanto como una implementación completa''}.
+    \end{block}
+\end{frame}
+
+% =========================================================
+\section{Trabajo a futuro}
+
+\begin{frame}{Trabajo a futuro}
+    \begin{enumerate}\small
+        \item \textbf{Ejecutar los cuatro brazos} y publicar el resultado, gane o pierda el
+              codificador de secuencia. Un resultado negativo bien medido también es
+              conocimiento.
+        \item \textbf{Pronóstico, no solo \emph{nowcast}:} sustituir la lluvia observada por
+              pronóstico numérico (GFS/ECMWF) para alcanzar 72 horas reales de anticipación.
+        \item \textbf{Delimitar microcuencas desde el DEM} con \texttt{pysheds}, en lugar de
+              usar los puntos del inventario.
+        \item \textbf{Publicar el modelo en Hugging Face:} hoy no existe allí ningún modelo de
+              \emph{ocurrencia} de deslizamientos. Todos son segmentación de imagen satelital.
+        \item \textbf{Validar con el IGP} contra sus registros instrumentales de Huaycoloro
+              y Río Seco, y extender a las 8\,754 quebradas inventariadas por el INGEMMET.
+    \end{enumerate}
+    \vspace{0.4em}
+    \begin{exampleblock}{Lo que queda como aporte en cualquier escenario}
+        El \textbf{inventario de huaicos del Rímac georreferenciado a quebrada} y la
+        \textbf{primera medición de la tasa de falsas alarmas del umbral I--D en el Perú}.
+        Ninguno de los dos depende de que el modelo llegue a tiempo.
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Gracias}
+    \centering
+    \vspace{0.3em}
+    {\Large\bfseries ¿Preguntas?}
+
+    \vspace{0.9em}
+    \begin{columns}
+      \column{0.8\textwidth}
+      \centering
+      \scriptsize
+      \textbf{Grupo 6 --- Agricultura y Medio Ambiente}\\[0.4em]
+      Pezo Jiménez Sergio \quad$\cdot$\quad Huamán Morales Anggie \quad$\cdot$\quad Lozada Pérez María\\
+      Prada Conde Grecia \quad$\cdot$\quad Villarroel Segovia Jamir \quad$\cdot$\quad Cueva Portal Michel
+    \end{columns}
+
+    \vspace{0.9em}
+    \begin{columns}
+      \column{0.94\textwidth}
+      {\tiny\raggedright
+      Hirschberg, Badoux, McArdell, Leonarduzzi \& Molnar (2021). \emph{Evaluating methods for
+      debris-flow prediction based on rainfall in an Alpine catchment.} NHESS 21:2773--2789.\par
+      Tsai, Irvin, Chundi, Ng, Field \& Kitanidis (2022). \emph{Improving debris flow evacuation
+      alerts in Taiwan using machine learning.} arXiv:2208.13027.\par
+      Mondini \emph{et al.} (2023). \emph{Deep learning forecast of rainfall-induced shallow
+      landslides.} Nature Communications 14:2466.\par
+      Goyburo, Gutierrez, Rau \& Lavado-Casimiro (2025). \emph{Empirical rainfall thresholds for
+      mudflow events in an arid basin of the Peruvian coast.} Frontiers in Water 7:1637115.\par
+      Nikolopoulos \emph{et al.} (2014). \emph{Impact of uncertainty in rainfall estimation on the
+      identification of rainfall thresholds for debris flow occurrence.} Geomorphology 221:286--297.\par
+      Stanley \emph{et al.} (2021). \emph{Data-Driven Landslide Nowcasting at the Global Scale.}
+      Frontiers in Earth Science 9:640043.\par
+      \vspace{0.3em}
+      Datos: NASA LHASA v2.1.1 y COOLR \quad$\cdot$\quad INGEMMET GEOCATMIN \quad$\cdot$\quad
+      SENAMHI/MINAM \quad$\cdot$\quad NASA IMERG.\par}
+    \end{columns}
+\end{frame}
+
+\end{document}

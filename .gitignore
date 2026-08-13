@@ -13,6 +13,7 @@ data/derived/
 data/results/
 data/results_v1_slope_bug/
 data/results_lio_rain_epoca1/
+data/chosica/
 data/**/*.pt
 data/**/*.npy
 data/**/*.npz

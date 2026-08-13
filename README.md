@@ -61,8 +61,33 @@ como laboratorio etiquetado para el dominio objetivo:
 de al menos 25–50 patches delineados. Sin etiquetas locales no existe una métrica de
 desempeño honesta en Chosica.
 
+## Datos, canales y ampliación local
+
+La fuente es **Sen12Landslides**: 13,628 patches de 128×128 a 10 m, 15 tiempos por
+patch y 16 inventarios; el benchmark anotado `S12LS-LD` contiene 4,988 patches. La
+etiqueta es una máscara binaria estática de cicatriz. El proyecto usa un frame
+Sentinel-2 **pre-evento**, no la imagen posterior.
+
+- **Modelo A:** B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12, DEM, pendiente,
+  NDVI y NDMI.
+- **Modelo B:** esos 14 más `rain24`, `rain72`, `rain7d`, `rain_max_1h`,
+  `soil_moisture_0_7` y `soil_moisture_7_28` de Open-Meteo/ERA5/ERA5-Land.
+- **Datos extra para Chosica:** Sentinel-2 de Earth Search, Copernicus GLO-30,
+  GEOCATMIN/INGEMMET y un MDT/ortofoto local para validación o delineación; el MDT
+  de dron, la ortofoto y PeruSAT no son canales actuales de la red.
+
+La guía [`docs/guia_datos_y_validacion_chosica.md`](docs/guia_datos_y_validacion_chosica.md)
+especifica cómo crear las máscaras con evidencia post-evento, qué bandas conservar,
+cómo incorporar lluvia local, cómo aumentar el dataset sin fuga y cómo decidir entre
+modelo congelado, fine-tuning o reentrenamiento mixto. El manifest de ejemplo y el
+validador rechazan fechas imposibles, máscaras inválidas y eventos repartidos entre
+train/val/test.
+
 ## Documentos importantes
 
+- [`docs/guia_datos_y_validacion_chosica.md`](docs/guia_datos_y_validacion_chosica.md):
+  inventario completo de datos, canales, fuentes climáticas, protocolo para crear
+  etiquetas locales, reentrenamiento y validación sin fuga.
 - [`docs/chosica_shift_dominio_2026-08-13.md`](docs/chosica_shift_dominio_2026-08-13.md):
   diagnóstico de shift, selección de imagen, DEM, inferencia y adaptación.
 - [`docs/decisiones_verificadas_2026-08-13.md`](docs/decisiones_verificadas_2026-08-13.md):
@@ -86,7 +111,7 @@ scripts/
   09           diagnóstico de calibración
   09..13       patches, shift, DEM, inferencia y adaptación en Chosica
   14..15       control post-evento y consolidación de resultados
-tests/         269 pruebas unitarias, incluyendo 64 para Chosica
+tests/         273 pruebas unitarias, incluyendo validación de etiquetas locales
 docs/          decisiones, resultados, análisis y presentación
 data/reference/ splits, normalización y ubicaciones de referencia
 ```
@@ -94,6 +119,12 @@ data/reference/ splits, normalización y ubicaciones de referencia
 Los datos crudos, cachés, checkpoints y entornos locales están excluidos mediante
 `.gitignore`: el repositorio contiene código, documentación, figuras y metadatos
 pequeños, no los 38+ GB del dataset ni pesos binarios.
+
+El repositorio también incluye [`data/reference/chosica_manifest.example.csv`](data/reference/chosica_manifest.example.csv),
+[`data/reference/chosica_splits.example.json`](data/reference/chosica_splits.example.json)
+y `scripts/16_validate_chosica_labels.py`. Estos archivos documentan y validan el
+formato necesario para incorporar cicatrices etiquetadas de Chosica sin mezclar un
+mismo evento entre train, validation y test.
 
 ## Reproducir
 

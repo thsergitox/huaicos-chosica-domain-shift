@@ -1,0 +1,3 @@
+patch_id,event_id,event_date,pre_image_id,pre_image_date,post_image_id,post_image_date,mask_path,label_status,label_source,label_version,annotator,confidence,split,crs,resolution_m,width_px,height_px
+chosica_yaku_001,yaku_2023_quebrada_quirio,2023-03-14,S2B_18LUM_20221206,2022-12-06,S2B_18LUM_20230321,2023-03-21,masks/chosica_yaku_001.npy,positive,GEOCATMIN+post-S2,v1,annotator_a,0.92,train,EPSG:32718,10,128,128
+chosica_yaku_control_001,yaku_2023_control_quirio,2023-03-14,S2B_18LUM_20221206,2022-12-06,S2B_18LUM_20230321,2023-03-21,masks/chosica_yaku_control_001.npy,negative,post-S2+manual-check,v1,annotator_a,0.88,train,EPSG:32718,10,128,128

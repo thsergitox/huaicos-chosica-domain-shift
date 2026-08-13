@@ -1,0 +1,7 @@
+{
+  "description": "Ejemplo: nunca repartir el mismo evento entre splits",
+  "train": ["yaku_2023_quebrada_quirio", "yaku_2023_quebrada_pedregal"],
+  "val": ["yaku_2023_quebrada_california"],
+  "test": ["yaku_2023_quebrada_yanacoto"],
+  "rule": "event_id y, preferentemente, quebrada_id permanecen en un solo split"
+}

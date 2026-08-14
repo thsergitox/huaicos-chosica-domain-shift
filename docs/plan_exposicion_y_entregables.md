@@ -13,6 +13,18 @@
 Incluyen los 14 canales espaciales, la máscara de entrenamiento y la comparación
 climática train–Chosica.
 
+Para el nuevo contraste temporal también se generaron:
+
+- `docs/figuras/dataset_patch_pre_vs_post.png`: patch real antes/después y máscara.
+- `docs/figuras/chosica_mapa_2017-01-15.png`
+- `docs/figuras/chosica_mapa_2023-03-14.png`
+- `docs/figuras/chosica_mapa_2023-03-15.png`
+- `docs/figuras/chosica_eventos_probabilidades.png`
+- `docs/figuras/chosica_eventos_disponibilidad.png`
+
+La auditoría de fechas y la explicación de por qué 1987, 2012 y 2015-03 no pueden
+tener una inferencia Sentinel-2 están en `docs/chosica_eventos_y_disponibilidad.md`.
+
 ## Tarea 2 — Mostrar la inferencia de Chosica
 
 **Archivos existentes:**

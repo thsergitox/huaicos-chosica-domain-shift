@@ -185,10 +185,17 @@ def main() -> None:
         help="fecha de referencia; corte del clima a su medianoche (ciclón Yaku)",
     )
     ap.add_argument("--patches-por-lado", type=int, default=10)
+    ap.add_argument(
+        "--output-dir",
+        type=Path,
+        default=SALIDA,
+        help="directorio de salida; permite conservar una versión por fecha",
+    )
     args = ap.parse_args()
 
+    salida = args.output_dir
     lado_px = args.patches_por_lado * 128
-    SALIDA.mkdir(parents=True, exist_ok=True)
+    salida.mkdir(parents=True, exist_ok=True)
     print(f"AOI: {lado_px}x{lado_px} px = {lado_px * PIXEL_SIZE_M / 1000:.1f} km de lado")
     print(f"fecha de referencia: {args.event_date}")
 
@@ -288,11 +295,11 @@ def main() -> None:
     meta = pd.concat([meta, clima_por_patch(meta, event_date=args.event_date)], axis=1)
     print(meta[list(CLIMATE_COLUMNS)].describe().loc[["mean", "min", "max"]].to_string())
 
-    np.save(SALIDA / "patches_spatial.npy", patches.astype(np.float32))
-    np.save(SALIDA / "aoi_spatial.npy", lienzo)
-    np.save(SALIDA / "aoi_scl.npy", scl[elegido])
-    meta.to_csv(SALIDA / "patches_index.csv", index=False)
-    (SALIDA / "aoi_meta.json").write_text(
+    np.save(salida / "patches_spatial.npy", patches.astype(np.float32))
+    np.save(salida / "aoi_spatial.npy", lienzo)
+    np.save(salida / "aoi_scl.npy", scl[elegido])
+    meta.to_csv(salida / "patches_index.csv", index=False)
+    (salida / "aoi_meta.json").write_text(
         json.dumps(
             {
                 "event_date": args.event_date,
@@ -320,7 +327,7 @@ def main() -> None:
             ensure_ascii=False,
         )
     )
-    print(f"\nescrito en {SALIDA}")
+    print(f"\nescrito en {salida}")
 
 
 if __name__ == "__main__":

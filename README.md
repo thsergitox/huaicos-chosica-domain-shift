@@ -93,6 +93,8 @@ train/val/test.
   Landslide4Sense y el uso correcto de `La Ronda.ecw`.
 - [`docs/plan_exposicion_y_entregables.md`](docs/plan_exposicion_y_entregables.md):
   mapa de tareas y archivos de la exposición.
+- [`docs/chosica_eventos_y_disponibilidad.md`](docs/chosica_eventos_y_disponibilidad.md):
+  plots antes/después del dataset y auditoría de las fechas históricas de Chosica.
 - [`docs/chosica_shift_dominio_2026-08-13.md`](docs/chosica_shift_dominio_2026-08-13.md):
   diagnóstico de shift, selección de imagen, DEM, inferencia y adaptación.
 - [`docs/decisiones_verificadas_2026-08-13.md`](docs/decisiones_verificadas_2026-08-13.md):

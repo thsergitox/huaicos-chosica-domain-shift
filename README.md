@@ -100,7 +100,9 @@ train/val/test.
 - [`docs/resumen_final.md`](docs/resumen_final.md): síntesis de resultados.
 - [`docs/beamer/huaicos.tex`](docs/beamer/huaicos.tex): presentación LaTeX.
 - [`docs/beamer/huaicos_exposicion_tikz.tex`](docs/beamer/huaicos_exposicion_tikz.tex):
-  presentación de 16 diapositivas con diagramas TikZ, inputs y salida de Chosica.
+  presentación editable de 16 diapositivas con diagramas TikZ, inputs y salida de Chosica.
+- [`docs/beamer/huaicos_exposicion_tikz.pptx`](docs/beamer/huaicos_exposicion_tikz.pptx):
+  exportación PowerPoint lista para exponer; el `.tex` es la fuente editable.
 - [`docs/figuras/`](docs/figuras/): figuras generadas para el análisis y la presentación.
 
 ## Estructura

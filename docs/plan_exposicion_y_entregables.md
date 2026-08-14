@@ -38,9 +38,7 @@ contraste visual; no es una banda actual de la U-Net.
 
 ## Tarea 5 — Diagramas TikZ y pipeline completo
 
-**Archivo:** `docs/beamer/huaicos_exposicion_tikz.tex`
-
-**PDF compilado:** `docs/beamer/huaicos_exposicion_tikz.pdf`
+**Archivos:** `docs/beamer/huaicos_exposicion_tikz.tex` (fuente editable), `docs/beamer/huaicos_exposicion_tikz.pdf` y `docs/beamer/huaicos_exposicion_tikz.pptx` (presentación).
 
 Contiene diagramas para:
 

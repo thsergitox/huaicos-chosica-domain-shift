@@ -88,12 +88,19 @@ train/val/test.
 - [`docs/guia_datos_y_validacion_chosica.md`](docs/guia_datos_y_validacion_chosica.md):
   inventario completo de datos, canales, fuentes climáticas, protocolo para crear
   etiquetas locales, reentrenamiento y validación sin fuga.
+- [`docs/metricas_splits_y_modelos.md`](docs/metricas_splits_y_modelos.md):
+  explicación de la ablación, el antes→máscara, splits, U-Net 2D/3D, métricas,
+  Landslide4Sense y el uso correcto de `La Ronda.ecw`.
+- [`docs/plan_exposicion_y_entregables.md`](docs/plan_exposicion_y_entregables.md):
+  mapa de tareas y archivos de la exposición.
 - [`docs/chosica_shift_dominio_2026-08-13.md`](docs/chosica_shift_dominio_2026-08-13.md):
   diagnóstico de shift, selección de imagen, DEM, inferencia y adaptación.
 - [`docs/decisiones_verificadas_2026-08-13.md`](docs/decisiones_verificadas_2026-08-13.md):
   fuente de verdad sobre la semántica real de Sen12Landslides y el rediseño experimental.
 - [`docs/resumen_final.md`](docs/resumen_final.md): síntesis de resultados.
 - [`docs/beamer/huaicos.tex`](docs/beamer/huaicos.tex): presentación LaTeX.
+- [`docs/beamer/huaicos_exposicion_tikz.tex`](docs/beamer/huaicos_exposicion_tikz.tex):
+  presentación de 16 diapositivas con diagramas TikZ, inputs y salida de Chosica.
 - [`docs/figuras/`](docs/figuras/): figuras generadas para el análisis y la presentación.
 
 ## Estructura

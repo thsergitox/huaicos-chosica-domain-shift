@@ -1,0 +1,307 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{azul}{HTML}{073B66}
+\definecolor{turquesa}{HTML}{008C95}
+\definecolor{naranja}{HTML}{D97904}
+\definecolor{verde}{HTML}{3A8F5B}
+\definecolor{rojo}{HTML}{B83B5E}
+\definecolor{gris}{HTML}{F1F4F6}
+\setbeamercolor{structure}{fg=azul}
+\setbeamercolor{palette primary}{bg=azul,fg=white}
+\setbeamercolor{frametitle}{bg=azul,fg=white}
+\setbeamertemplate{footline}[frame number]
+
+\tikzset{
+  data/.style={rectangle,rounded corners=2pt,draw=azul,fill=azul!10,text width=2.5cm,align=center,font=\scriptsize,minimum height=.75cm},
+  proc/.style={rectangle,rounded corners=2pt,draw=turquesa!80!black,fill=turquesa!16,text width=2.5cm,align=center,font=\scriptsize,minimum height=.75cm},
+  model/.style={rectangle,rounded corners=2pt,draw=naranja!80!black,fill=naranja!20,text width=2.5cm,align=center,font=\scriptsize,minimum height=.8cm},
+  salida/.style={rectangle,rounded corners=2pt,draw=verde!80!black,fill=verde!18,text width=2.5cm,align=center,font=\scriptsize,minimum height=.75cm},
+  warn/.style={rectangle,rounded corners=2pt,draw=rojo,fill=rojo!12,text width=2.6cm,align=center,font=\scriptsize,minimum height=.75cm},
+  arrow/.style={-{Latex[length=2mm]},draw=azul!80,thick},
+  group/.style={rectangle,rounded corners=4pt,draw=gray!65,dashed,inner sep=5pt}
+}
+\newcommand{\source}[1]{\vspace{.15em}{\tiny\color{gray}#1}}
+
+\title[Huaicos]{Segmentación multimodal y transferencia a Chosica}
+\subtitle{Qué entra a la U-Net, qué medimos y qué falta para validarla localmente}
+\author{Grupo 6 --- Agricultura y Medio Ambiente}
+\institute{Winter Camp en IA --- PUCP}
+\date{14 de agosto de 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{La pregunta correcta}
+  \begin{columns}[T]
+    \column{.48\textwidth}
+    \begin{block}{Entrada preventiva}
+      \centering
+      \large imagen \textbf{antes} del evento\\[.2em]
+      \normalsize + terreno + clima antecedente
+    \end{block}
+    \begin{alertblock}{Etiqueta histórica}
+      \centering
+      máscara binaria de la cicatriz observada
+    \end{alertblock}
+    \column{.48\textwidth}
+    \begin{itemize}
+      \item No intentamos predecir todavía el día exacto del huaico.
+      \item Estimamos qué píxeles resultan susceptibles.
+      \item La imagen post-evento sirve para construir o revisar la máscara, no para alimentar el modelo preventivo.
+      \item El resultado en Chosica es preliminar porque todavía no existe una máscara local independiente.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Dataset base: Sen12Landslides}
+  \begin{columns}[T]
+    \column{.42\textwidth}
+    \begin{tikzpicture}[node distance=.35cm]
+      \node[data] (patch) {13\,628 patches\\16 inventarios\\128$\times$128 a 10 m};
+      \node[proc,below=of patch] (time) {15 tiempos por patch\\fecha y ubicación};
+      \node[salida,below=of time] (mask) {MASK binaria\\cicatriz/deslizamiento};
+      \draw[arrow] (patch)--(time); \draw[arrow] (time)--(mask);
+    \end{tikzpicture}
+    \column{.54\textwidth}
+    \small
+    \begin{itemize}
+      \item El benchmark `S12LS-LD` usa 4\,988 patches anotados.
+      \item Las bandas espectrales están en grilla de 10 m.
+      \item El DEM es WorldDEM-30 replicado a la grilla fina: su posting efectivo es 30 m.
+      \item `pre\_post\_dates` identifica el último frame pre y el primero post.
+      \item La máscara estática se repite en los 15 tiempos; es la etiqueta del patch.
+    \end{itemize}
+    \source{Fuente: Sen12Landslides; ver docs/decisiones\_verificadas\_2026-08-13.md}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Las variables de entrada: 14 canales espaciales}
+  \begin{columns}[T]
+    \column{.48\textwidth}
+    \begin{block}{Espectrales: 10}
+      \centering\small
+      B02, B03, B04, B05, B06,\\
+      B07, B08, B8A, B11, B12
+    \end{block}
+    \begin{block}{Terreno: 2}
+      \centering\small DEM \quad slope
+    \end{block}
+    \begin{block}{Índices: 2}
+      \centering\small NDVI \quad NDMI
+    \end{block}
+    \column{.48\textwidth}
+    \begin{tikzpicture}[node distance=.45cm]
+      \node[data] (s2) {10 bandas Sentinel-2\\frame pre-evento};
+      \node[data,below=of s2] (dem) {Copernicus/WorldDEM-30\\pendiente};
+      \node[proc,below=of dem] (idx) {NDVI y NDMI\\derivados};
+      \node[model,below=of idx] (x) {$X_A \in \mathbb{R}^{14\times128\times128}$};
+      \draw[arrow] (s2)--(dem); \draw[arrow] (dem)--(idx); \draw[arrow] (idx)--(x);
+    \end{tikzpicture}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Enriquecimiento climático: Modelo B}
+  \centering
+  \begin{tikzpicture}[node distance=.65cm and .8cm]
+    \node[data,text width=2.7cm] (s2) {Sen12Landslides\\Sentinel-2 + DEM + máscara};
+    \node[data,right=of s2,text width=2.7cm] (meta) {fecha de evento +\\coordenada WGS84};
+    \node[proc,below=of meta,text width=2.7cm] (api) {Open-Meteo\\ERA5 / ERA5-Land};
+    \node[salida,below=of s2,text width=2.7cm] (spatial) {14 canales\\espaciales};
+    \node[salida,right=of spatial,text width=2.7cm] (climate) {6 escalares climáticos\\expandidos por patch};
+    \node[model,below=1.0cm of $(spatial)!0.5!(climate)$,text width=3.2cm] (xb) {$X_B \in \mathbb{R}^{20\times128\times128}$};
+    \draw[arrow] (s2)--(spatial); \draw[arrow] (meta)--(api); \draw[arrow] (api)--(climate);
+    \draw[arrow] (spatial)--(xb); \draw[arrow] (climate)--(xb);
+  \end{tikzpicture}
+  \vspace{.4em}
+  \begin{center}\scriptsize
+  rain24 · rain72 · rain7d · rain\_max\_1h · soil\_moisture\_0\_7 · soil\_moisture\_7\_28
+  \end{center}
+  \source{Ventanas antecedentes: $[D-\Delta,D)$; Open-Meteo no aporta runoff ni lluvia horaria sub-grilla.}
+\end{frame}
+
+\begin{frame}{El input completo de entrenamiento}
+  \centering
+  \includegraphics[width=.82\textwidth,height=.72\textheight,keepaspectratio]{../figuras/input_entrenamiento_14canales.png}
+  \source{La figura incluye las 14 capas y la MASK del patch representativo; el Modelo B agrega los seis escalares climáticos.}
+\end{frame}
+
+\begin{frame}{Las variables climáticas no son una imagen nueva}
+  \begin{columns}[T]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth]{../figuras/clima_entrenamiento_vs_chosica.png}
+    \column{.38\textwidth}
+    \begin{itemize}\small
+      \item Se calculan por fecha y coordenada del patch.
+      \item Se expanden como seis canales constantes.
+      \item ERA5/ERA5-Land tiene resolución mucho más gruesa que Sentinel-2.
+      \item En Chosica los 100 patches caen en una sola celda climática.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ablación: misma U-Net, una sola diferencia}
+  \centering
+  \begin{tikzpicture}[node distance=.55cm and 1.1cm]
+    \node[data] (a0) {14 canales\\espaciales};
+    \node[model,right=of a0] (a1) {U-Net 2D A};
+    \node[salida,right=of a1] (ao) {mapa píxel a píxel};
+    \node[data,below=1.3cm of a0] (b0) {14 espaciales\\+ 6 climáticos};
+    \node[model,right=of b0] (b1) {U-Net 2D B};
+    \node[salida,right=of b1] (bo) {mapa píxel a píxel};
+    \draw[arrow] (a0)--(a1)--(ao); \draw[arrow] (b0)--(b1)--(bo);
+    \node[group,fit=(a0)(a1)(ao),label={[font=\scriptsize]above:Modelo A}] {};
+    \node[group,fit=(b0)(b1)(bo),label={[font=\scriptsize]below:Modelo B}] {};
+  \end{tikzpicture}
+  \vspace{.6em}
+  \begin{alertblock}{Qué significa ablación}
+    A y B responden la misma pregunta con la misma capacidad: medimos el efecto de añadir clima, no comparamos arquitecturas distintas.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Cómo se hizo el entrenamiento}
+  \centering
+  \begin{tikzpicture}[node distance=.45cm]
+    \node[data] (raw) {frame pre-evento\\+ MASK};
+    \node[proc,right=of raw] (feat) {14 canales\\+ clima opcional};
+    \node[proc,right=of feat] (norm) {normalización\\calculada sólo en train};
+    \node[model,right=of norm] (unet) {U-Net 2D\\BCE + Dice};
+    \node[proc,right=of unet] (prob) {sigmoid\\probabilidad por píxel};
+    \node[salida,right=of prob] (eval) {AP, IoU, F1\\precision, recall};
+    \foreach \a/\b in {raw/feat,feat/norm,norm/unet,unet/prob,prob/eval}{\draw[arrow](\a)--(\b);}
+  \end{tikzpicture}
+  \vspace{.6em}
+  \begin{itemize}\small
+    \item La máscara no se “predice” a partir del post: supervisa el aprendizaje.
+    \item Se selecciona el frame pre-evento menos nublado con SCL.
+    \item El threshold se elige en validation; el test se reserva para evaluar.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Los splits: una fuente, varias preguntas}
+  \centering
+  \begin{tikzpicture}[scale=.86,transform shape,node distance=.42cm and .6cm]
+    \node[data,text width=2.25cm] (all) {Sen12Landslides\\mismos patches};
+    \node[proc,right=of all,text width=2.15cm] (off) {oficial\\3192 / 798 / 998\\regiones compartidas};
+    \node[proc,below=of off,text width=2.15cm] (lio) {lio\\inventarios completos\\regiones no vistas};
+    \node[proc,below=of lio,text width=2.15cm] (rain) {lio\_rain\\sólo eventos de lluvia};
+    \node[proc,below=of rain,text width=2.15cm] (neg) {pn\_lio\\+ negativos emparejados};
+    \node[salida,right=1.0cm of lio,text width=2.8cm] (q) {¿transfiere a otra geografía?\\proxy de Chosica};
+    \draw[arrow] (all)--(off); \draw[arrow] (all)--(lio); \draw[arrow] (all)--(rain); \draw[arrow] (all)--(neg);
+    \draw[arrow] (lio)--(q);
+  \end{tikzpicture}
+  \vspace{.15em}
+  \begin{alertblock}{\scriptsize No son dos datasets}
+    \scriptsize Son particiones sobre Sen12Landslides. Landslide4Sense sólo fue referencia bibliográfica; no se fusionó.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{El input real de inferencia en Chosica}
+  \centering
+  \includegraphics[width=.78\textwidth,height=.73\textheight,keepaspectratio]{../figuras/input_chosica_14canales.png}
+  \source{Sentinel-2 S2B\_18LUM\_20221206\_0\_L2A · AOI 12.8×12.8 km · 100 patches · 0\% inservible en el frame elegido.}
+\end{frame}
+
+\begin{frame}{Transferencia e inferencia: qué obtuvimos}
+  \begin{columns}[T]
+    \column{.46\textwidth}
+    \begin{tikzpicture}[node distance=.45cm]
+      \node[data] (g) {U-Net entrenada\\Sen12Landslides};
+      \node[proc,below=of g] (c) {Chosica\\mismos 14 canales};
+      \node[model,below=of c] (i) {inferencia\\100 patches};
+      \node[salida,below=of i] (m) {probabilidad\\por píxel};
+      \draw[arrow](g)--(c)--(i)--(m);
+    \end{tikzpicture}
+    \column{.52\textwidth}
+    \begin{itemize}\small
+      \item Shift mediano: \textbf{1.07 sigma}.
+      \item 8 de 14 canales desplazados más de 1 sigma.
+      \item B12: +3.47 sigma; 74.3\% fuera de ±3 sigma.
+      \item No existe máscara local para calcular F1/IoU de Chosica.
+    \end{itemize}
+    \includegraphics[width=\textwidth]{../figuras/chosica_mapa.png}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{La salida: mapa exploratorio, no producto validado}
+  \begin{columns}[T]
+    \column{.58\textwidth}
+    \includegraphics[width=\textwidth]{../figuras/chosica_mapa.png}
+    \column{.38\textwidth}
+    \includegraphics[width=\textwidth]{../figuras/chosica_shift_dominio.png}
+    \begin{alertblock}{Lectura correcta}
+      El modelo produce una salida, pero sin etiquetas locales sólo podemos reportar shift, consistencia y contraste cualitativo.
+    \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{¿Qué significan las métricas?}
+  \begin{columns}[T]
+    \column{.48\textwidth}
+    \begin{itemize}\small
+      \item Precision: de lo marcado, cuánto era correcto.
+      \item Recall: de la cicatriz real, cuánto encontró.
+      \item F1: equilibrio entre precision y recall.
+      \item IoU: intersección sobre unión de máscaras.
+    \end{itemize}
+    \column{.48\textwidth}
+    \begin{itemize}\small
+      \item AP/PR-AUC: ranking de probabilidades al variar el umbral; métrica principal.
+      \item Baseline trivial: predecir todo positivo.
+      \item Accuracy se evita por el desbalance de píxeles.
+      \item El F1 del test no se usa para escoger el threshold.
+    \end{itemize}
+  \end{columns}
+  \vspace{.3em}
+  \begin{block}{Resultados a comunicar}
+    oficial/pre: F1 aprox. 0.19; lio mide el costo de cambiar de región; post-evento: F1 aprox. 0.56 porque la cicatriz ya está visible.
+  \end{block}
+\end{frame}
+
+\begin{frame}{La Ronda y el dataset futuro de Chosica}
+  \centering
+  \begin{tikzpicture}[node distance=.55cm and .8cm]
+    \node[data] (ortho) {La Ronda.ecw\\ortofoto ~3 cm};
+    \node[proc,right=of ortho] (manual) {delineación manual\\de cicatrices};
+    \node[proc,right=of manual] (mask) {rasterizar a\\10 m / 128×128};
+    \node[salida,right=of mask] (data2) {manifest + MASK\\por evento};
+    \draw[arrow](ortho)--(manual)--(mask)--(data2);
+  \end{tikzpicture}
+  \vspace{.6em}
+  \begin{itemize}\small
+    \item La Ronda no se mete directamente como una banda: su resolución y dominio son distintos.
+    \item Sirve para dibujar etiquetas, revisar quebradas/caminos y contrastar el mapa.
+    \item Con 25–50 patches: fine-tuning; con 100+ patches diversos: reentrenamiento mixto.
+    \item El test local debe ocultar eventos y quebradas completas.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Cierre: qué hicimos y qué falta}
+  \begin{enumerate}\small
+    \item Construimos una U-Net multimodal con una ablación A/B interpretable.
+    \item Controlamos el pasado/futuro y medimos el efecto de cambiar de región.
+    \item Creamos el input real de Chosica y cuantificamos su shift.
+    \item No fabricamos etiquetas locales a tiempo: por eso el mapa es preliminar.
+    \item El siguiente experimento es etiquetar Chosica, validar por evento y repetir con fine-tuning/reentrenamiento.
+  \end{enumerate}
+  \vfill
+  \begin{alertblock}{Mensaje final}
+    No presentamos un mapa bonito como si fuera una alerta. Presentamos un pipeline reproducible, su incertidumbre y el experimento que falta para convertirlo en evidencia local.
+  \end{alertblock}
+\end{frame}
+
+\end{document}

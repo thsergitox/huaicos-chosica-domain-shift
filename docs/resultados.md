@@ -4,6 +4,36 @@
 > Métricas **binarias sobre la clase de deslizamiento**, umbral elegido en
 > validación maximizando F1. Una sola semilla (42): son resultados **preliminares**.
 
+## Cómo leer el objetivo del proyecto
+
+El objetivo de esta tabla es una **ablación controlada**: comparar el mismo modelo y
+los mismos datos con 14 canales espaciales (Modelo A) frente a los mismos 14 más seis
+variables climáticas antecedentes (Modelo B). No significa que hayamos abandonado la
+predicción. Significa que primero medimos si el clima agrega señal sin cambiar a la vez
+la arquitectura, el split o el presupuesto de entrenamiento.
+
+La entrada es un frame Sentinel-2 **anterior** al evento. La `MASK` es la etiqueta
+histórica de la cicatriz observada en ese patch; en Sen12Landslides es estática y se
+repite en los 15 tiempos. Las imágenes posteriores sólo se usan para el control
+diagnóstico o para justificar una etiqueta, nunca como entrada del modelo preventivo.
+
+## No usamos dos datasets fusionados
+
+Sen12Landslides es el dataset supervisado base. Open-Meteo/ERA5/ERA5-Land es una tabla
+climática unida por fecha y coordenada; no es un segundo dataset de imágenes. Landslide4Sense
+no se mezcló ni se hizo matching con Sen12Landslides: sólo se consultó como referencia
+de benchmark para contextualizar métricas de detección post-evento.
+
+## U-Net 2D frente a U-Net 3D
+
+La U-Net 2D recibe `(canales, 128, 128)` y permite aislar la pregunta preventiva con
+un único frame pre-evento. Una U-Net 3D o ConvGRU recibe una secuencia temporal y puede
+aprender cambios entre frames, pero los benchmarks publicados usan una tarea de
+detección espacio-temporal en la que aparecen frames post-evento. Podríamos entrenar
+una variante 3D, pero para que fuera preventiva tendríamos que restringirla a frames
+anteriores, rediseñar la entrada y repetir el experimento; no sería comparable con el
+benchmark publicado sin esa aclaración.
+
 ## Métricas en test
 
 | Protocolo | Modelo | Canales | IoU | F1 | Precision | Recall | AP | Época |
